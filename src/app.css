@@ -4,7 +4,7 @@
 :root {
   --font-sans: 'Inter', sans-serif;
   --bg-primary: #050505;
-  --bg-secondary: #080808;
+  --bg-secondary: #181818;
   --accent: #3b82f6;
   --text-main: #ffffff;
   --text-muted: #a1a1aa;
@@ -12,7 +12,7 @@
 
 @theme {
   --color-brand-black: #050505;
-  --color-brand-charcoal: #080808;
+  --color-brand-charcoal: #181818;
   --color-brand-accent: #3b82f6;
   --font-display: 'Inter', sans-serif;
 }

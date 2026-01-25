@@ -1,30 +1,54 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { fade } from "svelte/transition";
 
   let isScrolled = false;
+
+  // Rotating Roles
+  const roles = ["Software Developer", "AI Developer", "Django Developer"];
+  let roleIndex = 0;
 
   onMount(() => {
     const handleScroll = () => {
       isScrolled = window.scrollY > 20;
     };
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    const roleInterval = setInterval(() => {
+      roleIndex = (roleIndex + 1) % roles.length;
+    }, 2500);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      clearInterval(roleInterval);
+    };
   });
 </script>
 
 <nav
-  class="fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 w-[90%] max-w-4xl"
+  class="fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 w-[95%] max-w-6xl"
   class:py-2={isScrolled}
   class:py-4={!isScrolled}
 >
   <div
     class="backdrop-blur-md bg-white/5 border border-white/10 rounded-full px-6 py-3 flex items-center justify-between shadow-lg shadow-black/20"
   >
-    <a
-      href="/"
-      class="text-xl font-bold tracking-tighter hover:text-brand-accent transition-colors"
-    >
-      MT<span class="text-brand-accent">.</span>
+    <a href="/" class="flex flex-col leading-tight group">
+      <h1
+        class="text-white font-bold text-base tracking-tight group-hover:text-brand-accent transition-colors"
+      >
+        Moueen Togarvi
+      </h1>
+      <div class="h-4 overflow-hidden relative w-32">
+        {#key roleIndex}
+          <p
+            in:fade={{ duration: 300 }}
+            class="text-gray-400 text-[10px] uppercase tracking-wider absolute top-0 left-0 whitespace-nowrap"
+          >
+            {roles[roleIndex]}
+          </p>
+        {/key}
+      </div>
     </a>
 
     <div

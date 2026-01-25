@@ -1,5 +1,51 @@
 <script>
+    import { onMount } from "svelte";
+    import { fade } from "svelte/transition";
     import { Briefcase, FileText, Mail, Circle } from "lucide-svelte";
+
+    // Main Headline Typewriter (Spelling Animation)
+    const phrases = ["Web Experiences.", "Scalable Systems.", "Modern UI/UX."];
+    let phraseIndex = 0;
+    let displayedText = "";
+    let isDeleting = false;
+
+    onMount(() => {
+        let timer;
+        const typeWriter = () => {
+            const currentPhrase = phrases[phraseIndex];
+            const typeSpeed = isDeleting ? 40 : 80;
+
+            if (!isDeleting && displayedText.length < currentPhrase.length) {
+                // Typing
+                displayedText = currentPhrase.substring(
+                    0,
+                    displayedText.length + 1,
+                );
+                timer = setTimeout(typeWriter, typeSpeed);
+            } else if (isDeleting && displayedText.length > 0) {
+                // Deleting
+                displayedText = currentPhrase.substring(
+                    0,
+                    displayedText.length - 1,
+                );
+                timer = setTimeout(typeWriter, typeSpeed / 2);
+            } else if (
+                !isDeleting &&
+                displayedText.length === currentPhrase.length
+            ) {
+                // Finished Typing -> Wait
+                isDeleting = true;
+                timer = setTimeout(typeWriter, 2000);
+            } else if (isDeleting && displayedText.length === 0) {
+                // Finished Deleting -> Next Phrase
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                timer = setTimeout(typeWriter, 500);
+            }
+        };
+        typeWriter();
+        return () => clearTimeout(timer);
+    });
 
     // Tech Stack with real logos
     const stack = [
@@ -56,36 +102,8 @@
         class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 hidden md:block"
     ></div>
 
-    <!-- Top Left Info -->
-    <div class="absolute top-8 left-8 md:top-12 md:left-12 z-20">
-        <h1 class="text-white font-bold text-lg tracking-tight">
-            Moueen Togarvi
-        </h1>
-        <p class="text-gray-500 text-sm tracking-wide">Software Developer</p>
-    </div>
-
-    <!-- Top Right Text Nav (Pill Style) -->
-    <div
-        class="absolute top-8 right-8 md:top-12 md:right-12 z-20 flex items-center gap-3"
-    >
-        <button
-            class="px-5 py-2 rounded-full bg-white/5 border border-white/5 text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-all"
-        >
-            Work
-        </button>
-        <button
-            class="px-5 py-2 rounded-full bg-white/5 border border-white/5 text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-all"
-        >
-            Resume
-        </button>
-        <button
-            class="px-5 py-2 rounded-full bg-white/5 border border-white/5 text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-all"
-        >
-            Contact
-        </button>
-    </div>
-
     <!-- Center Content -->
+
     <div class="relative z-10 flex flex-col items-center text-center mt-10">
         <!-- Avatar Circle -->
         <div
@@ -146,18 +164,17 @@
                 I develop
             </h2>
 
-            <h2
-                class="text-5xl md:text-7xl font-bold text-white tracking-tight mt-2"
+            <div
+                class="h-20 md:h-32 flex items-center justify-center overflow-hidden w-full relative"
             >
-                <span class="text-gray-300">Mobile Apps</span> and
-                <span class="font-serif italic text-white font-light">Web</span>
-            </h2>
-
-            <h2
-                class="text-5xl md:text-7xl font-serif italic font-light text-white tracking-tight"
-            >
-                Experiences.
-            </h2>
+                <h2
+                    class="text-6xl md:text-8xl font-serif italic font-light tracking-tight mt-4 bg-gradient-to-r from-white via-gray-400 to-white bg-[length:200%_auto] bg-clip-text text-transparent pb-4 absolute"
+                >
+                    {displayedText}<span class="animate-pulse text-brand-accent"
+                        >|</span
+                    >
+                </h2>
+            </div>
         </div>
 
         <!-- Open to Work Badge -->
@@ -226,5 +243,20 @@
             black 90%,
             transparent
         );
+    }
+
+    @keyframes gradient-text {
+        0% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+    .animate-gradient-text {
+        animation: gradient-text 5s ease infinite;
     }
 </style>
