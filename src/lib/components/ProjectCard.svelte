@@ -43,10 +43,14 @@
             <a
                 href={repoUrl}
                 target="_blank"
-                class="p-2 bg-white/20 text-white border border-white/20 rounded-full hover:scale-110 transition-transform hover:bg-white text-black"
+                class="p-2 bg-white/20 text-white border border-white/20 rounded-full hover:scale-110 transition-transform hover:bg-white/30 backdrop-blur-md flex items-center justify-center"
                 title="View Code"
             >
-                <Github size={20} />
+                <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+                    class="w-5 h-5 invert"
+                    alt="GitHub"
+                />
             </a>
         </div>
     </div>

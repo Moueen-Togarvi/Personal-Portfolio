@@ -32,80 +32,112 @@
         <!-- Website Design -->
         <div
             use:reveal={{ delay: 0 }}
-            class="group p-8 rounded-[32px] bg-brand-charcoal border border-white/5 hover:border-brand-accent/30 transition-all"
+            class="group p-8 rounded-[32px] bg-brand-charcoal border border-white/5 hover:border-brand-accent/30 hover:bg-white/[0.02] transition-all relative overflow-hidden"
         >
-            <div class="flex items-start gap-4 mb-6">
+            <div class="flex items-start gap-5 mb-8">
                 <div
-                    class="p-3 bg-brand-accent/10 rounded-xl text-brand-accent"
+                    class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-purple-500/20"
                 >
-                    <LayoutTemplate size={28} />
+                    <LayoutTemplate size={24} class="text-white" />
                 </div>
                 <div>
-                    <h3 class="text-xl font-bold mb-2">Website Architecture</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        Designing breathtaking, user-centric websites that boost
-                        engagement, conversions, and growth.
+                    <h3 class="text-2xl font-bold mb-2">
+                        Immersive Interfaces
+                    </h3>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-xs">
+                        Crafting award-winning, fluid web experiences that merge
+                        art with engineering.
                     </p>
                 </div>
             </div>
-            <!-- Mockup Visual -->
+            <!-- Animated Visual -->
             <div
-                class="h-48 w-full bg-gradient-to-br from-gray-900 to-black rounded-2xl border border-white/5 overflow-hidden relative"
+                class="h-48 w-full bg-black/40 rounded-2xl border border-white/5 overflow-hidden relative group-hover:border-white/10 transition-colors"
             >
                 <div
-                    class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:scale-105 transition-transform duration-700"
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-20 bg-brand-accent/10 rounded-lg border border-brand-accent/20 flex flex-col gap-2 p-2 shadow-2xl skew-y-6 group-hover:skew-y-0 transition-transform duration-500"
+                >
+                    <div class="flex gap-1">
+                        <div class="w-2 h-2 rounded-full bg-red-400"></div>
+                        <div class="w-2 h-2 rounded-full bg-yellow-400"></div>
+                        <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                    </div>
+                    <div
+                        class="w-full h-2 bg-brand-accent/30 rounded-full animate-pulse"
+                    ></div>
+                    <div
+                        class="w-2/3 h-2 bg-brand-accent/20 rounded-full"
+                    ></div>
+                </div>
+                <!-- Floating elements -->
+                <div
+                    class="absolute top-8 right-8 w-8 h-8 rounded-lg bg-purple-500/20 border border-purple-500/30 backdrop-blur-md animate-bounce delay-700"
                 ></div>
                 <div
-                    class="absolute bottom-4 left-4 right-4 bg-black/60 backdrop-blur-md p-3 rounded-xl border border-white/10"
-                >
-                    <div
-                        class="w-full h-2 bg-white/20 rounded-full overflow-hidden"
-                    >
-                        <div class="w-2/3 h-full bg-brand-accent"></div>
-                    </div>
-                </div>
+                    class="absolute bottom-8 left-8 w-12 h-12 rounded-full bg-blue-500/10 border border-blue-500/20 backdrop-blur-md animate-pulse"
+                ></div>
             </div>
         </div>
 
         <!-- Optimization -->
         <div
             use:reveal={{ delay: 100 }}
-            class="group p-8 rounded-[32px] bg-brand-charcoal border border-white/5 hover:border-brand-accent/30 transition-all"
+            class="group p-8 rounded-[32px] bg-brand-charcoal border border-white/5 hover:border-brand-accent/30 hover:bg-white/[0.02] transition-all"
         >
-            <div class="flex items-start gap-4 mb-6">
-                <div class="p-3 bg-purple-500/10 rounded-xl text-purple-400">
-                    <Zap size={28} />
+            <div class="flex items-start gap-5 mb-8">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-[#092e20] flex items-center justify-center shadow-lg shadow-green-900/20"
+                >
+                    <Zap size={24} class="text-emerald-400 fill-emerald-400" />
                 </div>
                 <div>
-                    <h3 class="text-xl font-bold mb-2">
-                        Performance Optimization
-                    </h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        Enhancing load times, SEO ranking, and core web vitals
-                        for maximum speed.
+                    <h3 class="text-2xl font-bold mb-2">High Performance</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-xs">
+                        Zero-compromise speed. Optimizing Core Web Vitals for
+                        instant interactivity.
                     </p>
                 </div>
             </div>
-            <!-- Mockup Visual -->
+            <!-- Animated Visual -->
             <div
-                class="h-48 w-full bg-gradient-to-br from-gray-900 to-black rounded-2xl border border-white/5 overflow-hidden relative flex items-center justify-center"
+                class="h-48 w-full bg-black/40 rounded-2xl border border-white/5 overflow-hidden relative flex items-center justify-center gap-6"
             >
-                <div class="flex gap-4">
-                    <div class="flex flex-col items-center gap-2">
-                        <div
-                            class="w-16 h-16 rounded-full border-4 border-green-500 flex items-center justify-center text-green-500 font-bold text-xl"
-                        >
-                            98
-                        </div>
-                        <span class="text-xs text-gray-500">Performance</span>
+                <div
+                    class="relative group-hover:-translate-y-2 transition-transform duration-500"
+                >
+                    <!-- Ring -->
+                    <svg class="w-24 h-24 transform -rotate-90">
+                        <circle
+                            cx="48"
+                            cy="48"
+                            r="40"
+                            stroke="currentColor"
+                            stroke-width="8"
+                            fill="transparent"
+                            class="text-gray-800"
+                        />
+                        <circle
+                            cx="48"
+                            cy="48"
+                            r="40"
+                            stroke="currentColor"
+                            stroke-width="8"
+                            fill="transparent"
+                            class="text-emerald-500 drop-shadow-[0_0_10px_rgba(16,185,129,0.5)]"
+                            stroke-dasharray="251.2"
+                            stroke-dashoffset="10"
+                            stroke-linecap="round"
+                        />
+                    </svg>
+                    <div
+                        class="absolute inset-0 flex items-center justify-center text-2xl font-bold text-white"
+                    >
+                        100
                     </div>
-                    <div class="flex flex-col items-center gap-2">
-                        <div
-                            class="w-16 h-16 rounded-full border-4 border-green-500 flex items-center justify-center text-green-500 font-bold text-xl"
-                        >
-                            100
-                        </div>
-                        <span class="text-xs text-gray-500">SEO</span>
+                    <div
+                        class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-emerald-400 font-mono tracking-widest"
+                    >
+                        PERF
                     </div>
                 </div>
             </div>
@@ -114,50 +146,72 @@
         <!-- Custom Code -->
         <div
             use:reveal={{ delay: 200 }}
-            class="group col-span-1 md:col-span-2 p-8 rounded-[32px] bg-brand-charcoal border border-white/5 hover:border-brand-accent/30 transition-all flex flex-col md:flex-row items-center gap-8"
+            class="group col-span-1 md:col-span-2 p-8 rounded-[32px] bg-brand-charcoal border border-white/5 hover:border-brand-accent/30 hover:bg-white/[0.02] transition-all flex flex-col md:flex-row items-center gap-8"
         >
             <div class="flex-1">
-                <div class="flex items-center gap-3 mb-4">
+                <div class="flex items-center gap-5 mb-6">
                     <div
-                        class="p-3 bg-emerald-500/10 rounded-xl text-emerald-400"
+                        class="w-14 h-14 rounded-2xl bg-[#0f172a] border border-white/10 flex items-center justify-center shadow-lg"
                     >
-                        <Code2 size={28} />
+                        <Code2 size={24} class="text-blue-400" />
                     </div>
-                    <h3 class="text-2xl font-bold">Full Stack Solutions</h3>
+                    <h3 class="text-2xl font-bold">Full Stack Engineering</h3>
                 </div>
-                <p class="text-gray-400 leading-relaxed mb-6">
-                    From database design to frontend interactivity. Building
-                    complete, scalable web applications using SvelteKit, Django,
-                    and modern cloud infrastructure.
+                <p class="text-gray-400 leading-relaxed mb-6 max-w-lg">
+                    Robust, scalable architecture from day one. I build secure
+                    backends and reactive frontends that scale with your
+                    business logic.
                 </p>
                 <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 bg-white/5 rounded-full text-xs"
-                        >API Design</span
+                    <span
+                        class="px-4 py-1.5 bg-white/5 border border-white/5 rounded-full text-xs hover:bg-white/10 transition-colors"
+                        >Systems Architecture</span
                     >
-                    <span class="px-3 py-1 bg-white/5 rounded-full text-xs"
-                        >Database Architecture</span
+                    <span
+                        class="px-4 py-1.5 bg-white/5 border border-white/5 rounded-full text-xs hover:bg-white/10 transition-colors"
+                        >Database Design</span
                     >
-                    <span class="px-3 py-1 bg-white/5 rounded-full text-xs"
-                        >Real-time Sockets</span
+                    <span
+                        class="px-4 py-1.5 bg-white/5 border border-white/5 rounded-full text-xs hover:bg-white/10 transition-colors"
+                        >API Development</span
                     >
                 </div>
             </div>
             <div
-                class="flex-1 w-full h-48 bg-black/50 rounded-2xl border border-white/5 font-mono text-xs p-4 text-gray-400 overflow-hidden relative"
+                class="flex-1 w-full h-56 bg-[#0d0d0d] rounded-2xl border border-white/5 font-mono text-xs p-5 text-gray-400 overflow-hidden relative shadow-inner group-hover:border-brand-accent/20 transition-colors"
             >
+                <!-- Glow -->
                 <div
-                    class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent to-brand-charcoal z-10"
+                    class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 blur-3xl rounded-full"
                 ></div>
-                <pre>
-class SystemArchitecture:
-    def __init__(self):
-        self.frontend = "SvelteKit"
-        self.backend = "Django + Ninja"
-        self.db = "PostgreSQL"
+
+                <div class="flex gap-1.5 mb-4 opacity-50">
+                    <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+                </div>
+                <pre class="relative z-10 text-sm"><code
+                        class="language-python">
+<span class="text-purple-400">class</span> <span class="text-yellow-200"
+                            >System</span
+                        >:
+    <span class="text-blue-400">def</span> <span class="text-yellow-200"
+                            >__init__</span
+                        >(<span class="text-red-300">self</span>):
+        <span class="text-red-300">self</span>.stack = <span
+                            class="text-green-400">"SvelteKit + Django"</span
+                        >
+        <span class="text-red-300">self</span>.performance = <span
+                            class="text-orange-400">100</span
+                        >
     
-    def deploy(self):
-        return "Seamless Scale"
-            </pre>
+    <span class="text-blue-400">def</span> <span class="text-yellow-200"
+                            >scale</span
+                        >(<span class="text-red-300">self</span>):
+        <span class="text-purple-400">return</span> <span class="text-green-400"
+                            >"Limitless 🚀"</span
+                        >
+</code></pre>
             </div>
         </div>
     </div>

@@ -59,15 +59,18 @@
         <!-- Location Card (1x1) -->
         <div
             use:reveal={{ delay: 100 }}
-            class="rounded-3xl bg-brand-charcoal border border-white/5 p-6 flex flex-col items-center justify-center text-center group hover:border-brand-accent/30 transition-colors"
+            class="rounded-3xl bg-brand-charcoal border border-white/5 p-6 flex flex-col items-center justify-center text-center group hover:border-brand-accent/30 transition-colors relative overflow-hidden"
         >
             <div
-                class="bg-emerald-500/10 w-12 h-12 rounded-full flex items-center justify-center mb-4 text-emerald-400 group-hover:scale-110 transition-transform"
+                class="absolute inset-0 bg-[url('https://api.mapbox.com/styles/v1/mapbox/dark-v10/static/0,0,2,0/300x300?access_token=YOUR_TOKEN')] opacity-20 bg-cover bg-center grayscale mix-blend-overlay"
+            ></div>
+            <div
+                class="bg-[#0f172a] border border-white/5 w-14 h-14 rounded-2xl flex items-center justify-center mb-4 text-emerald-400 group-hover:scale-110 transition-transform shadow-lg z-10"
             >
-                <MapPin size={20} />
+                <MapPin size={24} class="text-emerald-400" />
             </div>
-            <h3 class="text-xl font-semibold">Location</h3>
-            <p class="text-gray-400">Available Remote</p>
+            <h3 class="text-xl font-semibold relative z-10">Cybercity</h3>
+            <p class="text-gray-400 text-sm relative z-10">Remote Capable 🌏</p>
         </div>
 
         <!-- Experience Card (1x1) -->
@@ -76,36 +79,101 @@
             class="rounded-3xl bg-brand-charcoal border border-white/5 p-6 flex flex-col items-center justify-center text-center group hover:border-brand-accent/30 transition-colors"
         >
             <div
-                class="bg-purple-500/10 w-12 h-12 rounded-full flex items-center justify-center mb-4 text-purple-400 group-hover:scale-110 transition-transform"
+                class="bg-[#3b82f6]/10 border border-[#3b82f6]/20 w-14 h-14 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg relative"
             >
-                <Briefcase size={20} />
+                <div
+                    class="absolute inset-0 bg-blue-500 blur-xl opacity-20"
+                ></div>
+                <Briefcase size={24} class="text-brand-accent relative z-10" />
             </div>
-            <h3 class="text-xl font-semibold">Experience</h3>
-            <p class="text-gray-400">5+ Years</p>
+            <h3
+                class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-500"
+            >
+                5+ Years
+            </h3>
+            <p class="text-gray-400 text-sm">Pro Development</p>
         </div>
 
         <!-- Tech Stack (2x1) -->
         <div
             use:reveal={{ delay: 100 }}
-            class="md:col-span-2 rounded-3xl bg-brand-charcoal border border-white/5 p-8 flex flex-col justify-center relative overflow-hidden group hover:border-brand-accent/30 transition-colors"
+            class="md:col-span-2 rounded-3xl bg-brand-charcoal border border-white/5 p-8 flex flex-col justify-between relative overflow-hidden group hover:border-brand-accent/30 transition-colors"
         >
             <div
-                class="absolute -right-4 -bottom-4 text-white/5 transform rotate-[-15deg]"
+                class="absolute -right-8 -bottom-8 text-white/5 transform rotate-[-15deg]"
             >
-                <Terminal size={120} />
+                <Terminal size={140} />
             </div>
-            <h3 class="text-xl font-semibold mb-4 flex items-center gap-2">
-                <Zap class="text-yellow-400" size={20} />
-                Core Tech Stack
+            <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                <Zap class="text-yellow-400 fill-yellow-400" size={20} />
+                <span
+                    class="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400"
+                    >Engineering Stack</span
+                >
             </h3>
-            <div class="flex flex-wrap gap-3">
-                {#each ["SvelteKit", "Django", "Tailwind", "Three.js", "PostgreSQL", "Docker", "Python", "TypeScript"] as tech}
-                    <span
-                        class="px-4 py-1.5 rounded-lg bg-black/40 border border-white/10 text-sm hover:border-brand-accent/50 hover:text-brand-accent transition-colors cursor-default"
-                    >
-                        {tech}
-                    </span>
-                {/each}
+
+            <!-- Mini App Icon Grid for Tech Stack -->
+            <div class="flex flex-wrap gap-3 relative z-10">
+                <!-- Svelte -->
+                <div
+                    class="w-10 h-10 rounded-xl bg-[#FF3E00] flex items-center justify-center shadow-lg border border-white/5 hover:-translate-y-1 transition-transform"
+                >
+                    <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/svelte/svelte-plain.svg"
+                        alt="Svelte"
+                        class="w-6 h-6 invert brightness-0"
+                    />
+                </div>
+                <!-- Django -->
+                <div
+                    class="w-10 h-10 rounded-xl bg-[#092e20] flex items-center justify-center shadow-lg border border-white/5 hover:-translate-y-1 transition-transform"
+                >
+                    <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg"
+                        alt="Django"
+                        class="w-6 h-6 invert brightness-0"
+                    />
+                </div>
+                <!-- Tailwind -->
+                <div
+                    class="w-10 h-10 rounded-xl bg-[#0B1120] flex items-center justify-center shadow-lg border border-white/5 hover:-translate-y-1 transition-transform"
+                >
+                    <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
+                        alt="Tailwind"
+                        class="w-6 h-6"
+                    />
+                </div>
+                <!-- Python -->
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#3776AB] to-[#1e4a6e] flex items-center justify-center shadow-lg border border-white/5 hover:-translate-y-1 transition-transform"
+                >
+                    <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-plain.svg"
+                        alt="Python"
+                        class="w-6 h-6 invert brightness-0"
+                    />
+                </div>
+                <!-- Docker -->
+                <div
+                    class="w-10 h-10 rounded-xl bg-[#2496ED] flex items-center justify-center shadow-lg border border-white/5 hover:-translate-y-1 transition-transform"
+                >
+                    <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-plain.svg"
+                        alt="Docker"
+                        class="w-6 h-6 invert brightness-0"
+                    />
+                </div>
+                <!-- PostgreSQL -->
+                <div
+                    class="w-10 h-10 rounded-xl bg-[#336791] flex items-center justify-center shadow-lg border border-white/5 hover:-translate-y-1 transition-transform"
+                >
+                    <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-plain.svg"
+                        alt="PostgreSQL"
+                        class="w-6 h-6 invert brightness-0"
+                    />
+                </div>
             </div>
         </div>
 
@@ -113,10 +181,11 @@
         <a
             use:reveal={{ delay: 200 }}
             href="mailto:email@example.com"
-            class="rounded-3xl bg-gradient-to-br from-brand-accent/20 to-brand-accent/5 border border-brand-accent/20 p-6 flex flex-col items-center justify-center text-center hover:bg-brand-accent/20 transition-all cursor-pointer"
+            class="rounded-3xl bg-gradient-to-br from-brand-accent to-blue-600 border border-brand-accent/20 p-6 flex flex-col items-center justify-center text-center hover:scale-[1.02] transition-all cursor-pointer shadow-xl shadow-brand-accent/20"
         >
-            <Mail size={32} class="mb-2 text-brand-accent" />
-            <span class="font-bold text-lg text-white">Get in Touch</span>
+            <Mail size={32} class="mb-2 text-white" />
+            <span class="font-bold text-lg text-white">Let's Talk</span>
+            <p class="text-blue-100 text-xs mt-1">Reply in 12h</p>
         </a>
 
         <!-- Stats/Other (1x1) -->
@@ -125,12 +194,17 @@
             class="rounded-3xl bg-brand-charcoal border border-white/5 p-6 flex flex-col items-center justify-center text-center group hover:border-brand-accent/30 transition-colors"
         >
             <div
-                class="bg-orange-500/10 w-12 h-12 rounded-full flex items-center justify-center mb-4 text-orange-400 group-hover:scale-110 transition-transform"
+                class="bg-[#181717] w-14 h-14 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg border border-white/5"
             >
-                <Cpu size={20} />
+                <!-- GitHub Icon -->
+                <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+                    class="w-8 h-8 invert"
+                    alt="GitHub"
+                />
             </div>
             <h3 class="text-xl font-semibold">Open Source</h3>
-            <p class="text-gray-400">Contributor</p>
+            <p class="text-gray-400 text-sm">Contributor</p>
         </div>
     </div>
 </section>
