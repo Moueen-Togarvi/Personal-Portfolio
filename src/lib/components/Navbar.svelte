@@ -25,48 +25,56 @@
   });
 </script>
 
-<nav
-  class="fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 w-[95%] max-w-6xl"
-  class:py-2={isScrolled}
-  class:py-4={!isScrolled}
->
-  <div
-    class="backdrop-blur-md bg-white/5 border border-white/10 rounded-full px-6 py-3 flex items-center justify-between shadow-lg shadow-black/20"
-  >
-    <a href="/" class="flex flex-col leading-tight group">
-      <h1
-        class="text-white font-bold text-base tracking-tight group-hover:text-brand-accent transition-colors"
-      >
-        Moueen Togarvi
-      </h1>
-      <div class="h-4 overflow-hidden relative w-32">
-        {#key roleIndex}
-          <p
-            in:fade={{ duration: 300 }}
-            class="text-gray-400 text-[10px] uppercase tracking-wider absolute top-0 left-0 whitespace-nowrap"
-          >
-            {roles[roleIndex]}
-          </p>
-        {/key}
-      </div>
-    </a>
-
-    <div
-      class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300"
-    >
-      <a href="/" class="hover:text-white transition-colors">Home</a>
-      <a href="/about" class="hover:text-white transition-colors">About</a>
-      <a href="/work" class="hover:text-white transition-colors">Work</a>
-      <a href="/contact" class="hover:text-white transition-colors">Contact</a>
+<nav class="group z-50">
+  <!-- Top Left Floating Info (Outside Navbar Pill) -->
+  <div class="fixed top-8 left-8 hidden md:block z-50">
+    <h1 class="text-white font-bold text-lg tracking-tight">Moueen Togarvi</h1>
+    <div class="h-6 overflow-hidden relative w-40">
+      {#key roleIndex}
+        <p
+          in:fade={{ duration: 300 }}
+          class="text-gray-500 text-sm tracking-wide absolute top-0 left-0 whitespace-nowrap"
+        >
+          {roles[roleIndex]}
+        </p>
+      {/key}
     </div>
+  </div>
 
-    <div class="flex items-center gap-3">
+  <!-- Centered Navbar Pill -->
+  <div
+    class="fixed top-4 left-1/2 -translate-x-1/2 transition-all duration-300 w-[90%] max-w-4xl"
+    class:py-2={isScrolled}
+    class:py-4={!isScrolled}
+  >
+    <div
+      class="backdrop-blur-md bg-white/5 border border-white/10 rounded-full px-6 py-3 flex items-center justify-between shadow-lg shadow-black/20"
+    >
+      <!-- Logo Inside Pill -->
       <a
-        href="/contact"
-        class="hidden sm:block px-4 py-1.5 bg-brand-accent/10 text-brand-accent border border-brand-accent/20 rounded-full text-xs hover:bg-brand-accent hover:text-white transition-all"
+        href="/"
+        class="text-xl font-bold tracking-tighter hover:text-brand-accent transition-colors"
       >
-        Let's Talk
+        MT<span class="text-brand-accent">_</span>
       </a>
+
+      <div
+        class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300"
+      >
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <a href="/about" class="hover:text-white transition-colors">About</a>
+        <a href="/work" class="hover:text-white transition-colors">Work</a>
+        <a href="/blog" class="hover:text-white transition-colors">Blog</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a
+          href="/contact"
+          class="hidden sm:block px-4 py-1.5 bg-brand-accent/10 text-brand-accent border border-brand-accent/20 rounded-full text-xs hover:bg-brand-accent hover:text-white transition-all"
+        >
+          Let's Talk
+        </a>
+      </div>
     </div>
   </div>
 </nav>

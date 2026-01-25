@@ -3,6 +3,10 @@
     import { fade } from "svelte/transition";
     import { Briefcase, FileText, Mail, Circle } from "lucide-svelte";
 
+    // Top Left Info Rotation
+    const roles = ["Software Developer", "AI Developer", "Django Developer"];
+    let roleIndex = 0;
+
     // Main Headline Typewriter (Spelling Animation)
     const phrases = ["Web Experiences.", "Scalable Systems.", "Modern UI/UX."];
     let phraseIndex = 0;
@@ -10,6 +14,11 @@
     let isDeleting = false;
 
     onMount(() => {
+        // Role Rotation Timer
+        const roleInterval = setInterval(() => {
+            roleIndex = (roleIndex + 1) % roles.length;
+        }, 4500);
+
         let timer;
         const typeWriter = () => {
             const currentPhrase = phrases[phraseIndex];
@@ -44,7 +53,9 @@
             }
         };
         typeWriter();
-        return () => clearTimeout(timer);
+        return () => {
+            clearTimeout(timer);
+        };
     });
 
     // Tech Stack with real logos
@@ -103,7 +114,6 @@
     ></div>
 
     <!-- Center Content -->
-
     <div class="relative z-10 flex flex-col items-center text-center mt-10">
         <!-- Avatar Circle -->
         <div
