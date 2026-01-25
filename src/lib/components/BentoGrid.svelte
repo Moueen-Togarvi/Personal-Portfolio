@@ -1,210 +1,364 @@
+<script context="module">
+    import { ArrowUpRight } from "lucide-svelte";
+</script>
+
 <script lang="ts">
     import {
         User,
         MapPin,
         Briefcase,
-        Mail,
         Zap,
         Terminal,
-        Cpu,
+        Code2,
+        Globe,
+        Sparkles,
     } from "lucide-svelte";
+    import { onMount } from "svelte";
     import { reveal } from "$lib/actions/reveal";
+
+    // Mouse Spotlight Effect
+    let cards: HTMLElement[] = [];
+
+    function handleMouseMove(e: MouseEvent) {
+        cards.forEach((card) => {
+            if (!card) return;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            card.style.setProperty("--mouse-x", `${x}px`);
+            card.style.setProperty("--mouse-y", `${y}px`);
+        });
+    }
+
+    /* Premium Stack Data */
+    const stack = [
+        {
+            name: "SvelteKit",
+            bg: "bg-[#FF3E00]/10",
+            border: "border-[#FF3E00]/20",
+            text: "text-[#FF3E00]",
+            icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/svelte/svelte-plain.svg",
+            invert: true,
+        },
+        {
+            name: "Django",
+            bg: "bg-[#092e20]/40",
+            border: "border-[#092e20]",
+            text: "text-emerald-400",
+            icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg",
+            invert: true,
+        },
+        {
+            name: "Tailwind",
+            bg: "bg-[#38bdf8]/10",
+            border: "border-[#38bdf8]/20",
+            text: "text-[#38bdf8]",
+            icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+            invert: false,
+        },
+        {
+            name: "Python",
+            bg: "bg-blue-500/10",
+            border: "border-blue-500/20",
+            text: "text-blue-400",
+            icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-plain.svg",
+            invert: true,
+        },
+        {
+            name: "PostgreSQL",
+            bg: "bg-indigo-500/10",
+            border: "border-indigo-500/20",
+            text: "text-indigo-400",
+            icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-plain.svg",
+            invert: true,
+        },
+        {
+            name: "Docker",
+            bg: "bg-sky-500/10",
+            border: "border-sky-500/20",
+            text: "text-sky-400",
+            icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-plain.svg",
+            invert: true,
+        },
+    ];
 </script>
 
-<section id="about" class="py-20 px-4 max-w-7xl mx-auto">
-    <div
-        class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 auto-rows-[200px]"
-    >
-        <!-- Large Bio Card (2x2) -->
+<section
+    class="py-24 px-4 max-w-7xl mx-auto"
+    on:mousemove={handleMouseMove}
+    role="region"
+    aria-label="Bento Grid"
+>
+    <!-- Spotlight Group -->
+    <div class="grid grid-cols-1 md:grid-cols-6 gap-6 md:auto-rows-[180px]">
+        <!-- 1. Bio Card (4 cols, 2 rows) -->
         <div
+            bind:this={cards[0]}
             use:reveal={{ delay: 0 }}
-            class="md:col-span-2 md:row-span-2 rounded-3xl bg-brand-charcoal border border-white/5 p-8 flex flex-col justify-between group hover:border-brand-accent/30 transition-colors relative overflow-hidden"
+            class="group md:col-span-4 md:row-span-2 relative rounded-[32px] bg-[#1a1a1a] border border-white/10 p-8 flex flex-col justify-between overflow-hidden spotlight-card"
         >
+            <div class="spotlight-overlay"></div>
             <div
-                class="absolute top-0 right-0 w-64 h-64 bg-brand-accent/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"
+                class="absolute top-0 right-0 w-80 h-80 bg-brand-accent/5 rounded-full blur-[100px] -mr-20 -mt-20 pointer-events-none transition-opacity duration-300 group-hover:opacity-100 opacity-50"
             ></div>
 
             <div class="relative z-10">
-                <div
-                    class="bg-brand-accent/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-6 text-brand-accent"
-                >
-                    <User size={24} />
-                </div>
-                <h2 class="text-3xl font-bold mb-4">About Me</h2>
-                <p class="text-gray-400 text-lg leading-relaxed">
-                    I'm a Full Stack Developer with a passion for building
-                    scalable, high-performance web applications. I specialize in <strong
-                        >SvelteKit</strong
+                <div class="flex items-center gap-4 mb-6">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-brand-accent"
                     >
-                    and <strong>Django</strong>, bridging the gap between
-                    rigorous backend logic and beautiful frontend interfaces.
+                        <Sparkles size={24} />
+                    </div>
+                    <h2
+                        class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400"
+                    >
+                        About Me
+                    </h2>
+                </div>
+                <p class="text-gray-400 text-lg leading-relaxed max-w-2xl">
+                    I forge <span class="text-white font-medium"
+                        >high-performance digital products</span
+                    >. Specializing in
+                    <span class="text-brand-accent">SvelteKit</span>
+                    and <span class="text-emerald-400">Django</span>, I bridge
+                    the gap between rigorous backend logic and fluid,
+                    motion-rich frontend interfaces.
                 </p>
             </div>
-            <div class="mt-6 flex flex-wrap gap-2 relative z-10">
+
+            <div class="mt-auto pt-6 flex flex-wrap gap-2 relative z-10">
                 <span
-                    class="px-3 py-1 rounded-full bg-white/5 text-sm border border-white/10"
-                    >Full Stack</span
+                    class="px-4 py-1.5 rounded-full bg-white/5 text-xs font-medium border border-white/5 hover:bg-white/10 transition-colors"
+                    >🚀 Performance Obsessed</span
                 >
                 <span
-                    class="px-3 py-1 rounded-full bg-white/5 text-sm border border-white/10"
-                    >UI/UX</span
+                    class="px-4 py-1.5 rounded-full bg-white/5 text-xs font-medium border border-white/5 hover:bg-white/10 transition-colors"
+                    >🎨 Pixel Perfect</span
                 >
                 <span
-                    class="px-3 py-1 rounded-full bg-white/5 text-sm border border-white/10"
-                    >AI/ML Enthusiast</span
+                    class="px-4 py-1.5 rounded-full bg-white/5 text-xs font-medium border border-white/5 hover:bg-white/10 transition-colors"
+                    >🧠 System Architecture</span
                 >
             </div>
         </div>
 
-        <!-- Location Card (1x1) -->
+        <!-- 2. Experience (Moved to Top Right - 2 cols, 2 rows to match Bio height) -->
         <div
+            bind:this={cards[1]}
             use:reveal={{ delay: 100 }}
-            class="rounded-3xl bg-brand-charcoal border border-white/5 p-6 flex flex-col items-center justify-center text-center group hover:border-brand-accent/30 transition-colors relative overflow-hidden"
+            class="md:col-span-2 md:row-span-2 relative rounded-[32px] bg-[#1a1a1a] border border-white/10 p-8 flex flex-col items-center justify-center text-center overflow-hidden spotlight-card group"
         >
+            <div class="spotlight-overlay"></div>
+            <!-- Background Gradient Mesh -->
             <div
-                class="absolute inset-0 bg-[url('https://api.mapbox.com/styles/v1/mapbox/dark-v10/static/0,0,2,0/300x300?access_token=YOUR_TOKEN')] opacity-20 bg-cover bg-center grayscale mix-blend-overlay"
+                class="absolute inset-0 bg-gradient-to-b from-transparent via-brand-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
             ></div>
+
             <div
-                class="bg-[#0f172a] border border-white/5 w-14 h-14 rounded-2xl flex items-center justify-center mb-4 text-emerald-400 group-hover:scale-110 transition-transform shadow-lg z-10"
+                class="w-20 h-20 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center text-brand-accent mb-6 relative z-10 group-hover:scale-110 transition-transform duration-500 shadow-xl"
             >
-                <MapPin size={24} class="text-emerald-400" />
+                <Briefcase size={32} />
             </div>
-            <h3 class="text-xl font-semibold relative z-10">Cybercity</h3>
-            <p class="text-gray-400 text-sm relative z-10">Remote Capable 🌏</p>
+
+            <div class="relative z-10">
+                <h3 class="text-5xl font-bold text-white tracking-tighter mb-2">
+                    5+
+                </h3>
+                <p
+                    class="text-gray-400 font-medium uppercase tracking-widest text-sm"
+                >
+                    Years Experience
+                </p>
+                <div
+                    class="mt-4 flex items-center justify-center gap-2 text-xs text-gray-500 bg-white/5 px-3 py-1 rounded-full w-fit mx-auto border border-white/5"
+                >
+                    <span
+                        class="w-2 h-2 rounded-full bg-green-500 animate-pulse"
+                    ></span>
+                    Professional Dev
+                </div>
+            </div>
         </div>
 
-        <!-- Experience Card (1x1) -->
+        <!-- 3. Floating Testimonials (New - 3 cols, 2 rows) -->
         <div
+            bind:this={cards[2]}
             use:reveal={{ delay: 200 }}
-            class="rounded-3xl bg-brand-charcoal border border-white/5 p-6 flex flex-col items-center justify-center text-center group hover:border-brand-accent/30 transition-colors"
+            class="md:col-span-3 md:row-span-2 relative rounded-[32px] bg-[#1a1a1a] border border-white/10 overflow-hidden spotlight-card flex items-center justify-center group"
         >
-            <div
-                class="bg-[#3b82f6]/10 border border-[#3b82f6]/20 w-14 h-14 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg relative"
-            >
-                <div
-                    class="absolute inset-0 bg-blue-500 blur-xl opacity-20"
-                ></div>
-                <Briefcase size={24} class="text-brand-accent relative z-10" />
-            </div>
-            <h3
-                class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-500"
-            >
-                5+ Years
-            </h3>
-            <p class="text-gray-400 text-sm">Pro Development</p>
-        </div>
+            <div class="spotlight-overlay"></div>
 
-        <!-- Tech Stack (2x1) -->
-        <div
-            use:reveal={{ delay: 100 }}
-            class="md:col-span-2 rounded-3xl bg-brand-charcoal border border-white/5 p-8 flex flex-col justify-between relative overflow-hidden group hover:border-brand-accent/30 transition-colors"
-        >
+            <!-- Animated Floating Cards -->
             <div
-                class="absolute -right-8 -bottom-8 text-white/5 transform rotate-[-15deg]"
+                class="relative w-full h-full p-8 flex items-center justify-center"
             >
-                <Terminal size={140} />
-            </div>
-            <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
-                <Zap class="text-yellow-400 fill-yellow-400" size={20} />
-                <span
-                    class="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400"
-                    >Engineering Stack</span
+                <!-- Card 1 -->
+                <div
+                    class="absolute top-1/4 left-8 bg-[#252525] border border-white/10 p-4 rounded-xl shadow-2xl transform -rotate-6 transition-transform hover:scale-105 hover:-rotate-3 hover:z-20 w-56 animate-float-slow"
                 >
-            </h3>
+                    <p class="text-gray-300 text-sm font-medium italic">
+                        "Working with him was a game changer!"
+                    </p>
+                    <p class="text-gray-500 text-xs mt-3 text-right">
+                        - @pranavnb
+                    </p>
+                </div>
 
-            <!-- Mini App Icon Grid for Tech Stack -->
-            <div class="flex flex-wrap gap-3 relative z-10">
-                <!-- Svelte -->
+                <!-- Card 2 -->
                 <div
-                    class="w-10 h-10 rounded-xl bg-[#FF3E00] flex items-center justify-center shadow-lg border border-white/5 hover:-translate-y-1 transition-transform"
+                    class="absolute bottom-1/4 right-8 bg-[#252525] border border-white/10 p-4 rounded-xl shadow-2xl transform rotate-3 transition-transform hover:scale-105 hover:rotate-1 hover:z-20 w-56 animate-float-delayed"
                 >
-                    <img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/svelte/svelte-plain.svg"
-                        alt="Svelte"
-                        class="w-6 h-6 invert brightness-0"
-                    />
+                    <p class="text-gray-300 text-sm font-medium italic">
+                        "Conversions increased by 200%."
+                    </p>
+                    <p class="text-gray-500 text-xs mt-3 text-right">
+                        - @vijaynb
+                    </p>
                 </div>
-                <!-- Django -->
-                <div
-                    class="w-10 h-10 rounded-xl bg-[#092e20] flex items-center justify-center shadow-lg border border-white/5 hover:-translate-y-1 transition-transform"
-                >
-                    <img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg"
-                        alt="Django"
-                        class="w-6 h-6 invert brightness-0"
-                    />
-                </div>
-                <!-- Tailwind -->
-                <div
-                    class="w-10 h-10 rounded-xl bg-[#0B1120] flex items-center justify-center shadow-lg border border-white/5 hover:-translate-y-1 transition-transform"
-                >
-                    <img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
-                        alt="Tailwind"
-                        class="w-6 h-6"
-                    />
-                </div>
-                <!-- Python -->
-                <div
-                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#3776AB] to-[#1e4a6e] flex items-center justify-center shadow-lg border border-white/5 hover:-translate-y-1 transition-transform"
-                >
-                    <img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-plain.svg"
-                        alt="Python"
-                        class="w-6 h-6 invert brightness-0"
-                    />
-                </div>
-                <!-- Docker -->
-                <div
-                    class="w-10 h-10 rounded-xl bg-[#2496ED] flex items-center justify-center shadow-lg border border-white/5 hover:-translate-y-1 transition-transform"
-                >
-                    <img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-plain.svg"
-                        alt="Docker"
-                        class="w-6 h-6 invert brightness-0"
-                    />
-                </div>
-                <!-- PostgreSQL -->
-                <div
-                    class="w-10 h-10 rounded-xl bg-[#336791] flex items-center justify-center shadow-lg border border-white/5 hover:-translate-y-1 transition-transform"
-                >
-                    <img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-plain.svg"
-                        alt="PostgreSQL"
-                        class="w-6 h-6 invert brightness-0"
-                    />
+
+                <!-- Center Text -->
+                <div class="text-center relative z-0 opacity-30 mt-4">
+                    <h3
+                        class="text-3xl font-bold text-white uppercase tracking-widest"
+                    >
+                        Feedback
+                    </h3>
                 </div>
             </div>
         </div>
 
-        <!-- Connect Card (1x1 or 2x1 if layout permits, keeping grid tight) -->
+        <!-- 4. Open Source / Github (3 cols, 2 rows) - Updated Graph -->
         <a
-            use:reveal={{ delay: 200 }}
-            href="mailto:email@example.com"
-            class="rounded-3xl bg-gradient-to-br from-brand-accent to-blue-600 border border-brand-accent/20 p-6 flex flex-col items-center justify-center text-center hover:scale-[1.02] transition-all cursor-pointer shadow-xl shadow-brand-accent/20"
+            bind:this={cards[3]}
+            use:reveal={{ delay: 250 }}
+            href="https://github.com/Moueen-Togarvi"
+            target="_blank"
+            class="md:col-span-3 md:row-span-2 relative rounded-[32px] bg-[#0d1117] border border-white/10 p-8 flex flex-col justify-between overflow-hidden spotlight-card group cursor-pointer"
         >
-            <Mail size={32} class="mb-2 text-white" />
-            <span class="font-bold text-lg text-white">Let's Talk</span>
-            <p class="text-blue-100 text-xs mt-1">Reply in 12h</p>
-        </a>
+            <div class="spotlight-overlay"></div>
 
-        <!-- Stats/Other (1x1) -->
-        <div
-            use:reveal={{ delay: 300 }}
-            class="rounded-3xl bg-brand-charcoal border border-white/5 p-6 flex flex-col items-center justify-center text-center group hover:border-brand-accent/30 transition-colors"
-        >
-            <div
-                class="bg-[#181717] w-14 h-14 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg border border-white/5"
-            >
-                <!-- GitHub Icon -->
-                <img
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
-                    class="w-8 h-8 invert"
-                    alt="GitHub"
+            <!-- Top Header -->
+            <div class="relative z-10 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center border border-white/5"
+                    >
+                        <img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+                            class="w-6 h-6 invert"
+                            alt="GitHub"
+                        />
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">
+                            Open Source
+                        </h3>
+                        <p class="text-gray-400 text-xs">@Moueen-Togarvi</p>
+                    </div>
+                </div>
+                <ArrowUpRight
+                    class="text-gray-500 group-hover:text-white transition-colors"
+                    size={20}
                 />
             </div>
-            <h3 class="text-xl font-semibold">Open Source</h3>
-            <p class="text-gray-400 text-sm">Contributor</p>
-        </div>
+
+            <!-- Realistic Contribution Graph -->
+            <div class="mt-8 relative z-10">
+                <div
+                    class="flex gap-[3px] opacity-70 group-hover:opacity-100 transition-opacity justify-end"
+                >
+                    {#each Array(16) as _, weekIndex}
+                        <div class="flex flex-col gap-[3px]">
+                            {#each Array(7) as _, dayIndex}
+                                <div
+                                    class={`w-2.5 h-2.5 rounded-[2px] transition-colors duration-300 hover:bg-[#39d353]`}
+                                    style={`background-color: ${
+                                        Math.random() > 0.7
+                                            ? "#161b22"
+                                            : Math.random() > 0.7
+                                              ? "#0e4429"
+                                              : Math.random() > 0.6
+                                                ? "#006d32"
+                                                : Math.random() > 0.5
+                                                  ? "#26a641"
+                                                  : "#39d353"
+                                    }`}
+                                ></div>
+                            {/each}
+                        </div>
+                    {/each}
+                </div>
+                <div
+                    class="flex items-center justify-between mt-3 text-[10px] text-gray-500"
+                >
+                    <span>Less</span>
+                    <div class="flex gap-[2px]">
+                        <div
+                            class="w-2.5 h-2.5 rounded-[2px] bg-[#161b22]"
+                        ></div>
+                        <div
+                            class="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429]"
+                        ></div>
+                        <div
+                            class="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]"
+                        ></div>
+                        <div
+                            class="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]"
+                        ></div>
+                        <div
+                            class="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]"
+                        ></div>
+                    </div>
+                    <span>More</span>
+                </div>
+            </div>
+        </a>
     </div>
 </section>
+
+<style>
+    .spotlight-card {
+        --mouse-x: 0px;
+        --mouse-y: 0px;
+    }
+
+    .spotlight-overlay {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+            800px circle at var(--mouse-x) var(--mouse-y),
+            rgba(255, 255, 255, 0.06),
+            transparent 40%
+        );
+        z-index: 2;
+        transition: opacity 0.5s;
+    }
+
+    @keyframes float-slow {
+        0%,
+        100% {
+            transform: translateY(0) rotate(-6deg);
+        }
+        50% {
+            transform: translateY(-10px) rotate(-6deg);
+        }
+    }
+    .animate-float-slow {
+        animation: float-slow 6s ease-in-out infinite;
+    }
+
+    @keyframes float-delayed {
+        0%,
+        100% {
+            transform: translateY(0) rotate(3deg);
+        }
+        50% {
+            transform: translateY(-10px) rotate(3deg);
+        }
+    }
+    .animate-float-delayed {
+        animation: float-delayed 7s ease-in-out infinite 1s;
+    }
+</style>

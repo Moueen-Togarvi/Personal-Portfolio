@@ -188,14 +188,27 @@
         </div>
 
         <!-- Open to Work Badge -->
-        <div class="mt-12">
+        <!-- Open to Work Badge (Glassy Neon Fusion) -->
+        <div class="mt-12 relative group cursor-default">
+            <!-- Neon Glow Background/Ring Effect -->
             <div
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/5 text-green-400 text-sm font-medium animate-pulse-slow"
+                class="absolute -inset-[1px] rounded-full bg-green-500/30 blur-md group-hover:bg-green-500/50 transition-all duration-500"
+            ></div>
+
+            <!-- Glassy Container -->
+            <div
+                class="relative px-6 py-2.5 rounded-full bg-white/5 backdrop-blur-md border border-green-500/30 flex items-center gap-3 shadow-[0_0_15px_rgba(34,197,94,0.1)] group-hover:shadow-[0_0_25px_rgba(34,197,94,0.3)] transition-all duration-500"
             >
-                <div
-                    class="w-2 h-2 rounded-full bg-green-500 animate-pulse"
-                ></div>
-                Open to Work
+                <div class="relative">
+                    <div
+                        class="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_10px_#4ade80] animate-pulse"
+                    ></div>
+                </div>
+                <span
+                    class="text-sm font-medium text-green-100 tracking-wide drop-shadow-[0_0_5px_rgba(34,197,94,0.5)]"
+                >
+                    Open to Work
+                </span>
             </div>
         </div>
     </div>
