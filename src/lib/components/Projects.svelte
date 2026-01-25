@@ -1,0 +1,46 @@
+<script>
+    import ProjectCard from "./ProjectCard.svelte";
+
+    const projects = [
+        {
+            title: "Neon E-Commerce",
+            description:
+                "A futuristic shopping experience with real-time inventory and 3D product previews.",
+            tags: ["SvelteKit", "Three.js", "Stripe"],
+            demoUrl: "#",
+            repoUrl: "#",
+        },
+        {
+            title: "AI Dashboard",
+            description:
+                "Analytics platform visualizing large datasets with machine learning insights.",
+            tags: ["Django", "Python", "D3.js"],
+            demoUrl: "#",
+            repoUrl: "#",
+        },
+        {
+            title: "Social Connect",
+            description:
+                "Real-time messaging app with end-to-end encryption and glassmorphic UI.",
+            tags: ["Socket.io", "Node.js", "Tailwind"],
+            demoUrl: "#",
+            repoUrl: "#",
+        },
+    ];
+</script>
+
+<section id="work" class="py-24 px-4 max-w-7xl mx-auto">
+    <div class="mb-12">
+        <h2 class="text-4xl font-bold mb-4">Selected Work</h2>
+        <p class="text-gray-400 max-w-xl">
+            A showcase of recent projects blending performance, design, and
+            interactivity.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {#each projects as project}
+            <ProjectCard {...project} />
+        {/each}
+    </div>
+</section>
