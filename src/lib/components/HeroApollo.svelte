@@ -1,14 +1,43 @@
 <script>
     import { Briefcase, FileText, Mail, Circle } from "lucide-svelte";
 
-    // Placeholder branding colors for icons to match the vibe
+    // Tech Stack with real logos
     const stack = [
-        { name: "Framer", color: "bg-black text-white" }, // Placeholder
-        { name: "React", color: "bg-blue-900 text-blue-400" },
-        { name: "JS", color: "bg-yellow-900 text-yellow-400" },
-        { name: "Svelte", color: "bg-orange-900 text-orange-400" },
-        { name: "Tailwind", color: "bg-cyan-900 text-cyan-400" },
-        { name: "Three", color: "bg-gray-800 text-white" },
+        {
+            name: "Django",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg",
+            bg: "bg-white/10",
+        },
+        {
+            name: "Python",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
+            bg: "bg-white/5",
+        },
+        {
+            name: "JavaScript",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+            bg: "bg-yellow-500/10",
+        },
+        {
+            name: "Svelte",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/svelte/svelte-original.svg",
+            bg: "bg-orange-500/10",
+        },
+        {
+            name: "HTML5",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
+            bg: "bg-orange-600/10",
+        },
+        {
+            name: "Tailwind",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+            bg: "bg-cyan-500/10",
+        },
+        {
+            name: "Docker",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",
+            bg: "bg-blue-500/10",
+        },
     ];
 </script>
 
@@ -73,16 +102,30 @@
 
         <!-- Tech Stack Row (Floating below avatar) -->
         <div
-            class="flex items-center gap-2 mb-8 -mt-16 relative z-20 p-2 rounded-2xl bg-black/50 backdrop-blur-md border border-white/5"
+            class="mb-8 -mt-16 relative z-20 w-full max-w-lg overflow-hidden mask-gradient"
         >
-            {#each stack as tech}
-                <div
-                    class={`w-10 h-10 rounded-xl flex items-center justify-center text-[10px] font-bold border border-white/5 ${tech.color} hover:scale-110 transition-transform cursor-default`}
-                    title={tech.name}
-                >
-                    {tech.name[0]}
-                </div>
-            {/each}
+            <!-- Scrolling Wrapper -->
+            <div class="flex gap-4 w-max animate-marquee hover:pause">
+                <!-- Duplicate list for seamless infinite scroll -->
+                {#each [...stack, ...stack, ...stack] as tech}
+                    <div
+                        class={`w-12 h-12 flex-shrink-0 rounded-xl flex items-center justify-center border border-white/5 bg-transparent hover:scale-110 transition-transform cursor-default group/icon relative`}
+                    >
+                        <img
+                            src={tech.src}
+                            alt={tech.name}
+                            class="w-7 h-7 object-contain opacity-90 group-hover/icon:opacity-100 transition-opacity"
+                        />
+
+                        <!-- Tooltip -->
+                        <div
+                            class="absolute -top-10 left-1/2 -translate-x-1/2 px-2 py-1 bg-black border border-white/20 rounded-md text-[10px] text-white opacity-0 group-hover/icon:opacity-100 transition-opacity whitespace-nowrap pointer-events-none"
+                        >
+                            {tech.name}
+                        </div>
+                    </div>
+                {/each}
+            </div>
         </div>
 
         <!-- Main Typography -->
@@ -144,5 +187,36 @@
     .animate-wave {
         animation: wave 2s infinite;
         transform-origin: 70% 70%;
+    }
+
+    @keyframes marquee {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-33.33%);
+        } /* Move 1/3 since we tripled the list */
+    }
+    .animate-marquee {
+        animation: marquee 20s linear infinite;
+    }
+    .hover\:pause:hover {
+        animation-play-state: paused;
+    }
+    .mask-gradient {
+        mask-image: linear-gradient(
+            to right,
+            transparent,
+            black 20%,
+            black 80%,
+            transparent
+        );
+        -webkit-mask-image: linear-gradient(
+            to right,
+            transparent,
+            black 10%,
+            black 90%,
+            transparent
+        );
     }
 </style>
