@@ -1,5 +1,6 @@
 <script>
     import { Code, Zap, Users, Award, BookOpen, Coffee } from "lucide-svelte";
+    import { reveal } from "$lib/actions/reveal";
 
     const skills = [
         {
@@ -134,8 +135,9 @@
                 Technical Skills
             </h2>
             <div class="grid md:grid-cols-3 gap-6">
-                {#each skills as skillSet}
+                {#each skills as skillSet, i}
                     <div
+                        use:reveal={{ delay: i * 100 }}
                         class="p-8 rounded-2xl bg-brand-charcoal border border-white/5"
                     >
                         <h3 class="text-xl font-bold mb-4 text-brand-accent">
@@ -162,8 +164,9 @@
                 Experience
             </h2>
             <div class="space-y-6">
-                {#each experience as job}
+                {#each experience as job, i}
                     <div
+                        use:reveal={{ delay: i * 100 }}
                         class="p-8 rounded-2xl bg-brand-charcoal border border-white/5 hover:border-brand-accent/30 transition-colors"
                     >
                         <div

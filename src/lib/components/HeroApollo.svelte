@@ -6,37 +6,44 @@
         {
             name: "Django",
             src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg",
-            bg: "bg-white/10",
+            bg: "bg-[#092e20]", // Dark Green
+            iconClass: "invert brightness-0", // White Icon
         },
         {
             name: "Python",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
-            bg: "bg-white/5",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-plain.svg",
+            bg: "bg-gradient-to-br from-[#3776AB] to-[#1e4a6e]", // Python Blue Gradient
+            iconClass: "invert brightness-0", // White Icon
         },
         {
             name: "JavaScript",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
-            bg: "bg-yellow-500/10",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-plain.svg",
+            bg: "bg-[#F7DF1E]", // JS Yellow
+            iconClass: "brightness-0 opacity-80", // Black Icon
         },
         {
             name: "Svelte",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/svelte/svelte-original.svg",
-            bg: "bg-orange-500/10",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/svelte/svelte-plain.svg",
+            bg: "bg-[#FF3E00]", // Svelte Orange
+            iconClass: "invert brightness-0", // White Icon
         },
         {
             name: "HTML5",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
-            bg: "bg-orange-600/10",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-plain.svg",
+            bg: "bg-[#E34F26]", // HTML Red
+            iconClass: "invert brightness-0", // White Icon
         },
         {
             name: "Tailwind",
             src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
-            bg: "bg-cyan-500/10",
+            bg: "bg-[#0B1120]", // Dark Navy
+            iconClass: "", // Keep original colors (Teal/Blue) as it looks good on dark
         },
         {
             name: "Docker",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",
-            bg: "bg-blue-500/10",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-plain.svg",
+            bg: "bg-[#2496ED]", // Docker Blue
+            iconClass: "invert brightness-0", // White Icon
         },
     ];
 </script>
@@ -88,10 +95,11 @@
                 class="absolute inset-0 rounded-full bg-black/50 overflow-hidden"
             >
                 <!-- Using a placeholder that looks like the reference (dark, silhouette-ish) -->
+                <!-- User uploaded profile picture -->
                 <img
-                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=500&auto=format&fit=crop"
-                    alt="Profile"
-                    class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 grayscale"
+                    src="/profile-bw.jpg"
+                    alt="Moueen Togarvi"
+                    class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700 grayscale"
                 />
             </div>
             <!-- Inner Shadow/Glow -->
@@ -109,12 +117,12 @@
                 <!-- Duplicate list for seamless infinite scroll -->
                 {#each [...stack, ...stack, ...stack] as tech}
                     <div
-                        class={`w-12 h-12 flex-shrink-0 rounded-xl flex items-center justify-center border border-white/5 bg-transparent hover:scale-110 transition-transform cursor-default group/icon relative`}
+                        class={`w-12 h-12 flex-shrink-0 rounded-[14px] flex items-center justify-center ${tech.bg} hover:scale-110 transition-transform cursor-default group/icon relative shadow-lg`}
                     >
                         <img
                             src={tech.src}
                             alt={tech.name}
-                            class="w-7 h-7 object-contain opacity-90 group-hover/icon:opacity-100 transition-opacity"
+                            class={`w-7 h-7 object-contain transition-opacity ${tech.iconClass || ""}`}
                         />
 
                         <!-- Tooltip -->

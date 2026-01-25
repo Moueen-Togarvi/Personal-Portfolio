@@ -1,5 +1,6 @@
 <script>
     import { PenTool, LayoutTemplate, Zap, Code2 } from "lucide-svelte";
+    import { reveal } from "$lib/actions/reveal";
 </script>
 
 <section id="services" class="py-24 px-4 max-w-7xl mx-auto">
@@ -30,6 +31,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
         <!-- Website Design -->
         <div
+            use:reveal={{ delay: 0 }}
             class="group p-8 rounded-[32px] bg-brand-charcoal border border-white/5 hover:border-brand-accent/30 transition-all"
         >
             <div class="flex items-start gap-4 mb-6">
@@ -67,6 +69,7 @@
 
         <!-- Optimization -->
         <div
+            use:reveal={{ delay: 100 }}
             class="group p-8 rounded-[32px] bg-brand-charcoal border border-white/5 hover:border-brand-accent/30 transition-all"
         >
             <div class="flex items-start gap-4 mb-6">
@@ -110,6 +113,7 @@
 
         <!-- Custom Code -->
         <div
+            use:reveal={{ delay: 200 }}
             class="group col-span-1 md:col-span-2 p-8 rounded-[32px] bg-brand-charcoal border border-white/5 hover:border-brand-accent/30 transition-all flex flex-col md:flex-row items-center gap-8"
         >
             <div class="flex-1">

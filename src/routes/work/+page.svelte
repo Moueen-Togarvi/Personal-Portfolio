@@ -1,5 +1,6 @@
 <script>
     import ProjectCard from "$lib/components/ProjectCard.svelte";
+    import { reveal } from "$lib/actions/reveal";
 
     const projects = [
         {
@@ -84,8 +85,10 @@
 
         <!-- Projects Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {#each projects as project}
-                <ProjectCard {...project} />
+            {#each projects as project, i}
+                <div use:reveal={{ delay: i * 100 }}>
+                    <ProjectCard {...project} />
+                </div>
             {/each}
         </div>
 

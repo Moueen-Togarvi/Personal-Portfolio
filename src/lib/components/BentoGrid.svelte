@@ -8,6 +8,7 @@
         Terminal,
         Cpu,
     } from "lucide-svelte";
+    import { reveal } from "$lib/actions/reveal";
 </script>
 
 <section id="about" class="py-20 px-4 max-w-7xl mx-auto">
@@ -16,6 +17,7 @@
     >
         <!-- Large Bio Card (2x2) -->
         <div
+            use:reveal={{ delay: 0 }}
             class="md:col-span-2 md:row-span-2 rounded-3xl bg-brand-charcoal border border-white/5 p-8 flex flex-col justify-between group hover:border-brand-accent/30 transition-colors relative overflow-hidden"
         >
             <div
@@ -56,6 +58,7 @@
 
         <!-- Location Card (1x1) -->
         <div
+            use:reveal={{ delay: 100 }}
             class="rounded-3xl bg-brand-charcoal border border-white/5 p-6 flex flex-col items-center justify-center text-center group hover:border-brand-accent/30 transition-colors"
         >
             <div
@@ -69,6 +72,7 @@
 
         <!-- Experience Card (1x1) -->
         <div
+            use:reveal={{ delay: 200 }}
             class="rounded-3xl bg-brand-charcoal border border-white/5 p-6 flex flex-col items-center justify-center text-center group hover:border-brand-accent/30 transition-colors"
         >
             <div
@@ -82,6 +86,7 @@
 
         <!-- Tech Stack (2x1) -->
         <div
+            use:reveal={{ delay: 100 }}
             class="md:col-span-2 rounded-3xl bg-brand-charcoal border border-white/5 p-8 flex flex-col justify-center relative overflow-hidden group hover:border-brand-accent/30 transition-colors"
         >
             <div
@@ -106,6 +111,7 @@
 
         <!-- Connect Card (1x1 or 2x1 if layout permits, keeping grid tight) -->
         <a
+            use:reveal={{ delay: 200 }}
             href="mailto:email@example.com"
             class="rounded-3xl bg-gradient-to-br from-brand-accent/20 to-brand-accent/5 border border-brand-accent/20 p-6 flex flex-col items-center justify-center text-center hover:bg-brand-accent/20 transition-all cursor-pointer"
         >
@@ -115,6 +121,7 @@
 
         <!-- Stats/Other (1x1) -->
         <div
+            use:reveal={{ delay: 300 }}
             class="rounded-3xl bg-brand-charcoal border border-white/5 p-6 flex flex-col items-center justify-center text-center group hover:border-brand-accent/30 transition-colors"
         >
             <div
