@@ -6,6 +6,7 @@
     import Projects from "$lib/components/Projects.svelte";
     import Testimonials from "$lib/components/Testimonials.svelte";
     import ContactForm from "$lib/components/ContactForm.svelte";
+    import HeroApollo from "$lib/components/HeroApollo.svelte";
 </script>
 
 <svelte:head>
@@ -16,7 +17,15 @@
     />
 </svelte:head>
 
-<Hero />
+<HeroApollo />
+<div
+    class="opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-500 border-t border-white/10"
+>
+    <p class="text-center py-4 text-xs uppercase tracking-widest text-gray-600">
+        Previous Design Below
+    </p>
+    <Hero />
+</div>
 <BentoGrid />
 <Services />
 <Integrations />
