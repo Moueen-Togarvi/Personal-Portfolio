@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { fade } from "svelte/transition";
+  import { Github, Linkedin } from "lucide-svelte";
 
   let isScrolled = false;
 
@@ -67,12 +68,22 @@
         <a href="/blog" class="hover:text-white transition-colors">Blog</a>
       </div>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-4">
         <a
-          href="/contact"
-          class="hidden sm:block px-4 py-1.5 bg-brand-accent/10 text-brand-accent border border-brand-accent/20 rounded-full text-xs hover:bg-brand-accent hover:text-white transition-all"
+          href="https://github.com/Moueen-Togarvi"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-gray-400 hover:text-white hover:scale-110 transition-all"
         >
-          Let's Talk
+          <Github class="w-5 h-5" />
+        </a>
+        <a
+          href="https://linkedin.com/in/moueen-togarvi"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-gray-400 hover:text-[#0077b5] hover:scale-110 transition-all"
+        >
+          <Linkedin class="w-5 h-5" />
         </a>
       </div>
     </div>
