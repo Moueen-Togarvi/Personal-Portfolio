@@ -241,42 +241,47 @@
             </div>
         </div>
 
-        <!-- 2. Experience (Typographic Impact - Option 2 - Structural Match) -->
+        <!-- 2. Experience (Massive, Transparent, Custom Height) -->
         <div
             bind:this={cards[1]}
             use:reveal={{ delay: 100 }}
-            class="md:col-span-2 md:row-span-2 relative rounded-[32px] bg-[#181818] border border-white/5 p-8 flex flex-col justify-center overflow-hidden spotlight-card group"
+            class="md:col-span-2 md:row-span-2 relative p-0 flex items-center justify-center overflow-visible spotlight-card group"
         >
-            <div class="spotlight-overlay"></div>
+            <!-- <div class="spotlight-overlay"></div> -->
 
-            <!-- Green Accent Dot (Floating Top Center-Right) -->
+            <!-- Massive Number Container (Centered & Full Height) -->
             <div
-                class="absolute top-10 left-[60%] w-4 h-4 rounded-full bg-[#00ff9d] shadow-[0_0_20px_rgba(0,255,157,0.6)] z-20"
-            ></div>
+                class="flex-1 flex items-center justify-center h-full relative pl-0 md:pl-0"
+            >
+                <!-- Wrapper for Dot Positioning -->
+                <div class="relative flex items-center justify-center">
+                    <!-- The Dot (Custom Position: Top Right relative to the digit) -->
+                    <!-- USER: Adjust 'top' and 'right' here to move the dot -->
+                    <div
+                        class="absolute -top-0.5 right-[20%] w-2 h-2 rounded-full bg-[#00ff9d] shadow-[0_0_25px_rgba(0,255,157,0.8)] z-20 animate-pulse"
+                    ></div>
 
-            <!-- Massive Number (Left Aligned) -->
-            <div class="flex items-center justify-start pl-2 md:pl-4 h-full">
-                <h2
-                    class="text-[140px] leading-[0.75] font-black text-white tracking-tighter relative z-10 flex items-start"
-                >
-                    5<span class="text-white text-[80px] leading-none mt-4 ml-1"
-                        >+</span
+                    <h2
+                        class="text-[180px] leading-[0.65] font-black text-white tracking-tighter relative z-10 flex items-start select-none"
                     >
-                </h2>
+                        5<span
+                            class="text-white text-[100px] leading-none mt-4 ml-0"
+                            >+</span
+                        >
+                    </h2>
+                </div>
             </div>
 
             <!-- Vertical Label (Right Side - Reading Up) -->
             <div
-                class="absolute right-8 top-1/2 -translate-y-1/2 rotate-180 text-right h-[80%] flex items-center"
+                class="absolute right-10 top-25 -translate-y-1/2 rotate-180 text-right h-full flex items-center pointer-events-none"
                 style="writing-mode: vertical-rl;"
             >
                 <span
-                    class="text-xs md:text-sm font-black tracking-[0.3em] text-white uppercase opacity-80"
+                    class="text-[12px] font-black tracking-[0.3em] text-white uppercase opacity-80"
                     >Years Experience</span
                 >
             </div>
-
-            <!-- Hidden Bottom Text (Cleanup) -->
         </div>
 
         <!-- 3. Testimonials (Quote Cards with Cursors - Reference Style) -->
