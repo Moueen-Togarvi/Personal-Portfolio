@@ -1,7 +1,7 @@
 <script>
     import BentoGrid from "$lib/components/BentoGrid.svelte";
     import Services from "$lib/components/Services.svelte";
-    import Integrations from "$lib/components/Integrations.svelte";
+    // import Integrations from "$lib/components/Integrations.svelte";
     import Projects from "$lib/components/Projects.svelte";
     import Testimonials from "$lib/components/Testimonials.svelte";
     import HeroApollo from "$lib/components/HeroApollo.svelte";
@@ -19,6 +19,6 @@
 
 <BentoGrid />
 <Services />
-<Integrations />
+<!-- <Integrations /> -->
 <Projects />
 <Testimonials />

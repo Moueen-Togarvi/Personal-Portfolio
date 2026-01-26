@@ -300,7 +300,7 @@
         <div
             bind:this={cards[0]}
             use:reveal={{ delay: 0 }}
-            class="group md:col-span-4 md:row-span-2 relative rounded-[32px] bg-[#181818] hover:bg-[#151515] border border-white/5 flex flex-col md:flex-row overflow-hidden spotlight-card p-0 transition-colors duration-300"
+            class="group md:col-span-4 md:row-span-2 relative rounded-[32px] bg-[#181818] hover:bg-[#1d1d1d] border border-white/5 flex flex-col md:flex-row overflow-hidden spotlight-card p-0 transition-colors duration-300"
         >
             <div class="spotlight-overlay"></div>
 
@@ -372,7 +372,7 @@
                 <div class="grid grid-cols-2 gap-3 mb-auto">
                     <!-- Location -->
                     <div
-                        class="p-4 rounded-2xl bg-[#181818] border border-white/5 flex flex-col justify-between hover:bg-[#151515] hover:border-white/10 transition-colors"
+                        class="p-4 rounded-2xl bg-[#1d1d1d] border border-white/5 flex flex-col justify-between hover:bg-white/5 hover:border-white/10 transition-colors"
                     >
                         <span
                             class="text-[10px] text-gray-500 font-medium uppercase tracking-wider"
@@ -415,7 +415,7 @@
 
                     <!-- Languages -->
                     <div
-                        class="p-4 rounded-2xl bg-[#181818] border border-white/5 flex flex-col justify-between hover:bg-[#151515] hover:border-white/10 transition-colors"
+                        class="p-4 rounded-2xl bg-[#1d1d1d] border border-white/5 flex flex-col justify-between hover:bg-white/5 hover:border-white/10 transition-colors"
                     >
                         <span
                             class="text-[10px] text-gray-500 font-medium uppercase tracking-wider"
@@ -430,7 +430,7 @@
 
                     <!-- Merged Stack Experience Card -->
                     <div
-                        class="col-span-2 p-5 rounded-2xl bg-[#181818] border border-white/5 flex items-center justify-between relative overflow-hidden group h-[88px] hover:bg-[#151515] transition-colors"
+                        class="col-span-2 p-5 rounded-2xl bg-[#1d1d1d] border border-white/5 flex items-center justify-between relative overflow-hidden group h-[88px] hover:bg-white/5 transition-colors"
                     >
                         <span
                             class="absolute top-2 left-4 text-[9px] text-gray-600 font-bold uppercase tracking-widest z-10"
@@ -573,7 +573,7 @@
             >
                 <!-- Quote 1 (Top Left - Tilted Left) -->
                 <div
-                    class="absolute top-5 left-0 md:left-6 bg-[#181818] hover:bg-[#151515] border border-white/10 p-6 rounded-2xl shadow-2xl transform -rotate-12 transition-all hover:scale-105 hover:-rotate-6 hover:z-20 w-64 animate-float-slow pointer-events-auto group/card1"
+                    class="absolute top-5 left-0 md:left-6 bg-[#1d1d1d] hover:bg-[#222222] border border-white/10 p-6 rounded-2xl shadow-2xl transform -rotate-12 transition-all hover:scale-105 hover:-rotate-6 hover:z-20 w-64 animate-float-slow pointer-events-auto group/card1"
                 >
                     <p
                         class="text-white text-lg font-medium leading-relaxed mb-4 min-h-[84px]"
@@ -601,7 +601,7 @@
 
                 <!-- Quote 2 (Bottom Right - Tilted Right) -->
                 <div
-                    class="absolute bottom-0 right-0 md:right-6 bg-[#181818] hover:bg-[#151515] border border-white/10 p-6 rounded-2xl shadow-2xl transform rotate-6 transition-all hover:scale-105 hover:rotate-3 hover:z-20 w-64 animate-float-delayed pointer-events-auto group/card2"
+                    class="absolute bottom-0 right-0 md:right-6 bg-[#1d1d1d] hover:bg-[#222222] border border-white/10 p-6 rounded-2xl shadow-2xl transform rotate-6 transition-all hover:scale-105 hover:rotate-3 hover:z-20 w-64 animate-float-delayed pointer-events-auto group/card2"
                 >
                     <p
                         class="text-white text-lg font-medium leading-relaxed mb-4 min-h-[84px]"
@@ -632,7 +632,7 @@
             use:reveal={{ delay: 250 }}
             href="https://github.com/Moueen-Togarvi"
             target="_blank"
-            class="md:col-span-4 md:row-span-2 relative rounded-[32px] bg-[#181818] hover:bg-[#151515] border border-white/5 p-8 flex flex-col md:flex-row justify-between overflow-hidden spotlight-card group cursor-pointer gap-6 transition-colors duration-300"
+            class="md:col-span-4 md:row-span-2 relative rounded-[32px] bg-[#181818] hover:bg-[#1d1d1d] border border-white/5 p-8 flex flex-col md:flex-row justify-between overflow-hidden spotlight-card group cursor-pointer gap-6 transition-colors duration-300"
         >
             <div class="spotlight-overlay"></div>
 
@@ -760,7 +760,7 @@
             <div class="w-20 flex flex-col gap-4 shrink-0 h-full">
                 <!-- 1. Total Repos (Equal Height) -->
                 <div
-                    class="flex-1 bg-[#181818] border border-white/10 rounded-2xl p-2 flex flex-col items-center justify-center gap-2 group/stat1 hover:bg-[#151515] transition-colors"
+                    class="flex-1 bg-[#1d1d1d] border border-white/10 rounded-2xl p-2 flex flex-col items-center justify-center gap-2 group/stat1 hover:bg-white/5 transition-colors"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -784,7 +784,7 @@
 
                 <!-- 2. Merged Repos (Equal Height) -->
                 <div
-                    class="flex-1 bg-[#181818] border border-white/10 rounded-2xl p-2 flex flex-col items-center justify-center gap-1 group/stat2 hover:bg-white/5 transition-colors"
+                    class="flex-1 bg-[#1d1d1d] border border-white/10 rounded-2xl p-2 flex flex-col items-center justify-center gap-1 group/stat2 hover:bg-white/5 transition-colors"
                 >
                     <div class="flex items-center gap-2">
                         <svg

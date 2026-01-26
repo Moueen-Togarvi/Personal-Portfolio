@@ -36,7 +36,7 @@
 
         // Material
         const material = new THREE.MeshBasicMaterial({
-            color: 0x3b82f6,
+            color: 0x10b981,
             wireframe: true,
             transparent: true,
             opacity: 0.3,
@@ -48,7 +48,7 @@
         // Inner glowing core
         const coreGeo = new THREE.IcosahedronGeometry(1.0, 0);
         const coreMat = new THREE.MeshBasicMaterial({
-            color: 0x8b5cf6,
+            color: 0x064e3b,
             wireframe: true,
             transparent: true,
             opacity: 0.8,

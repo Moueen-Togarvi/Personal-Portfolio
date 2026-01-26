@@ -51,15 +51,26 @@
 
     <!-- Content Area (The "Border" section) -->
     <div
-        class="relative bg-[#0f0f0f] border border-white/5 rounded-[32px] p-6 pt-12 transition-all duration-500 group-hover:border-brand-accent/20 group-hover:bg-[#121212] shadow-2xl"
+        class="relative bg-[#181818] border border-white/5 rounded-[32px] p-6 pt-12 transition-all duration-500 group-hover:border-brand-accent/20 group-hover:bg-[#1d1d1d] shadow-2xl"
     >
         <!-- Header: Title & Action Icons -->
-        <div class="flex items-center justify-between gap-4 mb-3">
-            <h3
-                class="text-xl md:text-2xl font-bold text-white tracking-tighter truncate group-hover:text-brand-accent transition-colors duration-300"
-            >
-                {title}
-            </h3>
+        <div
+            class="flex items-center justify-between gap-4 mb-3 overflow-hidden"
+        >
+            <div class="flex-grow overflow-hidden relative">
+                <div class="marquee-container">
+                    <h3
+                        class="text-xl md:text-2xl font-bold text-white tracking-tighter whitespace-nowrap inline-block pr-8 group-hover:text-brand-accent transition-colors duration-300"
+                    >
+                        {title}
+                    </h3>
+                    <h3
+                        class="text-xl md:text-2xl font-bold text-white tracking-tighter whitespace-nowrap inline-block pr-8 group-hover:text-brand-accent transition-colors duration-300 hidden group-hover:inline-block"
+                    >
+                        {title}
+                    </h3>
+                </div>
+            </div>
 
             <div class="flex gap-2 shrink-0">
                 <a
@@ -81,38 +92,81 @@
             </div>
         </div>
 
-        <!-- Hashtags (Single Line Marquee) -->
+        <!-- Hashtags (Continuous Marquee) -->
         <div class="overflow-hidden mb-4 relative">
-            <div class="flex gap-3 whitespace-nowrap marquee-tags">
-                <div class="flex gap-3 animate-marquee-simple">
+            <div class="marquee-container-fast">
+                <div class="flex gap-3 whitespace-nowrap items-center">
                     {#each tags as tag}
                         <span
-                            class="text-[9px] font-black text-gray-600 font-mono uppercase tracking-wider"
+                            class="text-[9px] font-black text-gray-600 font-mono uppercase tracking-wider shrink-0"
                         >
                             #{tag.replace(/\s+/g, "")}
                         </span>
                     {/each}
-                    <!-- Duplicate for seamless loop if needed, but for simple scroll we just need one set if short, 
-                         or a proper marquee if many. -->
+                    <!-- Seamless Loop -->
+                    {#each tags as tag}
+                        <span
+                            class="text-[9px] font-black text-gray-600 font-mono uppercase tracking-wider shrink-0"
+                        >
+                            #{tag.replace(/\s+/g, "")}
+                        </span>
+                    {/each}
                 </div>
             </div>
             <div
-                class="absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#0f0f0f] to-transparent group-hover:from-[#121212] transition-colors z-10"
+                class="absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#181818] to-transparent group-hover:from-[#1d1d1d] transition-colors z-10"
             ></div>
         </div>
 
-        <p class="text-gray-500 text-xs font-medium truncate opacity-70">
-            {description}
-        </p>
+        <!-- Description (Marquee on Hover) -->
+        <div class="overflow-hidden relative">
+            <div class="marquee-container-slow">
+                <p
+                    class="text-gray-500 text-xs font-medium whitespace-nowrap pr-12 opacity-70 inline-block"
+                >
+                    {description}
+                </p>
+                <p
+                    class="text-gray-500 text-xs font-medium whitespace-nowrap pr-12 opacity-70 hidden group-hover:inline-block"
+                >
+                    {description}
+                </p>
+            </div>
+        </div>
     </div>
 </div>
 
 <style>
-    .marquee-tags {
-        mask-image: linear-gradient(to right, black 80%, transparent 100%);
+    .marquee-container {
+        display: inline-flex;
+        white-space: nowrap;
     }
 
-    @keyframes marquee-simple {
+    .marquee-container-fast {
+        display: flex;
+        width: max-content;
+        animation: marquee-h 20s linear infinite;
+        animation-play-state: paused;
+    }
+
+    .group:hover .marquee-container-fast {
+        animation-play-state: running;
+    }
+
+    .marquee-container-slow {
+        display: inline-flex;
+        white-space: nowrap;
+    }
+
+    .group:hover .marquee-container-slow {
+        animation: marquee-h 15s linear infinite;
+    }
+
+    .group:hover .marquee-container {
+        animation: marquee-h 10s linear infinite;
+    }
+
+    @keyframes marquee-h {
         0% {
             transform: translateX(0);
         }
@@ -121,16 +175,8 @@
         }
     }
 
-    /* Only animate if content overflows or if we have many tags */
-    .animate-marquee-simple {
-        display: inline-flex;
-        /* Defaulting to no animation unless specifically needed or requested as continuous */
-        /* For now, let's make it scroll on hover or if the user wants auto-scroll */
-        animation: marquee-simple 20s linear infinite;
-        animation-play-state: paused;
-    }
-
-    .group:hover .animate-marquee-simple {
-        animation-play-state: running;
+    /* Edge masking for tags */
+    .marquee-container-fast {
+        mask-image: linear-gradient(to right, black 80%, transparent 100%);
     }
 </style>

@@ -20,6 +20,7 @@
         Flame,
     } from "lucide-svelte";
     import { reveal } from "$lib/actions/reveal";
+    import Typewriter from "./Typewriter.svelte";
 
     const footerServices = [
         { name: "Posters", icon: ImageIcon },
@@ -48,8 +49,16 @@
                 <span class="w-1 h-1 rounded-full bg-emerald-500"></span>
                 Design services
             </div>
-            <h2 class="text-6xl md:text-7xl font-bold tracking-tighter">
-                Design <span class="text-gray-600 font-medium">Services</span>
+            <h2
+                class="text-6xl md:text-7xl font-bold tracking-tighter min-h-[1.2em] flex items-center"
+            >
+                <Typewriter
+                    words={[
+                        "Design Services",
+                        "Creative Solutions",
+                        "UI/UX Expertise",
+                    ]}
+                />
             </h2>
             <p class="text-gray-500 text-lg max-w-sm leading-snug">
                 Explore a suite of design services to elevate your brand.

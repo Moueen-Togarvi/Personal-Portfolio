@@ -1,6 +1,13 @@
 <script>
     import ProjectCard from "./ProjectCard.svelte";
+    import Typewriter from "./Typewriter.svelte";
     import { reveal } from "$lib/actions/reveal";
+
+    const titles = [
+        "Selected Work",
+        "Featured Projects",
+        "Digital Experiences",
+    ];
 
     const projects = [
         {
@@ -32,7 +39,9 @@
 
 <section id="work" class="py-24 px-4 max-w-7xl mx-auto">
     <div class="mb-12">
-        <h2 class="text-4xl font-bold mb-4">Selected Work</h2>
+        <h2 class="text-4xl font-bold mb-4 h-[1.2em] flex items-center">
+            <Typewriter words={titles} />
+        </h2>
         <p class="text-gray-400 max-w-xl">
             A showcase of recent projects blending performance, design, and
             interactivity.
@@ -41,7 +50,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {#each projects as project, i}
-            <div use:reveal={{ delay: i * 100 }}>
+            <div use:reveal={{ delay: i * 120 }}>
                 <ProjectCard {...project} />
             </div>
         {/each}
