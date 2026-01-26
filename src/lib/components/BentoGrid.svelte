@@ -13,7 +13,9 @@
         Globe,
         Sparkles,
         Mail,
-        Download, // Import Download icon
+        Download,
+        Copy,
+        Check,
     } from "lucide-svelte";
     import { onMount } from "svelte";
     import { reveal } from "$lib/actions/reveal";
@@ -273,6 +275,17 @@
             invert: true,
         },
     ];
+    /* Copy Email Functionality */
+    let copied = false;
+    const email = "contact@moueen.dev";
+
+    function copyEmail() {
+        navigator.clipboard.writeText(email);
+        copied = true;
+        setTimeout(() => {
+            copied = false;
+        }, 2000);
+    }
 </script>
 
 <section
@@ -287,7 +300,7 @@
         <div
             bind:this={cards[0]}
             use:reveal={{ delay: 0 }}
-            class="group md:col-span-4 md:row-span-2 relative rounded-[32px] bg-[#181818] border border-white/5 flex flex-col md:flex-row overflow-hidden spotlight-card p-0"
+            class="group md:col-span-4 md:row-span-2 relative rounded-[32px] bg-[#181818] hover:bg-[#151515] border border-white/5 flex flex-col md:flex-row overflow-hidden spotlight-card p-0 transition-colors duration-300"
         >
             <div class="spotlight-overlay"></div>
 
@@ -298,9 +311,6 @@
                 <!-- Status -->
                 <div class="flex items-center gap-2 mb-6">
                     <span class="relative flex h-2.5 w-2.5">
-                        <span
-                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"
-                        ></span>
                         <span
                             class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"
                         ></span>
@@ -362,7 +372,7 @@
                 <div class="grid grid-cols-2 gap-3 mb-auto">
                     <!-- Location -->
                     <div
-                        class="p-4 rounded-2xl bg-[#181818] border border-white/5 flex flex-col justify-between hover:border-white/10 transition-colors"
+                        class="p-4 rounded-2xl bg-[#181818] border border-white/5 flex flex-col justify-between hover:bg-[#151515] hover:border-white/10 transition-colors"
                     >
                         <span
                             class="text-[10px] text-gray-500 font-medium uppercase tracking-wider"
@@ -372,9 +382,6 @@
                             class="flex items-center gap-2 text-sm text-white font-medium mt-2 relative"
                         >
                             <div class="relative">
-                                <span
-                                    class="absolute inset-0 rounded-full border border-white/30 animate-sonar"
-                                ></span>
                                 <MapPin
                                     size={14}
                                     class="text-white relative z-10"
@@ -408,7 +415,7 @@
 
                     <!-- Languages -->
                     <div
-                        class="p-4 rounded-2xl bg-[#181818] border border-white/5 flex flex-col justify-between hover:border-white/10 transition-colors"
+                        class="p-4 rounded-2xl bg-[#181818] border border-white/5 flex flex-col justify-between hover:bg-[#151515] hover:border-white/10 transition-colors"
                     >
                         <span
                             class="text-[10px] text-gray-500 font-medium uppercase tracking-wider"
@@ -421,108 +428,96 @@
                         </div>
                     </div>
 
-                    <!-- Stack (Animated Tech Ticker) -->
+                    <!-- Merged Stack Experience Card -->
                     <div
-                        class="p-4 rounded-2xl bg-[#181818] border border-white/5 flex flex-col justify-between hover:border-white/10 transition-colors relative overflow-hidden"
+                        class="col-span-2 p-5 rounded-2xl bg-[#181818] border border-white/5 flex items-center justify-between relative overflow-hidden group h-[88px] hover:bg-[#151515] transition-colors"
                     >
                         <span
-                            class="text-[10px] text-gray-500 font-medium uppercase tracking-wider relative z-10"
-                            >Stack</span
+                            class="absolute top-2 left-4 text-[9px] text-gray-600 font-bold uppercase tracking-widest z-10"
+                            >Stack Experience</span
                         >
+
                         {#key currentStackIndex}
                             <div
-                                in:fly={{ y: -20, duration: 500 }}
-                                out:fly={{ y: 20, duration: 500 }}
-                                class="absolute bottom-4 left-4 right-4 flex items-center gap-2 text-sm text-white font-medium"
+                                in:fly={{ y: 20, duration: 500 }}
+                                out:fly={{ y: -20, duration: 500 }}
+                                class="w-full flex items-center justify-between mt-3 px-1"
                             >
-                                <img
-                                    src={stack[currentStackIndex].icon}
-                                    class="w-3.5 h-3.5"
-                                    alt={stack[currentStackIndex].name}
-                                />
-                                {stack[currentStackIndex].name}
+                                <!-- Left: Stack Info -->
+                                <div class="flex items-center gap-3">
+                                    <img
+                                        src={stack[currentStackIndex].icon}
+                                        class="w-6 h-6 object-contain"
+                                        alt={stack[currentStackIndex].name}
+                                    />
+                                    <h3
+                                        class="text-xl font-bold text-white tracking-wide"
+                                    >
+                                        {stack[currentStackIndex].name}
+                                    </h3>
+                                </div>
+
+                                <!-- Right: Experience -->
+                                <div class="text-right whitespace-nowrap">
+                                    <p class="text-sm font-bold text-gray-400">
+                                        {stack[currentStackIndex].years}
+                                    </p>
+                                </div>
                             </div>
                         {/key}
-                        <!-- Spacer to keep height if needed, or absolute positioning handles it -->
-                        <div
-                            class="opacity-0 flex items-center gap-2 text-sm text-white font-medium mt-2"
-                        >
-                            <Terminal size={14} /> SvelteKit
-                        </div>
-                    </div>
-
-                    <!-- Focus (Particle Hand) -->
-                    <div
-                        class="p-4 rounded-2xl bg-[#181818] border border-white/5 flex flex-col justify-between hover:border-white/10 transition-colors relative overflow-hidden group"
-                    >
-                        <span
-                            class="text-[10px] text-gray-500 font-medium uppercase tracking-wider relative z-10"
-                            >Say Hi</span
-                        >
-                        <div
-                            class="absolute inset-0 flex items-center justify-center"
-                        >
-                            <svg
-                                class="w-20 h-20 animate-hand-wave origin-bottom"
-                                viewBox="0 0 120 120"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <g class="text-white fill-current">
-                                    {#each handParticles as p}
-                                        <circle
-                                            cx={p.x}
-                                            cy={p.y}
-                                            r={p.r}
-                                            opacity={p.opacity}
-                                            class="animate-pulse"
-                                            style="animation-delay: {p.delay}ms; animation-duration: {1500 +
-                                                Math.random() * 1000}ms"
-                                        />
-                                    {/each}
-                                </g>
-                            </svg>
-                        </div>
                     </div>
                 </div>
 
                 <!-- Spacer -->
                 <div class="h-6"></div>
 
-                <!-- Action Buttons (Email + CV Icon) -->
+                <!-- Action Buttons (Side-by-Side Grid) -->
                 <div class="grid grid-cols-2 gap-3">
                     <button
-                        on:click={() => {
-                            const user = "contact";
-                            const domain = "moueen.dev";
-                            window.location.href = `mailto:${user}@${domain}`;
-                        }}
-                        class="flex items-center justify-center gap-2 py-3 rounded-xl bg-white text-black font-bold hover:bg-gray-200 transition-colors group/btn cursor-pointer"
+                        on:click={copyEmail}
+                        class="flex items-center justify-center gap-3 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-all group/btn cursor-pointer"
                     >
-                        Email Me
+                        {#if copied}
+                            <div
+                                in:fly={{ y: 5, duration: 200 }}
+                                class="flex items-center gap-2"
+                            >
+                                <Check size={16} class="text-green-400" />
+                                <span class="text-sm">Copied!</span>
+                            </div>
+                        {:else}
+                            <div class="flex items-center gap-2">
+                                <Copy
+                                    size={16}
+                                    class="text-gray-400 group-hover/btn:text-white transition-colors"
+                                />
+                                <span class="text-sm font-mono tracking-tight"
+                                    >{email}</span
+                                >
+                            </div>
+                        {/if}
                     </button>
 
-                    <!-- Small CV Icon Button (Replacing WhatsApp) -->
+                    <!-- Resume Button (Dark, White Text) -->
                     <a
                         href="/resume.pdf"
                         target="_blank"
                         on:click={(e) => {
-                            // Check if file exists by attempting to fetch
                             fetch("/resume.pdf", { method: "HEAD" }).catch(
                                 () => {
                                     e.preventDefault();
                                     alert(
-                                        "Resume will be available soon. Please contact me via email for my latest CV.",
+                                        "Resume file is missing. Please contact via email.",
                                     );
                                 },
                             );
                         }}
-                        class="flex items-center justify-center gap-2 py-3 rounded-xl bg-[#050505] border border-white/10 text-white font-medium hover:bg-white/5 transition-colors group/cv"
+                        class="flex items-center justify-center gap-2 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-colors group/cv"
                     >
                         <span>Resume</span>
                         <Download
                             size={16}
-                            class="text-gray-400 group-hover/cv:text-white group-hover/cv:translate-y-0.5 transition-all"
+                            class="text-emerald-500/60 group-hover/cv:text-emerald-400 group-hover/cv:translate-y-0.5 transition-all"
                         />
                     </a>
                 </div>
@@ -543,19 +538,6 @@
             >
                 <!-- Wrapper for Dot Positioning -->
                 <div class="relative flex items-center justify-center">
-                    <!-- The Dot (Ping Animation) -->
-                    <!-- USER: Adjust 'top' and 'right' here to move the dot -->
-                    <span
-                        class="absolute -top-0.5 right-[20%] flex h-2.5 w-2.5 z-20"
-                    >
-                        <span
-                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00ff9d] opacity-75"
-                        ></span>
-                        <span
-                            class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#00ff9d] shadow-[0_0_25px_rgba(0,255,157,0.8)]"
-                        ></span>
-                    </span>
-
                     <h2
                         class="text-[180px] leading-[0.65] font-black text-white tracking-tighter relative z-10 flex items-start select-none"
                     >
@@ -591,7 +573,7 @@
             >
                 <!-- Quote 1 (Top Left - Tilted Left) -->
                 <div
-                    class="absolute top-5 left-0 md:left-6 bg-[#181818] border border-white/10 p-6 rounded-2xl shadow-2xl transform -rotate-12 transition-transform hover:scale-105 hover:-rotate-6 hover:z-20 w-64 animate-float-slow pointer-events-auto group/card1"
+                    class="absolute top-5 left-0 md:left-6 bg-[#181818] hover:bg-[#151515] border border-white/10 p-6 rounded-2xl shadow-2xl transform -rotate-12 transition-all hover:scale-105 hover:-rotate-6 hover:z-20 w-64 animate-float-slow pointer-events-auto group/card1"
                 >
                     <p
                         class="text-white text-lg font-medium leading-relaxed mb-4 min-h-[84px]"
@@ -619,7 +601,7 @@
 
                 <!-- Quote 2 (Bottom Right - Tilted Right) -->
                 <div
-                    class="absolute bottom-0 right-0 md:right-6 bg-[#181818] border border-white/10 p-6 rounded-2xl shadow-2xl transform rotate-6 transition-transform hover:scale-105 hover:rotate-3 hover:z-20 w-64 animate-float-delayed pointer-events-auto group/card2"
+                    class="absolute bottom-0 right-0 md:right-6 bg-[#181818] hover:bg-[#151515] border border-white/10 p-6 rounded-2xl shadow-2xl transform rotate-6 transition-all hover:scale-105 hover:rotate-3 hover:z-20 w-64 animate-float-delayed pointer-events-auto group/card2"
                 >
                     <p
                         class="text-white text-lg font-medium leading-relaxed mb-4 min-h-[84px]"
@@ -650,7 +632,7 @@
             use:reveal={{ delay: 250 }}
             href="https://github.com/Moueen-Togarvi"
             target="_blank"
-            class="md:col-span-4 md:row-span-2 relative rounded-[32px] bg-[#181818] border border-white/5 p-8 flex flex-col md:flex-row justify-between overflow-hidden spotlight-card group cursor-pointer gap-6"
+            class="md:col-span-4 md:row-span-2 relative rounded-[32px] bg-[#181818] hover:bg-[#151515] border border-white/5 p-8 flex flex-col md:flex-row justify-between overflow-hidden spotlight-card group cursor-pointer gap-6 transition-colors duration-300"
         >
             <div class="spotlight-overlay"></div>
 
@@ -697,41 +679,50 @@
 
                 <!-- The Graph -->
                 <div class="relative z-10 flex gap-1 items-start w-full h-full">
-                    <!-- Day Labels -->
-                    <div class="flex flex-col gap-[3px] mt-[14px]">
-                        <span class="text-[9px] text-gray-600 h-[10px]"></span>
-                        <span class="text-[9px] text-gray-600 h-[10px]"
+                    <!-- Day Labels (Aligned to Rows: Mon=Row 2, Wed=Row 4, Fri=Row 6) -->
+                    <!-- Row Height: 10px + 3px gap = 13px pitch -->
+                    <div class="flex flex-col gap-[3px] mt-[13px] mr-1">
+                        <!-- Row 0: empty -->
+                        <!-- Row 1: Mon -->
+                        <span
+                            class="text-[9px] text-gray-600 h-[10px] leading-[10px] flex items-center"
                             >Mon</span
                         >
-                        <span class="text-[9px] text-gray-600 h-[10px]"></span>
-                        <span class="text-[9px] text-gray-600 h-[10px]"
+                        <!-- Row 2: empty -->
+                        <span class="text-[9px] h-[10px]"></span>
+                        <!-- Row 3: Wed -->
+                        <span
+                            class="text-[9px] text-gray-600 h-[10px] leading-[10px] flex items-center"
                             >Wed</span
                         >
-                        <span class="text-[9px] text-gray-600 h-[10px]"></span>
-                        <span class="text-[9px] text-gray-600 h-[10px]"
+                        <!-- Row 4: empty -->
+                        <span class="text-[9px] h-[10px]"></span>
+                        <!-- Row 5: Fri -->
+                        <span
+                            class="text-[9px] text-gray-600 h-[10px] leading-[10px] flex items-center"
                             >Fri</span
                         >
-                        <span class="text-[9px] text-gray-600 h-[10px]"></span>
                     </div>
 
-                    <!-- Grid -->
+                    <!-- Grid of Contribution Squares -->
                     <div class="flex-1 flex gap-[3px] overflow-hidden">
-                        {#each Array(40) as _, weekIndex}
+                        {#each Array(53) as _, weekIndex}
                             <div class="flex flex-col gap-[3px]">
                                 {#each Array(7) as _, dayIndex}
                                     <div
                                         class="w-[10px] h-[10px] rounded-[2px] transition-all duration-500 hover:scale-125 hover:z-20"
                                         style={`background-color: ${
                                             Math.random() > 0.85
-                                                ? "#262626"
-                                                : Math.random() > 0.7
-                                                  ? "#0e4429"
-                                                  : Math.random() > 0.5
-                                                    ? "#006d32"
-                                                    : Math.random() > 0.3
-                                                      ? "#26a641"
-                                                      : "#39d353"
+                                                ? "#161b22" /* empty/dark */
+                                                : Math.random() > 0.6
+                                                  ? "#0e4429" /* level 1 */
+                                                  : Math.random() > 0.4
+                                                    ? "#006d32" /* level 2 */
+                                                    : Math.random() > 0.2
+                                                      ? "#26a641" /* level 3 */
+                                                      : "#39d353" /* level 4 */
                                         }`}
+                                        title={`Contribution: ${Math.floor(Math.random() * 10)} commits`}
                                     ></div>
                                 {/each}
                             </div>
@@ -769,7 +760,7 @@
             <div class="w-20 flex flex-col gap-4 shrink-0 h-full">
                 <!-- 1. Total Repos (Equal Height) -->
                 <div
-                    class="flex-1 bg-[#181818] border border-white/10 rounded-2xl p-2 flex flex-col items-center justify-center gap-2 group/stat1 hover:bg-white/5 transition-colors"
+                    class="flex-1 bg-[#181818] border border-white/10 rounded-2xl p-2 flex flex-col items-center justify-center gap-2 group/stat1 hover:bg-[#151515] transition-colors"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -878,19 +869,6 @@
     .animate-bounce-x {
         animation: bounce-x 3s ease-in-out infinite;
     }
-    @keyframes sonar-ripple {
-        0% {
-            transform: scale(1);
-            opacity: 1;
-        }
-        100% {
-            transform: scale(2.5);
-            opacity: 0;
-        }
-    }
-    .animate-sonar {
-        animation: sonar-ripple 2s infinite cubic-bezier(0, 0, 0.2, 1);
-    }
     @keyframes flag-wave {
         0%,
         100% {
@@ -943,8 +921,5 @@
             transform: rotate(-10deg);
         }
     }
-    .animate-hand-wave {
-        animation: hand-wave 2s ease-in-out infinite;
-        transform-origin: 50% 90%; /* Pivot at wrist/palm */
-    }
+    /* Hand Wave Animation Removed */
 </style>
