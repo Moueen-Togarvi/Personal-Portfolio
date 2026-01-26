@@ -389,7 +389,7 @@
             >
                 <!-- Quote 1 (Top Left - Tilted Left) -->
                 <div
-                    class="absolute -top-10 left-0 md:left-6 bg-[#181818] border border-white/10 p-6 rounded-2xl shadow-2xl transform -rotate-12 transition-transform hover:scale-105 hover:-rotate-6 hover:z-20 w-64 animate-float-slow pointer-events-auto group/card1"
+                    class="absolute top-5 left-0 md:left-6 bg-[#181818] border border-white/10 p-6 rounded-2xl shadow-2xl transform -rotate-12 transition-transform hover:scale-105 hover:-rotate-6 hover:z-20 w-64 animate-float-slow pointer-events-auto group/card1"
                 >
                     <p
                         class="text-white text-lg font-medium leading-relaxed mb-4 min-h-[84px]"
@@ -417,7 +417,7 @@
 
                 <!-- Quote 2 (Bottom Right - Tilted Right) -->
                 <div
-                    class="absolute -bottom-4 right-0 md:right-6 bg-[#181818] border border-white/10 p-6 rounded-2xl shadow-2xl transform rotate-6 transition-transform hover:scale-105 hover:rotate-3 hover:z-20 w-64 animate-float-delayed pointer-events-auto group/card2"
+                    class="absolute bottom-0 right-0 md:right-6 bg-[#181818] border border-white/10 p-6 rounded-2xl shadow-2xl transform rotate-6 transition-transform hover:scale-105 hover:rotate-3 hover:z-20 w-64 animate-float-delayed pointer-events-auto group/card2"
                 >
                     <p
                         class="text-white text-lg font-medium leading-relaxed mb-4 min-h-[84px]"
@@ -431,7 +431,7 @@
 
                     <!-- Decorative Cursor -->
                     <svg
-                        class="absolute -top-6 -left-6 w-8 h-8 text-white drop-shadow-lg transform -rotate-12"
+                        class="absolute -top-6 -left-6 w-2 h-2 text-white drop-shadow-lg transform -rotate-12"
                         fill="currentColor"
                         viewBox="0 0 24 24"
                         ><path
