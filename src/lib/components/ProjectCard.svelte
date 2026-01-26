@@ -16,7 +16,7 @@
         class="relative z-10 mb-[-40px] px-6 transition-transform duration-700 ease-out group-hover:-translate-y-4"
     >
         <div
-            class="aspect-[4/3] rounded-2xl bg-[#1a1a1a] border border-white/10 overflow-hidden shadow-[0_15px_40px_rgba(0,0,0,0.5)] relative"
+            class="aspect-[4/3] rounded-2xl bg-brand-black border border-white/10 overflow-hidden shadow-[0_15px_40px_rgba(0,0,0,0.5)] relative"
         >
             {#if image}
                 <img
@@ -26,7 +26,7 @@
                 />
             {:else}
                 <div
-                    class="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-900 to-black"
+                    class="w-full h-full flex items-center justify-center bg-gradient-to-br from-brand-charcoal to-brand-black"
                 >
                     <div class="flex flex-col items-center gap-2 opacity-10">
                         <div
@@ -49,10 +49,10 @@
         </div>
     </div>
 
-    <!-- Content Area (The "Border" section) -->
     <div
-        class="relative bg-[#181818] border border-white/5 rounded-[32px] p-6 pt-12 transition-all duration-500 group-hover:border-brand-accent/20 group-hover:bg-[#1d1d1d] shadow-2xl"
+        class="relative bg-brand-charcoal border border-white/5 rounded-[32px] p-6 pt-12 transition-all duration-500 group-hover:border-brand-accent/20 spotlight-card shadow-2xl"
     >
+        <div class="spotlight-overlay"></div>
         <!-- Header: Title & Action Icons -->
         <div
             class="flex items-center justify-between gap-4 mb-3 overflow-hidden"
@@ -98,7 +98,7 @@
                 <div class="flex gap-3 whitespace-nowrap items-center">
                     {#each tags as tag}
                         <span
-                            class="text-[9px] font-black text-gray-600 font-mono uppercase tracking-wider shrink-0"
+                            class="text-[9px] font-bold text-white/80 font-mono uppercase tracking-wider shrink-0"
                         >
                             #{tag.replace(/\s+/g, "")}
                         </span>
@@ -106,7 +106,7 @@
                     <!-- Seamless Loop -->
                     {#each tags as tag}
                         <span
-                            class="text-[9px] font-black text-gray-600 font-mono uppercase tracking-wider shrink-0"
+                            class="text-[9px] font-bold text-white/80 font-mono uppercase tracking-wider shrink-0"
                         >
                             #{tag.replace(/\s+/g, "")}
                         </span>
@@ -114,7 +114,7 @@
                 </div>
             </div>
             <div
-                class="absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#181818] to-transparent group-hover:from-[#1d1d1d] transition-colors z-10"
+                class="absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-brand-charcoal to-transparent z-10"
             ></div>
         </div>
 
@@ -122,12 +122,12 @@
         <div class="overflow-hidden relative">
             <div class="marquee-container-slow">
                 <p
-                    class="text-gray-500 text-xs font-medium whitespace-nowrap pr-12 opacity-70 inline-block"
+                    class="text-white text-xs font-bold whitespace-nowrap pr-12 opacity-80 inline-block"
                 >
                     {description}
                 </p>
                 <p
-                    class="text-gray-500 text-xs font-medium whitespace-nowrap pr-12 opacity-70 hidden group-hover:inline-block"
+                    class="text-white text-xs font-bold whitespace-nowrap pr-12 opacity-80 hidden group-hover:inline-block"
                 >
                     {description}
                 </p>
@@ -145,12 +145,10 @@
     .marquee-container-fast {
         display: flex;
         width: max-content;
-        animation: marquee-h 20s linear infinite;
-        animation-play-state: paused;
     }
 
     .group:hover .marquee-container-fast {
-        animation-play-state: running;
+        animation: marquee-h 20s linear infinite;
     }
 
     .marquee-container-slow {
@@ -178,5 +176,26 @@
     /* Edge masking for tags */
     .marquee-container-fast {
         mask-image: linear-gradient(to right, black 80%, transparent 100%);
+    }
+
+    .spotlight-card {
+        position: relative;
+    }
+    .spotlight-overlay {
+        position: absolute;
+        inset: -1px;
+        background: radial-gradient(
+            600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+            rgba(16, 185, 129, 0.08),
+            transparent 40%
+        );
+        opacity: 0;
+        transition: opacity 0.5s;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: 1;
+    }
+    .group:hover .spotlight-overlay {
+        opacity: 1;
     }
 </style>

@@ -1,12 +1,19 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { fade } from "svelte/transition";
-  import { Github, Linkedin } from "lucide-svelte";
+  import { Github, Linkedin, Twitter } from "lucide-svelte";
+
+  let { profile = null } = $props();
 
   let isScrolled = false;
 
   // Rotating Roles
-  const roles = ["Software Developer", "AI Developer", "Django Developer"];
+  const roles = [
+    "Software Developer",
+    "AI Developer",
+    "Django Developer",
+    "Systems Architect",
+  ];
   let roleIndex = 0;
 
   onMount(() => {
@@ -29,8 +36,10 @@
 <nav class="group z-50">
   <!-- Top Left Floating Info (Outside Navbar Pill) -->
   <div class="fixed top-8 left-8 hidden md:block z-50">
-    <h1 class="text-white font-bold text-lg tracking-tight">Moueen Togarvi</h1>
-    <div class="h-6 overflow-hidden relative w-40">
+    <h1 class="text-white font-bold text-lg tracking-tight">
+      {profile?.name || "Moueen Togarvi"}
+    </h1>
+    <div class="h-6 overflow-hidden relative w-48">
       {#key roleIndex}
         <p
           in:fade={{ duration: 300 }}
@@ -69,22 +78,36 @@
       </div>
 
       <div class="flex items-center gap-4">
-        <a
-          href="https://github.com/Moueen-Togarvi"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-gray-400 hover:text-white hover:scale-110 transition-all"
-        >
-          <Github class="w-5 h-5" />
-        </a>
-        <a
-          href="https://linkedin.com/in/moueen-togarvi"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-gray-400 hover:text-[#0077b5] hover:scale-110 transition-all"
-        >
-          <Linkedin class="w-5 h-5" />
-        </a>
+        {#if profile?.github}
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gray-400 hover:text-white hover:scale-110 transition-all"
+          >
+            <Github class="w-5 h-5" />
+          </a>
+        {/if}
+        {#if profile?.linkedin}
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gray-400 hover:text-[#0077b5] hover:scale-110 transition-all"
+          >
+            <Linkedin class="w-5 h-5" />
+          </a>
+        {/if}
+        {#if profile?.twitter}
+          <a
+            href={profile.twitter}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gray-400 hover:text-[#1da1f2] hover:scale-110 transition-all"
+          >
+            <Twitter class="w-5 h-5" />
+          </a>
+        {/if}
       </div>
     </div>
   </div>

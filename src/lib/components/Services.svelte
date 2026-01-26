@@ -22,6 +22,14 @@
     import { reveal } from "$lib/actions/reveal";
     import Typewriter from "./Typewriter.svelte";
 
+    let { services = [] } = $props();
+
+    // Map Lucide icons - in a real CMS this might be a string from the DB
+    const iconMap = {
+        "Systems Architecture": Layers,
+        "Full Stack Development": Monitor,
+    };
+
     const footerServices = [
         { name: "Posters", icon: ImageIcon },
         { name: "Framer Migration", icon: Layers },
@@ -73,185 +81,72 @@
 
     <!-- Main Bento Grid -->
     <div class="grid grid-cols-1 md:grid-cols-12 gap-5 auto-rows-[410px]">
-        <!-- 1. Modern Web App (Tall Card) -->
-        <div
-            use:reveal={{ delay: 0 }}
-            class="md:col-span-6 md:row-span-2 relative rounded-[32px] bg-[#181818] border border-white/5 p-8 flex flex-col group overflow-hidden"
-        >
-            <div class="relative z-10 mb-8">
-                <div class="flex items-center gap-3 mb-4">
-                    <Monitor size={20} class="text-white opacity-80" />
-                    <h3 class="text-2xl font-bold text-white tracking-tight">
-                        Modern Web App
-                    </h3>
-                </div>
-                <p class="text-gray-400 text-sm leading-relaxed max-w-md">
-                    Building high-performance, scalable web applications with
-                    cutting-edge features and seamless user experiences.
-                </p>
-            </div>
-
-            <!-- Expanded Preview Window -->
+        {#each services as service, i}
             <div
-                class="flex-grow relative rounded-[28px] border border-white/5 overflow-hidden bg-[#121212] mb-2"
+                use:reveal={{ delay: i * 100 }}
+                class={`${i === 0 ? "md:col-span-6 md:row-span-2" : i === 1 ? "md:col-span-6 md:row-span-1" : "md:col-span-4"} relative rounded-[32px] bg-brand-charcoal border border-white/5 p-8 flex flex-col group overflow-hidden spotlight-card`}
             >
+                <div class="spotlight-overlay"></div>
+                <div class="relative z-10 mb-8">
+                    <div class="flex items-center gap-3 mb-4">
+                        <svelte:component
+                            this={iconMap[service.title] || Zap}
+                            size={20}
+                            class="text-white opacity-80"
+                        />
+                        <h3
+                            class="text-2xl font-bold text-white tracking-tight"
+                        >
+                            {service.title}
+                        </h3>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-md">
+                        {service.description}
+                    </p>
+                    {#if service.features?.length}
+                        <ul class="mt-4 flex flex-wrap gap-2">
+                            {#each service.features as feature}
+                                <li
+                                    class="text-[10px] uppercase tracking-widest text-emerald-500/80 border border-emerald-500/20 px-2 py-0.5 rounded-full bg-emerald-500/5"
+                                >
+                                    {feature}
+                                </li>
+                            {/each}
+                        </ul>
+                    {/if}
+                </div>
+
+                <!-- Expanded Preview Window -->
                 <div
-                    class="animate-marquee-vertical flex flex-col gap-0 h-[200%] w-full"
+                    class="flex-grow relative rounded-[28px] border border-white/5 overflow-hidden bg-[#121212] mb-2"
                 >
-                    <img
-                        src="/images/fade.jpg"
-                        alt="Fade"
-                        class="w-full h-1/2 object-cover opacity-60"
-                    />
-                    <img
-                        src="/images/fade.jpg"
-                        alt="Fade Loop"
-                        class="w-full h-1/2 object-cover opacity-60"
-                    />
+                    <div
+                        class={`${i % 2 === 0 ? "animate-marquee-vertical" : "animate-marquee-vertical-reverse"} flex flex-col gap-0 h-[200%] w-full`}
+                    >
+                        <img
+                            src={service.image}
+                            alt={service.title}
+                            class="w-full h-1/2 object-cover opacity-60"
+                        />
+                        <img
+                            src={service.image}
+                            alt={service.title}
+                            class="w-full h-1/2 object-cover opacity-60"
+                        />
+                    </div>
+                    <div
+                        class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#121212] via-[#121212]/70 to-transparent z-10"
+                    ></div>
                 </div>
-                <div
-                    class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#121212] via-[#121212]/70 to-transparent z-10"
-                ></div>
             </div>
-        </div>
+        {/each}
 
-        <!-- 2. SaaS Websites -->
-        <div
-            use:reveal={{ delay: 100 }}
-            class="md:col-span-6 md:row-span-1 relative rounded-[32px] bg-[#181818] border border-white/5 p-8 flex flex-col group overflow-hidden"
-        >
-            <div class="relative z-10 mb-6">
-                <div class="flex items-center gap-3 mb-3">
-                    <Zap size={20} class="text-white opacity-80" />
-                    <h3 class="text-2xl font-bold text-white tracking-tight">
-                        SaaS Websites
-                    </h3>
-                </div>
-                <p class="text-gray-400 text-sm leading-relaxed">
-                    Developing robust Software as a Service platforms with
-                    intuitive interfaces.
-                </p>
-            </div>
-
-            <!-- Expanded Preview Window -->
-            <div
-                class="flex-grow relative rounded-[28px] border border-white/5 overflow-hidden bg-[#121212]"
-            >
-                <div
-                    class="animate-marquee-vertical-reverse flex flex-col gap-0 h-[200%] w-full"
-                >
-                    <img
-                        src="/images/fade.jpg"
-                        alt="Fade"
-                        class="w-full h-1/2 object-cover opacity-55"
-                    />
-                    <img
-                        src="/images/fade.jpg"
-                        alt="Fade Loop"
-                        class="w-full h-1/2 object-cover opacity-55"
-                    />
-                </div>
-                <div
-                    class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#121212] via-[#121212]/70 to-transparent z-10"
-                ></div>
-            </div>
-        </div>
-
-        <!-- 3. Ecommerce Website -->
-        <div
-            use:reveal={{ delay: 200 }}
-            class="md:col-span-6 md:row-span-1 relative rounded-[32px] bg-[#181818] border border-white/5 p-8 flex flex-col group overflow-hidden"
-        >
-            <div class="relative z-10 mb-6">
-                <div class="flex items-center gap-3 mb-3">
-                    <ShoppingCart size={20} class="text-white opacity-80" />
-                    <h3 class="text-2xl font-bold text-white tracking-tight">
-                        Ecommerce Website
-                    </h3>
-                </div>
-                <p class="text-gray-400 text-sm leading-relaxed">
-                    Creating high-converting online stores with smooth
-                    checkouts.
-                </p>
-            </div>
-
-            <!-- Expanded Preview Window -->
-            <div
-                class="flex-grow relative rounded-[28px] border border-white/5 overflow-hidden bg-[#121212]"
-            >
-                <div
-                    class="animate-marquee-horizontal flex flex-row h-full w-[200%] gap-0"
-                >
-                    <img
-                        src="/images/fade.jpg"
-                        alt="Fade"
-                        class="h-full w-1/2 object-cover opacity-45"
-                    />
-                    <img
-                        src="/images/fade.jpg"
-                        alt="Fade Loop"
-                        class="h-full w-1/2 object-cover opacity-45"
-                    />
-                </div>
-                <div
-                    class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#121212] via-[#121212]/70 to-transparent z-10"
-                ></div>
-                <div
-                    class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#121212] via-[#121212]/70 to-transparent z-10"
-                ></div>
-            </div>
-        </div>
-
-        <!-- 4. Personal Website -->
-        <div
-            use:reveal={{ delay: 300 }}
-            class="md:col-span-8 md:row-span-1 relative rounded-[32px] bg-[#181818] border border-white/5 p-8 flex flex-col group overflow-hidden"
-        >
-            <div class="relative z-10 mb-6">
-                <div class="flex items-center gap-3 mb-3">
-                    <User size={20} class="text-white opacity-80" />
-                    <h3 class="text-2xl font-bold text-white tracking-tight">
-                        Personal Website
-                    </h3>
-                </div>
-                <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
-                    Crafting unique personal brands and portfolios that showcase
-                    your talent.
-                </p>
-            </div>
-
-            <!-- Expanded Preview Window -->
-            <div
-                class="flex-grow relative rounded-[28px] border border-white/5 overflow-hidden bg-[#121212]"
-            >
-                <div
-                    class="animate-marquee-horizontal-reverse flex flex-row h-full w-[200%] gap-0"
-                >
-                    <img
-                        src="/images/fade.jpg"
-                        alt="Fade"
-                        class="h-full w-1/2 object-cover opacity-35"
-                    />
-                    <img
-                        src="/images/fade.jpg"
-                        alt="Fade Loop"
-                        class="h-full w-1/2 object-cover opacity-35"
-                    />
-                </div>
-                <div
-                    class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#121212] via-[#121212]/70 to-transparent z-10"
-                ></div>
-                <div
-                    class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#121212] via-[#121212]/70 to-transparent z-10"
-                ></div>
-            </div>
-        </div>
-
-        <!-- 5. Stacks Card -->
+        <!-- 5. Stacks Card (Keep as static or move to CMS later) -->
         <div
             use:reveal={{ delay: 400 }}
-            class="md:col-span-4 md:row-span-1 relative rounded-[32px] bg-[#181818] border border-white/5 p-8 flex flex-col group overflow-hidden"
+            class="md:col-span-4 md:row-span-1 relative rounded-[32px] bg-brand-charcoal border border-white/5 p-8 flex flex-col group overflow-hidden spotlight-card"
         >
+            <div class="spotlight-overlay"></div>
             <div class="relative z-10 mb-6 flex flex-col">
                 <div class="flex items-center gap-3 mb-4">
                     <Layers size={20} class="text-white opacity-80" />
@@ -291,19 +186,16 @@
                     class="animate-marquee-vertical-reverse flex flex-col gap-0 h-[200%] w-full"
                 >
                     <img
-                        src="/images/fade.jpg"
-                        alt="Fade"
+                        src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800"
+                        alt="Stack"
                         class="w-full h-1/2 object-cover opacity-25"
                     />
                     <img
-                        src="/images/fade.jpg"
-                        alt="Fade Loop"
+                        src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800"
+                        alt="Stack"
                         class="w-full h-1/2 object-cover opacity-25"
                     />
                 </div>
-                <div
-                    class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#121212] to-transparent z-10"
-                ></div>
             </div>
         </div>
     </div>
@@ -412,5 +304,26 @@
     .animate-marquee-horizontal:hover,
     .animate-marquee-horizontal-reverse:hover {
         animation-play-state: paused;
+    }
+
+    .spotlight-card {
+        position: relative;
+    }
+    .spotlight-overlay {
+        position: absolute;
+        inset: -1px;
+        background: radial-gradient(
+            600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+            rgba(16, 185, 129, 0.08),
+            transparent 40%
+        );
+        opacity: 0;
+        transition: opacity 0.5s;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: 1;
+    }
+    .spotlight-card:hover .spotlight-overlay {
+        opacity: 1;
     }
 </style>

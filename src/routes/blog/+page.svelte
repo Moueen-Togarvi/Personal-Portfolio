@@ -1,0 +1,190 @@
+<script lang="ts">
+    import { reveal } from "$lib/actions/reveal";
+    import Typewriter from "$lib/components/Typewriter.svelte";
+    import { ArrowRight, Calendar, Clock, Search, Tag } from "lucide-svelte";
+    import type { PageData } from "./$types";
+
+    export let data: PageData;
+    $: posts = data.posts;
+
+    const titles = [
+        "Insights & Thoughts",
+        "Technical Archive",
+        "Digital Architecture",
+    ];
+
+    let searchQuery = "";
+    $: filteredPosts = posts.filter(
+        (post) =>
+            post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            post.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            post.tags.some((t) =>
+                t.toLowerCase().includes(searchQuery.toLowerCase()),
+            ),
+    );
+
+    // Mouse Spotlight Effect (re-integrating for consistency)
+    let cards: HTMLElement[] = [];
+    function handleMouseMove(e: MouseEvent) {
+        cards.forEach((card) => {
+            if (!card) return;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty("--mouse-x", `${x}px`);
+            card.style.setProperty("--mouse-y", `${y}px`);
+        });
+    }
+</script>
+
+<svelte:head>
+    <title>Blog | Moueen Togarvi</title>
+    <meta
+        name="description"
+        content="Technical insights and reflections on web development, architecture, and design."
+    />
+</svelte:head>
+
+<div
+    class="min-h-screen pt-40 pb-24 px-4 bg-brand-black relative overflow-hidden"
+    on:mousemove={handleMouseMove}
+    role="region"
+    aria-label="Blog Page"
+>
+    <!-- Background Accents -->
+    <div
+        class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-brand-accent/5 blur-[120px] rounded-full -z-10 animate-pulse"
+    ></div>
+    <div
+        class="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-emerald-500/5 blur-[150px] rounded-full -z-10"
+    ></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+        <!-- Header -->
+        <div class="mb-20 text-center">
+            <h1
+                class="text-6xl md:text-8xl font-black tracking-tighter mb-6 h-[1.2em] flex items-center justify-center text-white"
+            >
+                <Typewriter words={titles} />
+            </h1>
+            <p
+                class="text-gray-500 max-w-2xl mx-auto text-lg leading-relaxed font-medium"
+            >
+                Exploring the intersection of robust backend engineering and
+                high-fidelity frontend aesthetics.
+            </p>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div use:reveal class="mb-16 relative max-w-2xl mx-auto">
+            <div
+                class="absolute inset-y-0 left-6 flex items-center pointer-events-none"
+            >
+                <Search size={18} class="text-gray-500" />
+            </div>
+            <input
+                type="text"
+                bind:value={searchQuery}
+                placeholder="Search articles, tags, or categories..."
+                class="w-full bg-brand-charcoal border border-white/10 rounded-full py-4 pl-14 pr-8 text-white placeholder:text-gray-600 focus:outline-none focus:border-brand-accent/40 transition-all shadow-2xl"
+            />
+        </div>
+
+        <!-- Blog Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {#each filteredPosts as post, i}
+                <a
+                    href="/blog/{post.slug}"
+                    bind:this={cards[i]}
+                    use:reveal={{ delay: i * 100 }}
+                    class="group relative flex flex-col md:flex-row gap-8 p-8 rounded-[40px] bg-brand-charcoal border border-white/5 transition-all duration-500 hover:border-brand-accent/30 spotlight-card overflow-hidden h-full"
+                >
+                    <div class="spotlight-overlay"></div>
+
+                    <div class="relative z-10 flex flex-col h-full w-full">
+                        <!-- Top Meta -->
+                        <div class="flex items-center justify-between mb-6">
+                            <span
+                                class="px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/20 text-[10px] font-black text-brand-accent uppercase tracking-widest"
+                            >
+                                {post.category}
+                            </span>
+                            <div
+                                class="flex items-center gap-3 text-[10px] text-gray-500 font-bold uppercase tracking-wider"
+                            >
+                                <span class="flex items-center gap-1"
+                                    ><Calendar size={12} /> {post.date}</span
+                                >
+                                <span class="flex items-center gap-1"
+                                    ><Clock size={12} /> {post.readTime}</span
+                                >
+                            </div>
+                        </div>
+
+                        <h3
+                            class="text-2xl md:text-4xl font-black text-white mb-4 group-hover:text-brand-accent transition-colors leading-tight tracking-tight"
+                        >
+                            {post.title}
+                        </h3>
+
+                        <p
+                            class="text-gray-500 leading-relaxed mb-6 line-clamp-2 font-medium"
+                        >
+                            {post.excerpt}
+                        </p>
+
+                        <!-- Tags -->
+                        <div class="flex flex-wrap gap-2 mb-8 mt-auto">
+                            {#each post.tags as tag}
+                                <span
+                                    class="flex items-center gap-1 text-[9px] font-bold text-gray-700 uppercase tracking-widest bg-white/5 px-2 py-1 rounded-md"
+                                >
+                                    <Tag size={10} />
+                                    {tag}
+                                </span>
+                            {/each}
+                        </div>
+
+                        <div
+                            class="flex items-center gap-2 text-white font-bold text-sm group-hover:gap-3 transition-all pt-6 border-t border-white/5"
+                        >
+                            <span>Read Full Story</span>
+                            <ArrowRight size={16} class="text-brand-accent" />
+                        </div>
+                    </div>
+                </a>
+            {/each}
+
+            {#if filteredPosts.length === 0}
+                <div class="col-span-full py-20 text-center" use:reveal>
+                    <p class="text-gray-500 text-lg">
+                        No articles found matching your search.
+                    </p>
+                </div>
+            {/if}
+        </div>
+    </div>
+</div>
+
+<style>
+    .spotlight-card {
+        --mouse-x: 0px;
+        --mouse-y: 0px;
+    }
+    .spotlight-overlay {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+            600px circle at var(--mouse-x) var(--mouse-y),
+            rgba(16, 185, 129, 0.08),
+            transparent 40%
+        );
+        opacity: 0;
+        transition: opacity 0.5s;
+        z-index: 1;
+    }
+    .spotlight-card:hover .spotlight-overlay {
+        opacity: 1;
+    }
+</style>

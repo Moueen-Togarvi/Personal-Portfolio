@@ -2,6 +2,7 @@
     import ProjectCard from "./ProjectCard.svelte";
     import Typewriter from "./Typewriter.svelte";
     import { reveal } from "$lib/actions/reveal";
+    import { ArrowRight } from "lucide-svelte";
 
     const titles = [
         "Selected Work",
@@ -54,5 +55,15 @@
                 <ProjectCard {...project} />
             </div>
         {/each}
+    </div>
+
+    <div class="mt-16 text-center" use:reveal={{ delay: 500 }}>
+        <a
+            href="/work"
+            class="inline-flex items-center gap-3 px-8 py-4 bg-white/5 text-white font-bold rounded-full border border-white/10 hover:bg-white/10 transition-all duration-300"
+        >
+            View All Work
+            <ArrowRight size={18} class="text-brand-accent" />
+        </a>
     </div>
 </section>

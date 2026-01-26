@@ -2,7 +2,7 @@
 	import "../app.css";
 	import Navbar from "$lib/components/Navbar.svelte";
 	import Footer from "$lib/components/Footer.svelte";
-	let { children } = $props();
+	let { data, children } = $props();
 </script>
 
 <div
@@ -14,10 +14,10 @@
 	></div>
 
 	<div class="relative z-10 flex flex-col min-h-screen">
-		<Navbar />
+		<Navbar profile={data.profile} />
 		<main class="flex-grow">
 			{@render children()}
 		</main>
-		<Footer />
+		<Footer profile={data.profile} />
 	</div>
 </div>

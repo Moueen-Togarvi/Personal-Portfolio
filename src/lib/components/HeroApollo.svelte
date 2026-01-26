@@ -3,22 +3,20 @@
     import { fade } from "svelte/transition";
     import { Briefcase, FileText, Mail, Circle } from "lucide-svelte";
 
-    // Top Left Info Rotation
-    const roles = ["Software Developer", "AI Developer", "Django Developer"];
-    let roleIndex = 0;
+    let { profile = null } = $props();
 
     // Main Headline Typewriter (Spelling Animation)
-    const phrases = ["Web Experiences.", "Scalable Systems.", "Modern UI/UX."];
+    const phrases = [
+        "Web Experiences.",
+        "Scalable Systems.",
+        "Modern UI/UX.",
+        "Digital Ecosystems.",
+    ];
     let phraseIndex = 0;
     let displayedText = "";
     let isDeleting = false;
 
     onMount(() => {
-        // Role Rotation Timer
-        const roleInterval = setInterval(() => {
-            roleIndex = (roleIndex + 1) % roles.length;
-        }, 4500);
-
         let timer: number;
         const typeWriter = () => {
             const currentPhrase = phrases[phraseIndex];
@@ -58,55 +56,55 @@
         };
     });
 
-    // Tech Stack with real logos
+    // Tech Stack with real logos (Fallback/Default)
     const stack = [
         {
-            name: "Django",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg",
-            bg: "bg-[#092e20]", // Dark Green
-            iconClass: "invert brightness-0", // White Icon
+            name: "PostgreSQL",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
+            bg: "bg-[#336791]/10",
+            iconClass: "",
         },
         {
-            name: "Python",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-plain.svg",
-            bg: "bg-gradient-to-br from-[#3776AB] to-[#1e4a6e]", // Python Blue Gradient
-            iconClass: "invert brightness-0", // White Icon
+            name: "Prisma",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg",
+            bg: "bg-white/5",
+            iconClass: "invert brightness-0",
         },
         {
-            name: "JavaScript",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-plain.svg",
-            bg: "bg-[#F7DF1E]", // JS Yellow
-            iconClass: "brightness-0 opacity-80", // Black Icon
+            name: "SvelteKit",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/svelte/svelte-original.svg",
+            bg: "bg-[#FF3E00]/10",
+            iconClass: "",
         },
         {
-            name: "Svelte",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/svelte/svelte-plain.svg",
-            bg: "bg-[#FF3E00]", // Svelte Orange
-            iconClass: "invert brightness-0", // White Icon
+            name: "TypeScript",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-plain.svg",
+            bg: "bg-[#3178C6]/10",
+            iconClass: "",
         },
         {
-            name: "HTML5",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-plain.svg",
-            bg: "bg-[#E34F26]", // HTML Red
-            iconClass: "invert brightness-0", // White Icon
+            name: "Node.js",
+            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
+            bg: "bg-[#339933]/10",
+            iconClass: "",
         },
         {
             name: "Tailwind",
             src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
-            bg: "bg-[#0B1120]", // Dark Navy
-            iconClass: "", // Keep original colors (Teal/Blue) as it looks good on dark
+            bg: "bg-[#0B1120]",
+            iconClass: "",
         },
         {
             name: "Docker",
             src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-plain.svg",
-            bg: "bg-[#2496ED]", // Docker Blue
-            iconClass: "invert brightness-0", // White Icon
+            bg: "bg-[#2496ED]/10",
+            iconClass: "",
         },
     ];
 </script>
 
 <section
-    class="relative min-h-screen flex flex-col items-center justify-center bg-brand-black overflow-hidden font-sans selection:bg-brand-accent/30"
+    class="relative min-h-screen flex flex-col mt-32 items-center justify-center bg-brand-black overflow-hidden font-sans selection:bg-brand-accent/30"
 >
     <!-- Center Content -->
     <div class="relative z-10 flex flex-col items-center text-center mt-10">
@@ -133,7 +131,7 @@
 
         <!-- Tech Stack Row (Floating below avatar) -->
         <div
-            class="mb-8 -mt-16 relative z-20 w-full max-w-lg overflow-hidden mask-gradient"
+            class="mb-8 -mt-16 mt-1/3 relative z-20 w-full max-w-lg overflow-hidden mask-gradient"
         >
             <!-- Scrolling Wrapper -->
             <div class="flex gap-4 w-max animate-marquee hover:pause">
@@ -164,7 +162,7 @@
             <h2
                 class="text-4xl md:text-6xl font-medium text-white tracking-tight flex items-center gap-4"
             >
-                Hi, I'm Moueen
+                Hi, I'm {profile?.name?.split(" ")[0] || "Moueen"}
                 <span class="inline-block animate-wave text-4xl">👋</span>
                 I develop
             </h2>

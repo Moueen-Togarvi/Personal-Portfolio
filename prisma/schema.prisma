@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id          String   @id @default("singleton")
+  name        String
+  whoIs       String   @db.Text
+  bio         String   @db.Text
+  experience  String
+  email       String
+  resume      String
+  github      String
+  linkedin    String
+  twitter     String
+  location    String
+  timezone    String
+  updatedAt   DateTime @updatedAt
+}
+
+model Skill {
+  id           String   @id @default(cuid())
+  name         String
+  icon         String
+  years        String
+  category     String   // e.g., "Systems", "Language", "Frontend"
+  invertIcon   Boolean  @default(false)
+  bg           String?  // hex or tailwind class
+  border       String?
+  text         String?
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  title       String
+  description String   @db.Text
+  image       String
+  features    String[]
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model BlogPost {
+  id           String   @id @default(cuid())
+  title        String
+  slug         String   @unique
+  excerpt      String   @db.Text
+  content      String   @db.Text
+  date         String
+  readTime     String
+  category     String
+  tags         String[]
+  authorName   String
+  authorRole   String
+  authorAvatar String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  description String   @db.Text
+  image       String
+  tags        String[]
+  link        String
+  github      String
+  type        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String
+  text      String   @db.Text
+  image     String
+  rating    Int      @default(5)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+}

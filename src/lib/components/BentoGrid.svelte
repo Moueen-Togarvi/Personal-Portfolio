@@ -233,6 +233,7 @@
             text: "text-[#FF3E00]",
             icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/svelte/svelte-plain.svg",
             invert: true,
+            years: "3+ Years",
         },
         {
             name: "Django",
@@ -241,6 +242,7 @@
             text: "text-emerald-400",
             icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg",
             invert: true,
+            years: "4+ Years",
         },
         {
             name: "Tailwind",
@@ -249,6 +251,7 @@
             text: "text-[#38bdf8]",
             icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
             invert: false,
+            years: "3+ Years",
         },
         {
             name: "Python",
@@ -257,6 +260,7 @@
             text: "text-blue-400",
             icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-plain.svg",
             invert: true,
+            years: "5+ Years",
         },
         {
             name: "PostgreSQL",
@@ -265,6 +269,7 @@
             text: "text-indigo-400",
             icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-plain.svg",
             invert: true,
+            years: "5+ Years",
         },
         {
             name: "Docker",
@@ -273,6 +278,7 @@
             text: "text-sky-400",
             icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-plain.svg",
             invert: true,
+            years: "2+ Years",
         },
     ];
     /* Copy Email Functionality */
@@ -465,6 +471,16 @@
                                 </div>
                             </div>
                         {/key}
+
+                        {#key currentFocusIndex}
+                            <div
+                                in:fly={{ y: 20, duration: 500 }}
+                                out:fly={{ y: -20, duration: 500 }}
+                                class="absolute top-2 right-4 px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[8px] text-gray-500 font-bold uppercase tracking-widest"
+                            >
+                                {focusAreas[currentFocusIndex]}
+                            </div>
+                        {/key}
                     </div>
                 </div>
 
@@ -530,12 +546,29 @@
             use:reveal={{ delay: 100 }}
             class="md:col-span-2 md:row-span-2 relative p-0 flex items-center justify-center overflow-visible spotlight-card group"
         >
-            <!-- <div class="spotlight-overlay"></div> -->
-
             <!-- Massive Number Container (Centered & Full Height) -->
             <div
                 class="flex-1 flex items-center justify-center h-full relative pl-0 md:pl-0"
             >
+                <!-- Floating Hand Particles -->
+                <div
+                    class="absolute inset-0 pointer-events-none overflow-hidden opacity-30 group-hover:opacity-100 transition-opacity duration-700"
+                >
+                    {#each handParticles as p}
+                        <div
+                            class="absolute rounded-full bg-brand-accent animate-pulse"
+                            style="
+                                left: {p.x}%; 
+                                top: {p.y}%; 
+                                width: {p.r}px; 
+                                height: {p.r}px; 
+                                opacity: {p.opacity};
+                                animation-delay: {p.delay}ms;
+                            "
+                        ></div>
+                    {/each}
+                </div>
+
                 <!-- Wrapper for Dot Positioning -->
                 <div class="relative flex items-center justify-center">
                     <h2
@@ -569,11 +602,11 @@
         >
             <!-- Animated Floating Cards -->
             <div
-                class="relative w-full h-full flex items-center justify-center pointer-events-none"
+                class="relative top-5 w-full h-full flex items-center justify-center pointer-events-none"
             >
                 <!-- Quote 1 (Top Left - Tilted Left) -->
                 <div
-                    class="absolute top-5 left-0 md:left-6 bg-brand-charcoal hover:bg-white/10 border border-white/10 p-6 rounded-2xl shadow-2xl transform -rotate-12 transition-all hover:scale-105 hover:-rotate-6 hover:z-20 w-64 animate-float-slow pointer-events-auto group/card1"
+                    class="absolute top-5 left-0 md:left-6 bg-brand-charcoal hover:bg-white/10 border border-white/10 p-6 rounded-2xl shadow-2xl transform -rotate-1 transition-all hover:scale-105 hover:-rotate-6 hover:z-20 w-64 animate-float-slow pointer-events-auto group/card1"
                 >
                     <p
                         class="text-white text-lg font-medium leading-relaxed mb-4 min-h-[84px]"

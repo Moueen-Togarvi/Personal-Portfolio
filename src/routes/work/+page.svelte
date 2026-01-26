@@ -1,64 +1,17 @@
-<script>
+<script lang="ts">
     import ProjectCard from "$lib/components/ProjectCard.svelte";
-    import LaserFlow from "$lib/components/LaserFlow.svelte";
+    // import LaserFlow from "$lib/components/LaserFlow.svelte";
     import Typewriter from "$lib/components/Typewriter.svelte";
     import { reveal } from "$lib/actions/reveal";
+    import type { PageData } from "./$types";
+
+    export let data: PageData;
+    $: projects = data.projects;
 
     const titles = [
         "Selected Work",
         "Featured Projects",
         "Digital Experiences",
-    ];
-
-    const projects = [
-        {
-            title: "Neon E-Commerce Platform",
-            description:
-                "A futuristic shopping experience with real-time inventory management, 3D product previews using Three.js, and seamless Stripe integration for payments.",
-            tags: ["SvelteKit", "Three.js", "Stripe", "PostgreSQL"],
-            demoUrl: "#",
-            repoUrl: "#",
-        },
-        {
-            title: "AI Analytics Dashboard",
-            description:
-                "Enterprise analytics platform visualizing large datasets with machine learning insights, real-time data processing, and interactive D3.js charts.",
-            tags: ["Django", "Python", "D3.js", "TensorFlow"],
-            demoUrl: "#",
-            repoUrl: "#",
-        },
-        {
-            title: "Social Connect Messenger",
-            description:
-                "Real-time messaging application with end-to-end encryption, WebSocket connections, and a premium glassmorphic UI design.",
-            tags: ["Socket.io", "Node.js", "Tailwind", "Redis"],
-            demoUrl: "#",
-            repoUrl: "#",
-        },
-        {
-            title: "Portfolio CMS",
-            description:
-                "Headless CMS built for creative professionals with drag-and-drop interface, custom field types, and API-first architecture.",
-            tags: ["SvelteKit", "Django REST", "Docker"],
-            demoUrl: "#",
-            repoUrl: "#",
-        },
-        {
-            title: "Fitness Tracker Pro",
-            description:
-                "Mobile-first fitness tracking app with workout planning, nutrition logging, and progress visualization with beautiful charts.",
-            tags: ["Svelte", "Firebase", "Chart.js"],
-            demoUrl: "#",
-            repoUrl: "#",
-        },
-        {
-            title: "Code Snippet Manager",
-            description:
-                "Developer tool for organizing and sharing code snippets with syntax highlighting, tagging system, and team collaboration features.",
-            tags: ["SvelteKit", "MongoDB", "Prism.js"],
-            demoUrl: "#",
-            repoUrl: "#",
-        },
     ];
 </script>
 
@@ -71,13 +24,6 @@
 </svelte:head>
 
 <div class="min-h-screen pt-32 pb-24 px-4 relative overflow-hidden">
-    <!-- Laser Flow Background for Header -->
-    <div
-        class="absolute inset-x-0 top-0 h-[600px] pointer-events-none z-0 opacity-60"
-    >
-        <LaserFlow color="#00ff88" speed={0.4} opacity={0.3} intensity={0.8} />
-    </div>
-
     <div class="max-w-7xl mx-auto relative z-10">
         <!-- Header -->
         <div class="mb-16 text-center">
@@ -117,7 +63,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {#each projects as project, i}
                 <div use:reveal={{ delay: i * 120 }}>
-                    <ProjectCard {...project} />
+                    <ProjectCard
+                        {...project}
+                        demoUrl={project.link}
+                        repoUrl={project.github}
+                    />
                 </div>
             {/each}
         </div>

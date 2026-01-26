@@ -1,4 +1,5 @@
 <script>
+    let { profile = null } = $props();
     const currentYear = new Date().getFullYear();
 </script>
 
@@ -9,25 +10,33 @@
         class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500"
     >
         <div>
-            &copy; {currentYear} Moueen Togarvi. All rights reserved.
+            &copy; {currentYear}
+            {profile?.name || "Moueen Togarvi"}. All rights reserved.
         </div>
         <div class="flex gap-6">
-            <a
-                href="https://github.com/Moueen-Togarvi"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="hover:text-white transition-colors">GitHub</a
-            >
-            <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="hover:text-white transition-colors">LinkedIn</a
-            >
-            <a
-                href="mailto:email@example.com"
-                class="hover:text-white transition-colors">Email</a
-            >
+            {#if profile?.github}
+                <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-brand-accent transition-colors">GitHub</a
+                >
+            {/if}
+            {#if profile?.linkedin}
+                <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-brand-accent transition-colors"
+                    >LinkedIn</a
+                >
+            {/if}
+            {#if profile?.email}
+                <a
+                    href="mailto:{profile.email}"
+                    class="hover:text-brand-accent transition-colors">Email</a
+                >
+            {/if}
         </div>
     </div>
 </footer>

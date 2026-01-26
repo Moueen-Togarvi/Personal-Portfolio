@@ -1,18 +1,19 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
 
 :root {
   --font-sans: 'Inter', sans-serif;
-  --bg-primary: #000000;
-  --bg-secondary: #0a0a0a;
+  --bg-primary: #1c1c1c;
+  --bg-secondary: #181818;
   --accent: #10b981;
   --text-main: #ffffff;
   --text-muted: #a1a1aa;
 }
 
 @theme {
-  --color-brand-black: #000000;
-  --color-brand-charcoal: #0a0a0a;
+  --color-brand-black: #1c1c1c;
+  --color-brand-charcoal: #181818;
   --color-brand-accent: #10b981;
   --font-display: 'Inter', sans-serif;
 }
