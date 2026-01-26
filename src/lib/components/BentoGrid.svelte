@@ -33,6 +33,92 @@
         });
     }
 
+    /* Testimonials Data & Typewriter Logic */
+    const testimonials = [
+        { quote: "Working with him was a game changer!", name: "@pranavnb" },
+        { quote: "We Increased our conversions by 200%", name: "@vijaynb" },
+        {
+            quote: "Absolutely mind-blowing attention to detail.",
+            name: "@sarah_des",
+        },
+        {
+            quote: "Best developer I've worked with in years.",
+            name: "@mike_builds",
+        },
+        {
+            quote: "Delivered way ahead of schedule. 10/10.",
+            name: "@alex_startups",
+        },
+    ];
+
+    let displayQuote1 = "";
+    let displayAuthor1 = "";
+    let displayQuote2 = "";
+    let displayAuthor2 = "";
+
+    // Typewriter Effect Function
+    function typeWriter(
+        text: string,
+        callback: (str: string) => void,
+        speed = 30,
+    ) {
+        let i = 0;
+        callback(""); // Clear first
+        const interval = setInterval(() => {
+            if (i < text.length) {
+                callback(text.substring(0, i + 1));
+                i++;
+            } else {
+                clearInterval(interval);
+            }
+        }, speed);
+        return interval;
+    }
+
+    onMount(() => {
+        let q1Index = 0;
+        let q2Index = 1;
+
+        // Initial Set
+        displayQuote1 = testimonials[q1Index].quote;
+        displayAuthor1 = testimonials[q1Index].name;
+        displayQuote2 = testimonials[q2Index].quote;
+        displayAuthor2 = testimonials[q2Index].name;
+
+        // Cycle Logic for Card 1 (Every 6s)
+        const timer1 = setInterval(() => {
+            q1Index = (q1Index + 1) % testimonials.length;
+            if (q1Index === q2Index)
+                q1Index = (q1Index + 1) % testimonials.length; // Avoid duplicate
+
+            // Clear and Type
+            displayAuthor1 = testimonials[q1Index].name;
+            typeWriter(
+                testimonials[q1Index].quote,
+                (str) => (displayQuote1 = str),
+            );
+        }, 6000);
+
+        // Cycle Logic for Card 2 (Every 7s - Offset)
+        const timer2 = setInterval(() => {
+            q2Index = (q2Index + 1) % testimonials.length;
+            if (q2Index === q1Index)
+                q2Index = (q2Index + 1) % testimonials.length; // Avoid duplicate
+
+            // Clear and Type
+            displayAuthor2 = testimonials[q2Index].name;
+            typeWriter(
+                testimonials[q2Index].quote,
+                (str) => (displayQuote2 = str),
+            );
+        }, 7000);
+
+        return () => {
+            clearInterval(timer1);
+            clearInterval(timer2);
+        };
+    });
+
     /* Premium Stack Data */
     const stack = [
         {
@@ -255,11 +341,18 @@
             >
                 <!-- Wrapper for Dot Positioning -->
                 <div class="relative flex items-center justify-center">
-                    <!-- The Dot (Custom Position: Top Right relative to the digit) -->
+                    <!-- The Dot (Ping Animation) -->
                     <!-- USER: Adjust 'top' and 'right' here to move the dot -->
-                    <div
-                        class="absolute -top-0.5 right-[20%] w-2 h-2 rounded-full bg-[#00ff9d] shadow-[0_0_25px_rgba(0,255,157,0.8)] z-20 animate-pulse"
-                    ></div>
+                    <span
+                        class="absolute -top-0.5 right-[20%] flex h-2.5 w-2.5 z-20"
+                    >
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00ff9d] opacity-75"
+                        ></span>
+                        <span
+                            class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#00ff9d] shadow-[0_0_25px_rgba(0,255,157,0.8)]"
+                        ></span>
+                    </span>
 
                     <h2
                         class="text-[180px] leading-[0.65] font-black text-white tracking-tighter relative z-10 flex items-start select-none"
@@ -274,7 +367,7 @@
 
             <!-- Vertical Label (Right Side - Reading Up) -->
             <div
-                class="absolute right-10 top-25 -translate-y-1/2 rotate-180 text-right h-full flex items-center pointer-events-none"
+                class="absolute right-15 top-25 -translate-y-1/2 rotate-180 text-right h-full flex items-center pointer-events-none"
                 style="writing-mode: vertical-rl;"
             >
                 <span
@@ -288,7 +381,7 @@
         <div
             bind:this={cards[2]}
             use:reveal={{ delay: 200 }}
-            class="md:col-span-3 md:row-span-2 relative rounded-[32px] bg-transparent border-none overflow-visible spotlight-card flex items-center justify-center group"
+            class="md:col-span-2 md:row-span-1 relative h-64 w-full overflow-visible group"
         >
             <!-- Animated Floating Cards -->
             <div
@@ -296,18 +389,21 @@
             >
                 <!-- Quote 1 (Top Left - Tilted Left) -->
                 <div
-                    class="absolute top-0 left-0 md:left-6 bg-[#181818] border border-white/10 p-6 rounded-2xl shadow-2xl transform -rotate-12 transition-transform hover:scale-105 hover:-rotate-6 hover:z-20 w-64 animate-float-slow pointer-events-auto group/card1"
+                    class="absolute -top-10 left-0 md:left-6 bg-[#181818] border border-white/10 p-6 rounded-2xl shadow-2xl transform -rotate-12 transition-transform hover:scale-105 hover:-rotate-6 hover:z-20 w-64 animate-float-slow pointer-events-auto group/card1"
                 >
                     <p
-                        class="text-white text-lg font-medium leading-relaxed mb-4"
+                        class="text-white text-lg font-medium leading-relaxed mb-4 min-h-[84px]"
                     >
-                        "Working with him was a game changer!"
+                        "{displayQuote1}"
+                        <span class="animate-pulse">|</span>
                     </p>
-                    <p class="text-gray-500 text-sm text-right">- @pranavnb</p>
+                    <p class="text-gray-500 text-sm text-right">
+                        {displayAuthor1}
+                    </p>
 
                     <!-- Decorative Cursor -->
                     <svg
-                        class="absolute -bottom-6 -right-6 w-8 h-8 text-white drop-shadow-lg transform rotate-12"
+                        class="absolute -bottom-6 -right-6 w-8 h-8 text-white drop-shadow-lg transform rotate-180"
                         fill="currentColor"
                         viewBox="0 0 24 24"
                         ><path
@@ -321,14 +417,17 @@
 
                 <!-- Quote 2 (Bottom Right - Tilted Right) -->
                 <div
-                    class="absolute bottom-0 right-0 md:right-6 bg-[#181818] border border-white/10 p-6 rounded-2xl shadow-2xl transform rotate-6 transition-transform hover:scale-105 hover:rotate-3 hover:z-20 w-64 animate-float-delayed pointer-events-auto group/card2"
+                    class="absolute -bottom-4 right-0 md:right-6 bg-[#181818] border border-white/10 p-6 rounded-2xl shadow-2xl transform rotate-6 transition-transform hover:scale-105 hover:rotate-3 hover:z-20 w-64 animate-float-delayed pointer-events-auto group/card2"
                 >
                     <p
-                        class="text-white text-lg font-medium leading-relaxed mb-4"
+                        class="text-white text-lg font-medium leading-relaxed mb-4 min-h-[84px]"
                     >
-                        "We Increased our conversions by 200%"
+                        "{displayQuote2}"
+                        <span class="animate-pulse">|</span>
                     </p>
-                    <p class="text-gray-500 text-sm text-right">- @vijaynb</p>
+                    <p class="text-gray-500 text-sm text-right">
+                        {displayAuthor2}
+                    </p>
 
                     <!-- Decorative Cursor -->
                     <svg
@@ -369,7 +468,7 @@
                     >
                 </div>
                 <!-- Below: Handle & Stats -->
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 mt-5">
                     <span
                         class="text-xs text-gray-400 font-medium tracking-wide"
                         >@Moueen-Togarvi</span
