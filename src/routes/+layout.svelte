@@ -10,12 +10,12 @@
 >
 	<!-- Global Noise Texture -->
 	<div
-		class="fixed inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none z-0"
+		class="fixed inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none z-50"
 	></div>
 
 	<div class="relative z-10 flex flex-col min-h-screen">
 		<Navbar />
-		<main class="flex-grow pt-20">
+		<main class="flex-grow">
 			{@render children()}
 		</main>
 		<Footer />

@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { onMount } from "svelte";
     import { fade } from "svelte/transition";
     import { Briefcase, FileText, Mail, Circle } from "lucide-svelte";
@@ -19,7 +19,7 @@
             roleIndex = (roleIndex + 1) % roles.length;
         }, 4500);
 
-        let timer;
+        let timer: number;
         const typeWriter = () => {
             const currentPhrase = phrases[phraseIndex];
             const typeSpeed = isDeleting ? 40 : 80;
@@ -108,16 +108,11 @@
 <section
     class="relative min-h-screen flex flex-col items-center justify-center bg-brand-black overflow-hidden font-sans selection:bg-brand-accent/30"
 >
-    <!-- Background Stars/Noise (Subtle) -->
-    <div
-        class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 hidden md:block"
-    ></div>
-
     <!-- Center Content -->
     <div class="relative z-10 flex flex-col items-center text-center mt-10">
         <!-- Avatar Circle -->
         <div
-            class="relative w-48 h-48 md:w-64 md:h-64 mb-10 rounded-full bg-gradient-to-b from-gray-800 to-black p-1 shadow-2xl shadow-brand-accent/10 group"
+            class="relative w-48 h-48 md:w-64 md:h-64 mb-10 rounded-full bg-gradient-to-b from-brand-charcoal to-brand-black p-1 shadow-2xl shadow-brand-accent/10 group"
         >
             <div
                 class="absolute inset-0 rounded-full bg-black/50 overflow-hidden"

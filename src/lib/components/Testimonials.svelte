@@ -34,10 +34,10 @@
 >
     <!-- Edge Masks for smooth emergence/vanishing -->
     <div
-        class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#0a0a0a] to-transparent z-20 pointer-events-none"
+        class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-brand-black to-transparent z-20 pointer-events-none"
     ></div>
     <div
-        class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0a0a0a] to-transparent z-20 pointer-events-none"
+        class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-brand-black to-transparent z-20 pointer-events-none"
     ></div>
 
     <div class="text-center mb-10 relative z-30 py-10">
@@ -46,10 +46,10 @@
             class="absolute inset-x-0 inset-y-0 bg-brand-accent/5 blur-[120px] -z-10 rounded-full scale-150"
         ></div>
         <div
-            class="absolute inset-x-0 inset-y-0 bg-[#0a0a0a]/95 blur-3xl -z-10 rounded-full scale-125"
+            class="absolute inset-x-0 inset-y-0 bg-brand-black/95 blur-3xl -z-10 rounded-full scale-125"
         ></div>
         <div
-            class="absolute inset-x-0 inset-y-0 bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a]/90 to-transparent -z-10 h-[220%] -translate-y-1/4"
+            class="absolute inset-x-0 inset-y-0 bg-gradient-to-b from-brand-black via-brand-black/90 to-transparent -z-10 h-[220%] -translate-y-1/4"
         ></div>
 
         <div
