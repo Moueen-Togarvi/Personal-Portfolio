@@ -491,17 +491,32 @@
 
                 <!-- Action Buttons (Email + CV Icon) -->
                 <div class="grid grid-cols-2 gap-3">
-                    <a
-                        href="mailto:contact@moueen.dev"
-                        class="flex items-center justify-center gap-2 py-3 rounded-xl bg-white text-black font-bold hover:bg-gray-200 transition-colors group/btn"
+                    <button
+                        on:click={() => {
+                            const user = "contact";
+                            const domain = "moueen.dev";
+                            window.location.href = `mailto:${user}@${domain}`;
+                        }}
+                        class="flex items-center justify-center gap-2 py-3 rounded-xl bg-white text-black font-bold hover:bg-gray-200 transition-colors group/btn cursor-pointer"
                     >
                         Email Me
-                    </a>
+                    </button>
 
                     <!-- Small CV Icon Button (Replacing WhatsApp) -->
                     <a
                         href="/resume.pdf"
                         target="_blank"
+                        on:click={(e) => {
+                            // Check if file exists by attempting to fetch
+                            fetch("/resume.pdf", { method: "HEAD" }).catch(
+                                () => {
+                                    e.preventDefault();
+                                    alert(
+                                        "Resume will be available soon. Please contact me via email for my latest CV.",
+                                    );
+                                },
+                            );
+                        }}
                         class="flex items-center justify-center gap-2 py-3 rounded-xl bg-[#050505] border border-white/10 text-white font-medium hover:bg-white/5 transition-colors group/cv"
                     >
                         <span>Resume</span>

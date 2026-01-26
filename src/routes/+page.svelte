@@ -4,7 +4,6 @@
     import Integrations from "$lib/components/Integrations.svelte";
     import Projects from "$lib/components/Projects.svelte";
     import Testimonials from "$lib/components/Testimonials.svelte";
-    import ContactForm from "$lib/components/ContactForm.svelte";
     import HeroApollo from "$lib/components/HeroApollo.svelte";
 </script>
 
@@ -23,4 +22,3 @@
 <Integrations />
 <Projects />
 <Testimonials />
-<ContactForm />

@@ -194,12 +194,16 @@
 
         <!-- CTA -->
         <div class="text-center">
-            <a
-                href="/contact"
-                class="inline-block px-8 py-4 bg-brand-accent text-white font-bold rounded-full hover:scale-105 transition-transform"
+            <button
+                on:click={() => {
+                    const user = "contact";
+                    const domain = "moueen.dev";
+                    window.location.href = `mailto:${user}@${domain}`;
+                }}
+                class="inline-block px-8 py-4 bg-brand-accent text-white font-bold rounded-full hover:scale-105 transition-transform cursor-pointer"
             >
                 Let's Work Together
-            </a>
+            </button>
         </div>
     </div>
 </div>

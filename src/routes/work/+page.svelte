@@ -101,12 +101,16 @@
                 <p class="text-gray-400 mb-8 max-w-md mx-auto">
                     Let's collaborate and build something amazing together.
                 </p>
-                <a
-                    href="/contact"
-                    class="inline-block px-8 py-4 bg-white text-black font-bold rounded-full hover:scale-105 transition-transform"
+                <button
+                    on:click={() => {
+                        const user = "contact";
+                        const domain = "moueen.dev";
+                        window.location.href = `mailto:${user}@${domain}`;
+                    }}
+                    class="inline-block px-8 py-4 bg-white text-black font-bold rounded-full hover:scale-105 transition-transform cursor-pointer"
                 >
                     Get in Touch
-                </a>
+                </button>
             </div>
         </div>
     </div>
