@@ -442,115 +442,181 @@
             </div>
         </div>
 
-        <!-- 4. Open Source (GitHub Style Contribution Graph - Reference Match) -->
+        <!-- 4. Open Source (GitHub Style Graph + Stats Sidebar) -->
         <a
             bind:this={cards[3]}
             use:reveal={{ delay: 250 }}
             href="https://github.com/Moueen-Togarvi"
             target="_blank"
-            class="md:col-span-3 md:row-span-2 relative rounded-[32px] bg-[#181818] border border-white/5 p-8 flex flex-col justify-between overflow-hidden spotlight-card group cursor-pointer"
+            class="md:col-span-4 md:row-span-2 relative rounded-[32px] bg-[#181818] border border-white/5 p-8 flex flex-col md:flex-row justify-between overflow-hidden spotlight-card group cursor-pointer gap-6"
         >
             <div class="spotlight-overlay"></div>
 
-            <!-- Header (Reference Style) -->
-            <div
-                class="relative z-10 flex flex-col items-start gap-3 mb-3 pl-1"
-            >
-                <!-- Top Left: Title & Icon -->
-                <div class="flex items-center gap-2">
-                    <img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
-                        class="w-5 h-5 invert opacity-90"
-                        alt="GitHub"
-                    />
-                    <span class="text-sm font-bold text-white tracking-wide"
-                        >Open Source</span
-                    >
-                </div>
-                <!-- Below: Handle & Stats -->
-                <div class="flex items-center gap-2 mt-5">
-                    <span
-                        class="text-xs text-gray-400 font-medium tracking-wide"
-                        >@Moueen-Togarvi</span
-                    >
-                    <span class="text-[10px] text-gray-600">•</span>
-                    <span class="text-[10px] text-gray-500"
-                        >2,534 contributions</span
-                    >
-                </div>
-            </div>
-
-            <!-- Month Labels -->
-            <div
-                class="relative z-10 grid grid-cols-[repeat(12,1fr)] w-full mb-2 pl-4"
-            >
-                {#each ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as month}
-                    <span class="text-[9px] text-gray-500 font-medium"
-                        >{month}</span
-                    >
-                {/each}
-            </div>
-
-            <!-- The Graph (No Container - Direct on Card) -->
-            <div class="relative z-10 flex gap-1 items-start w-full h-full">
-                <!-- Day Labels -->
-                <div class="flex flex-col gap-[3px] mt-[14px]">
-                    <span class="text-[9px] text-gray-600 h-[10px]"></span>
-                    <span class="text-[9px] text-gray-600 h-[10px]">Mon</span>
-                    <span class="text-[9px] text-gray-600 h-[10px]"></span>
-                    <span class="text-[9px] text-gray-600 h-[10px]">Wed</span>
-                    <span class="text-[9px] text-gray-600 h-[10px]"></span>
-                    <span class="text-[9px] text-gray-600 h-[10px]">Fri</span>
-                    <span class="text-[9px] text-gray-600 h-[10px]"></span>
+            <!-- Left Side: Header & Graph -->
+            <div class="flex-1 flex flex-col justify-between min-w-0">
+                <!-- Header (Reference Style) -->
+                <div
+                    class="relative z-10 flex flex-col items-start gap-3 mb-1 pl-1"
+                >
+                    <!-- Top Left: Title & Icon -->
+                    <div class="flex items-center gap-2">
+                        <img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+                            class="w-5 h-5 invert opacity-90"
+                            alt="GitHub"
+                        />
+                        <span class="text-sm font-bold text-white tracking-wide"
+                            >Open Source</span
+                        >
+                    </div>
+                    <!-- Below: Handle & Stats -->
+                    <div class="flex items-center gap-2 mt-3">
+                        <span
+                            class="text-xs text-gray-400 font-medium tracking-wide"
+                            >@Moueen-Togarvi</span
+                        >
+                        <span class="text-[10px] text-gray-600">•</span>
+                        <span class="text-[10px] text-gray-500"
+                            >2,534 contributions</span
+                        >
+                    </div>
                 </div>
 
-                <!-- Grid -->
-                <div class="flex-1 flex gap-[3px] overflow-hidden">
-                    {#each Array(44) as _, weekIndex}
-                        <!-- 44 weeks to fit width -->
-                        <div class="flex flex-col gap-[3px]">
-                            {#each Array(7) as _, dayIndex}
-                                <div
-                                    class="w-[10px] h-[10px] rounded-[2px] transition-all duration-500 hover:scale-125 hover:z-20"
-                                    style={`background-color: ${
-                                        Math.random() > 0.85
-                                            ? "#262626" /* Empty (Darker) */
-                                            : Math.random() > 0.7
-                                              ? "#0e4429" /* Level 1 */
-                                              : Math.random() > 0.5
-                                                ? "#006d32" /* Level 2 */
-                                                : Math.random() > 0.3
-                                                  ? "#26a641" /* Level 3 */
-                                                  : "#39d353" /* Level 4 (Brightest) */
-                                    }`}
-                                ></div>
-                            {/each}
-                        </div>
+                <!-- Month Labels -->
+                <div
+                    class="relative z-10 grid grid-cols-[repeat(12,1fr)] w-full mb-1 pl-4 mt-2"
+                >
+                    {#each ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as month}
+                        <span class="text-[9px] text-gray-500 font-medium"
+                            >{month}</span
+                        >
                     {/each}
                 </div>
+
+                <!-- The Graph -->
+                <div class="relative z-10 flex gap-1 items-start w-full h-full">
+                    <!-- Day Labels -->
+                    <div class="flex flex-col gap-[3px] mt-[14px]">
+                        <span class="text-[9px] text-gray-600 h-[10px]"></span>
+                        <span class="text-[9px] text-gray-600 h-[10px]"
+                            >Mon</span
+                        >
+                        <span class="text-[9px] text-gray-600 h-[10px]"></span>
+                        <span class="text-[9px] text-gray-600 h-[10px]"
+                            >Wed</span
+                        >
+                        <span class="text-[9px] text-gray-600 h-[10px]"></span>
+                        <span class="text-[9px] text-gray-600 h-[10px]"
+                            >Fri</span
+                        >
+                        <span class="text-[9px] text-gray-600 h-[10px]"></span>
+                    </div>
+
+                    <!-- Grid -->
+                    <div class="flex-1 flex gap-[3px] overflow-hidden">
+                        {#each Array(40) as _, weekIndex}
+                            <div class="flex flex-col gap-[3px]">
+                                {#each Array(7) as _, dayIndex}
+                                    <div
+                                        class="w-[10px] h-[10px] rounded-[2px] transition-all duration-500 hover:scale-125 hover:z-20"
+                                        style={`background-color: ${
+                                            Math.random() > 0.85
+                                                ? "#262626"
+                                                : Math.random() > 0.7
+                                                  ? "#0e4429"
+                                                  : Math.random() > 0.5
+                                                    ? "#006d32"
+                                                    : Math.random() > 0.3
+                                                      ? "#26a641"
+                                                      : "#39d353"
+                                        }`}
+                                    ></div>
+                                {/each}
+                            </div>
+                        {/each}
+                    </div>
+                </div>
+
+                <!-- Legend -->
+                <div
+                    class="relative z-10 flex items-center justify-end gap-2 mt-1"
+                >
+                    <span class="text-[10px] text-gray-500">Less</span>
+                    <div class="flex gap-[2px]">
+                        <div
+                            class="w-[10px] h-[10px] rounded-[2px] bg-[#262626]"
+                        ></div>
+                        <div
+                            class="w-[10px] h-[10px] rounded-[2px] bg-[#0e4429]"
+                        ></div>
+                        <div
+                            class="w-[10px] h-[10px] rounded-[2px] bg-[#006d32]"
+                        ></div>
+                        <div
+                            class="w-[10px] h-[10px] rounded-[2px] bg-[#26a641]"
+                        ></div>
+                        <div
+                            class="w-[10px] h-[10px] rounded-[2px] bg-[#39d353]"
+                        ></div>
+                    </div>
+                    <span class="text-[10px] text-gray-500">More</span>
+                </div>
             </div>
 
-            <!-- Legend (Bottom Right) -->
-            <div class="relative z-10 flex items-center justify-end gap-2 mt-2">
-                <span class="text-[10px] text-gray-500">Less</span>
-                <div class="flex gap-[2px]">
-                    <div
-                        class="w-[10px] h-[10px] rounded-[2px] bg-[#262626]"
-                    ></div>
-                    <div
-                        class="w-[10px] h-[10px] rounded-[2px] bg-[#0e4429]"
-                    ></div>
-                    <div
-                        class="w-[10px] h-[10px] rounded-[2px] bg-[#006d32]"
-                    ></div>
-                    <div
-                        class="w-[10px] h-[10px] rounded-[2px] bg-[#26a641]"
-                    ></div>
-                    <div
-                        class="w-[10px] h-[10px] rounded-[2px] bg-[#39d353]"
-                    ></div>
+            <!-- Right Side: Stats Sidebar -->
+            <div class="w-20 flex flex-col gap-4 shrink-0 h-full">
+                <!-- 1. Total Repos (Equal Height) -->
+                <div
+                    class="flex-1 bg-[#181818] border border-white/10 rounded-2xl p-2 flex flex-col items-center justify-center gap-2 group/stat1 hover:bg-white/5 transition-colors"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="w-6 h-6 text-gray-400 group-hover/stat1:text-white transition-colors"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        ><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path
+                            d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+                        ></path></svg
+                    >
+                    <span class="text-3xl font-bold text-white">42</span>
+                    <span
+                        class="text-[10px] text-gray-500 uppercase tracking-wider font-semibold"
+                        >Repos</span
+                    >
                 </div>
-                <span class="text-[10px] text-gray-500">More</span>
+
+                <!-- 2. Merged Repos (Equal Height) -->
+                <div
+                    class="flex-1 bg-[#181818] border border-white/10 rounded-2xl p-2 flex flex-col items-center justify-center gap-1 group/stat2 hover:bg-white/5 transition-colors"
+                >
+                    <div class="flex items-center gap-2">
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="w-4 h-4 text-[#a371f7]"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            ><circle cx="18" cy="18" r="3"></circle><circle
+                                cx="6"
+                                cy="6"
+                                r="3"
+                            ></circle><path d="M6 21V9a9 9 0 0 0 9 9"
+                            ></path></svg
+                        >
+                        <span class="text-xl font-bold text-white">128</span>
+                    </div>
+                    <span
+                        class="text-[10px] text-gray-500 uppercase tracking-wider font-semibold"
+                        >Merged</span
+                    >
+                </div>
             </div>
         </a>
     </div>
