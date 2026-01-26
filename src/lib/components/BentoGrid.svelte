@@ -17,6 +17,24 @@
     } from "lucide-svelte";
     import { onMount } from "svelte";
     import { reveal } from "$lib/actions/reveal";
+    import { fly } from "svelte/transition";
+    import { quintOut } from "svelte/easing";
+
+    // Custom Particle Transition
+    function particle(node: Element, { duration = 800 }) {
+        return {
+            duration,
+            css: (t: number) => {
+                const eased = quintOut(t);
+                // "Assemble from dust": Large scale, blurry, transparent -> Normal
+                return `
+                    transform: scale(${1.5 - 0.5 * eased}) translateY(${10 - 10 * eased}px);
+                    opacity: ${eased};
+                    filter: blur(${12 - 12 * eased}px);
+                `;
+            },
+        };
+    }
 
     // Mouse Spotlight Effect
     let cards: HTMLElement[] = [];
@@ -31,6 +49,69 @@
             card.style.setProperty("--mouse-x", `${x}px`);
             card.style.setProperty("--mouse-y", `${y}px`);
         });
+    }
+
+    /* Roles Animation Data */
+    const roles = [
+        { title: "Full Stack Engineer", subtitle: "Building scalable systems" },
+        { title: "Building Business", subtitle: "Empowering growth" },
+        { title: "Web Developer", subtitle: "Crafting digital experiences" },
+        { title: "Problem Solver", subtitle: "Optimizing for performance" },
+    ];
+    let currentRoleIndex = 0;
+    let currentStackIndex = 0;
+
+    /* Focus Areas Data */
+    const focusAreas = ["Architect", "Systems", "Performance", "UI/UX"];
+    let currentFocusIndex = 0;
+
+    /* 3D Particle Hand Data */
+    let handParticles: Array<{
+        x: number;
+        y: number;
+        r: number;
+        opacity: number;
+        delay: number;
+    }> = [];
+
+    function generateHandParticles() {
+        const particles = [];
+        const areas = [
+            { x: 30, y: 50, w: 40, h: 40, count: 60 }, // Palm
+            { x: 20, y: 25, w: 10, h: 30, count: 20 }, // Pinky
+            { x: 35, y: 15, w: 12, h: 40, count: 25 }, // Ring
+            { x: 55, y: 10, w: 12, h: 45, count: 25 }, // Middle
+            { x: 75, y: 15, w: 12, h: 40, count: 25 }, // Index
+            { x: 90, y: 50, w: 20, h: 15, count: 20 }, // Thumb Base
+        ];
+
+        for (const area of areas) {
+            for (let i = 0; i < area.count; i++) {
+                const depth = Math.random(); // 0 to 1 (Foreground to Background)
+                particles.push({
+                    x: area.x + Math.random() * area.w,
+                    y: area.y + Math.random() * area.h,
+                    r: 0.5 + Math.random() * 1.5, // Variable radius (0.5 to 2)
+                    opacity: 0.3 + depth * 0.7, // Brighter in front
+                    delay: Math.random() * 2000, // Random flicker
+                });
+            }
+        }
+        return particles;
+    }
+    handParticles = generateHandParticles();
+
+    /* Real-time Clock Data */
+    let currentTime = "";
+
+    function updateTime() {
+        currentTime = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Karachi",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true,
+        }).format(new Date());
     }
 
     /* Testimonials Data & Typewriter Logic */
@@ -76,6 +157,24 @@
     }
 
     onMount(() => {
+        updateTime(); // Initial call
+        const timeInterval = setInterval(updateTime, 1000);
+
+        // Roles Animation Loop (Every 4s)
+        const roleInterval = setInterval(() => {
+            currentRoleIndex = (currentRoleIndex + 1) % roles.length;
+        }, 4000);
+
+        // Stack Animation Loop (Every 2.5s)
+        const stackInterval = setInterval(() => {
+            currentStackIndex = (currentStackIndex + 1) % stack.length;
+        }, 2500);
+
+        // Focus Animation Loop (Every 2s)
+        const focusInterval = setInterval(() => {
+            currentFocusIndex = (currentFocusIndex + 1) % focusAreas.length;
+        }, 2000);
+
         let q1Index = 0;
         let q2Index = 1;
 
@@ -114,6 +213,10 @@
         }, 7000);
 
         return () => {
+            clearInterval(timeInterval);
+            clearInterval(roleInterval);
+            clearInterval(stackInterval);
+            clearInterval(focusInterval);
             clearInterval(timer1);
             clearInterval(timer2);
         };
@@ -215,20 +318,39 @@
                     >
                         MOUEEN<br /><span class="text-gray-500">TOGARVI</span>
                     </h1>
-                    <div class="h-1 w-12 bg-white mb-4"></div>
-                    <p class="text-lg text-gray-300 font-medium leading-snug">
-                        Full Stack Engineer<br />
-                        <span class="text-gray-500 text-sm font-normal"
-                            >Building scalable systems</span
-                        >
-                    </p>
+                    <div class="h-1 w-12 bg-white mb-4 animate-bounce-x"></div>
+
+                    <!-- Animated Roles (Hide & Seek / Lazy Loop) -->
+                    <div class="relative h-12 overflow-hidden">
+                        {#key currentRoleIndex}
+                            <div
+                                in:fly={{ y: 20, duration: 800, delay: 200 }}
+                                out:fly={{ y: -20, duration: 800 }}
+                                class="absolute top-0 left-0"
+                            >
+                                <p
+                                    class="text-lg text-gray-300 font-medium leading-snug"
+                                >
+                                    {roles[currentRoleIndex].title}<br />
+                                    <span
+                                        class="text-gray-500 text-sm font-normal"
+                                    >
+                                        {roles[currentRoleIndex].subtitle}
+                                    </span>
+                                </p>
+                            </div>
+                        {/key}
+                    </div>
                 </div>
 
-                <!-- Decorative Detail -->
+                <!-- Decorative Detail (Real-time Clock) -->
                 <div
                     class="hidden md:block text-[10px] text-gray-600 font-mono mt-auto"
                 >
-                    EST. 2024<br />PK / LHR
+                    PK / LHR<br />
+                    <span class="text-gray-400 font-semibold"
+                        >{currentTime}</span
+                    >
                 </div>
             </div>
 
@@ -247,9 +369,40 @@
                             >Based In</span
                         >
                         <div
-                            class="flex items-center gap-2 text-sm text-white font-medium mt-2"
+                            class="flex items-center gap-2 text-sm text-white font-medium mt-2 relative"
                         >
-                            <MapPin size={14} class="text-white" /> Pakistan
+                            <div class="relative">
+                                <span
+                                    class="absolute inset-0 rounded-full border border-white/30 animate-sonar"
+                                ></span>
+                                <MapPin
+                                    size={14}
+                                    class="text-white relative z-10"
+                                />
+                            </div>
+                            Pakistan
+                            <!-- Mini Waving Flag -->
+                            <svg
+                                class="w-5 h-3.5 ml-1 animate-flag-wave origin-left shadow-sm rounded-sm shrink-0"
+                                viewBox="0 0 60 40"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <rect width="60" height="40" fill="#115740" />
+                                <rect width="15" height="40" fill="white" />
+                                <path
+                                    d="M42.4 20.25C42.4 24.3921 39.0421 27.75 34.9 27.75C30.7579 27.75 27.4 24.3921 27.4 20.25C27.4 16.1079 30.7579 12.75 34.9 12.75C35.808 12.75 36.6773 12.9113 37.4851 13.2091C36.7216 12.4332 35.6669 11.9565 34.509 11.9565C31.5434 11.9565 29.1394 14.3605 29.1394 17.3261C29.1394 20.2917 31.5434 22.6957 34.509 22.6957C36.8354 22.6957 38.8082 21.2155 39.59 19.1417C40.6975 19.1417 41.6702 19.5539 42.4 20.25Z"
+                                    fill="white"
+                                />
+                                <path
+                                    d="M38.7493 16.29C38.7493 17.0628 38.1228 17.6893 37.35 17.6893C36.5772 17.6893 35.9507 17.0628 35.9507 16.29C35.9507 15.5173 36.5772 14.8908 37.35 14.8908C38.1228 14.8908 38.7493 15.5173 38.7493 16.29Z"
+                                    fill="white"
+                                />
+                                <path
+                                    d="M41.5 20L40.0305 20.8452L40.3807 19.2017L39.1394 18.083L40.8197 17.9109L41.5 16.375L42.1803 17.9109L43.8606 18.083L42.6193 19.2017L42.9695 20.8452L41.5 20Z"
+                                    fill="white"
+                                />
+                            </svg>
                         </div>
                     </div>
 
@@ -268,33 +421,67 @@
                         </div>
                     </div>
 
-                    <!-- Stack -->
+                    <!-- Stack (Animated Tech Ticker) -->
                     <div
-                        class="p-4 rounded-2xl bg-[#181818] border border-white/5 flex flex-col justify-between hover:border-white/10 transition-colors"
+                        class="p-4 rounded-2xl bg-[#181818] border border-white/5 flex flex-col justify-between hover:border-white/10 transition-colors relative overflow-hidden"
                     >
                         <span
-                            class="text-[10px] text-gray-500 font-medium uppercase tracking-wider"
+                            class="text-[10px] text-gray-500 font-medium uppercase tracking-wider relative z-10"
                             >Stack</span
                         >
+                        {#key currentStackIndex}
+                            <div
+                                in:fly={{ y: -20, duration: 500 }}
+                                out:fly={{ y: 20, duration: 500 }}
+                                class="absolute bottom-4 left-4 right-4 flex items-center gap-2 text-sm text-white font-medium"
+                            >
+                                <img
+                                    src={stack[currentStackIndex].icon}
+                                    class="w-3.5 h-3.5"
+                                    alt={stack[currentStackIndex].name}
+                                />
+                                {stack[currentStackIndex].name}
+                            </div>
+                        {/key}
+                        <!-- Spacer to keep height if needed, or absolute positioning handles it -->
                         <div
-                            class="flex items-center gap-2 text-sm text-white font-medium mt-2"
+                            class="opacity-0 flex items-center gap-2 text-sm text-white font-medium mt-2"
                         >
-                            <Terminal size={14} class="text-white" /> SvelteKit
+                            <Terminal size={14} /> SvelteKit
                         </div>
                     </div>
 
-                    <!-- Focus -->
+                    <!-- Focus (Particle Hand) -->
                     <div
-                        class="p-4 rounded-2xl bg-[#181818] border border-white/5 flex flex-col justify-between hover:border-white/10 transition-colors"
+                        class="p-4 rounded-2xl bg-[#181818] border border-white/5 flex flex-col justify-between hover:border-white/10 transition-colors relative overflow-hidden group"
                     >
                         <span
-                            class="text-[10px] text-gray-500 font-medium uppercase tracking-wider"
-                            >Focus</span
+                            class="text-[10px] text-gray-500 font-medium uppercase tracking-wider relative z-10"
+                            >Say Hi</span
                         >
                         <div
-                            class="flex items-center gap-2 text-sm text-white font-medium mt-2"
+                            class="absolute inset-0 flex items-center justify-center"
                         >
-                            <Zap size={14} class="text-white" /> Architect
+                            <svg
+                                class="w-20 h-20 animate-hand-wave origin-bottom"
+                                viewBox="0 0 120 120"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <g class="text-white fill-current">
+                                    {#each handParticles as p}
+                                        <circle
+                                            cx={p.x}
+                                            cy={p.y}
+                                            r={p.r}
+                                            opacity={p.opacity}
+                                            class="animate-pulse"
+                                            style="animation-delay: {p.delay}ms; animation-duration: {1500 +
+                                                Math.random() * 1000}ms"
+                                        />
+                                    {/each}
+                                </g>
+                            </svg>
                         </div>
                     </div>
                 </div>
@@ -663,5 +850,86 @@
     }
     .animate-spin-slow {
         animation: spin-slow 8s linear infinite;
+    }
+    @keyframes bounce-x {
+        0%,
+        100% {
+            transform: translateX(0);
+        }
+        50% {
+            transform: translateX(240px);
+        }
+    }
+    .animate-bounce-x {
+        animation: bounce-x 3s ease-in-out infinite;
+    }
+    @keyframes sonar-ripple {
+        0% {
+            transform: scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: scale(2.5);
+            opacity: 0;
+        }
+    }
+    .animate-sonar {
+        animation: sonar-ripple 2s infinite cubic-bezier(0, 0, 0.2, 1);
+    }
+    @keyframes flag-wave {
+        0%,
+        100% {
+            transform: skewY(0deg) rotate(0deg);
+        }
+        25% {
+            transform: skewY(2deg) rotate(2deg);
+        }
+        75% {
+            transform: skewY(-2deg) rotate(-1deg);
+        }
+    }
+    .animate-flag-wave {
+        animation: flag-wave 3s ease-in-out infinite;
+    }
+    /* Particle Assembly Effect */
+    @keyframes particle-in {
+        0% {
+            opacity: 0;
+            filter: blur(12px);
+            transform: scale(1.5) translateY(10px);
+        }
+        100% {
+            opacity: 1;
+            filter: blur(0);
+            transform: scale(1) translateY(0);
+        }
+    }
+    @keyframes particle-out {
+        0% {
+            opacity: 1;
+            filter: blur(0);
+            transform: scale(1);
+        }
+        100% {
+            opacity: 0;
+            filter: blur(12px);
+            transform: scale(0.8) translateY(-10px);
+        }
+    }
+    @keyframes hand-wave {
+        0%,
+        100% {
+            transform: rotate(0deg);
+        }
+        25% {
+            transform: rotate(15deg);
+        }
+        75% {
+            transform: rotate(-10deg);
+        }
+    }
+    .animate-hand-wave {
+        animation: hand-wave 2s ease-in-out infinite;
+        transform-origin: 50% 90%; /* Pivot at wrist/palm */
     }
 </style>
