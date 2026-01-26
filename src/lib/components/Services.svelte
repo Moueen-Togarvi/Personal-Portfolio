@@ -1,218 +1,407 @@
-<script>
-    import { PenTool, LayoutTemplate, Zap, Code2 } from "lucide-svelte";
+<script lang="ts">
+    import {
+        Monitor,
+        Feather,
+        Palette,
+        Zap,
+        Layout,
+        Code,
+        Search,
+        Layers,
+        Image as ImageIcon,
+        Video,
+        PenTool,
+        Smartphone,
+        ShoppingCart,
+        User,
+        Atom,
+        Wind,
+        Database,
+        Flame,
+    } from "lucide-svelte";
     import { reveal } from "$lib/actions/reveal";
+
+    const footerServices = [
+        { name: "Posters", icon: ImageIcon },
+        { name: "Framer Migration", icon: Layers },
+        { name: "Video & Motion Graphics", icon: Video },
+        { name: "Copywriting", icon: PenTool },
+        { name: "Posters", icon: ImageIcon },
+        { name: "Social Media", icon: Smartphone },
+        { name: "Landing Pages", icon: Layout },
+        { name: "Optimization", icon: Zap },
+        { name: "Custom Code", icon: Code },
+        { name: "SEO", icon: Search },
+        { name: "Icons", icon: Feather },
+    ];
 </script>
 
 <section id="services" class="py-24 px-4 max-w-7xl mx-auto">
+    <!-- Header Section -->
     <div
-        class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6"
+        class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8"
     >
-        <div>
+        <div class="flex flex-col items-start gap-4">
             <div
-                class="inline-block px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-sm mb-4 text-white"
+                class="px-3 py-1 rounded-full border border-white/10 bg-white/5 text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-2"
             >
-                Design Services
+                <span class="w-1 h-1 rounded-full bg-emerald-500"></span>
+                Design services
             </div>
-            <h2 class="text-4xl font-bold">
-                Design <span class="text-gray-500">Services</span>
+            <h2 class="text-6xl md:text-7xl font-bold tracking-tighter">
+                Design <span class="text-gray-600 font-medium">Services</span>
             </h2>
-            <p class="text-gray-400 mt-4 max-w-md">
-                Explore a suite of engineering and design services to elevate
-                your digital presence.
+            <p class="text-gray-500 text-lg max-w-sm leading-snug">
+                Explore a suite of design services to elevate your brand.
             </p>
         </div>
         <button
-            class="px-6 py-3 bg-white text-black font-semibold rounded-full hover:bg-gray-200 transition-colors"
+            class="px-8 py-4 bg-white text-black font-black rounded-full hover:bg-gray-200 transition-all shadow-xl shadow-white/5 whitespace-nowrap"
         >
             Contact Now
         </button>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
-        <!-- Website Design -->
+    <!-- Main Bento Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 auto-rows-[410px]">
+        <!-- 1. Modern Web App (Tall Card) -->
         <div
             use:reveal={{ delay: 0 }}
-            class="group p-8 rounded-[32px] bg-brand-charcoal border border-white/5 hover:border-brand-accent/30 hover:bg-white/[0.02] transition-all relative overflow-hidden"
+            class="md:col-span-6 md:row-span-2 relative rounded-[32px] bg-[#181818] border border-white/5 p-8 flex flex-col group overflow-hidden"
         >
-            <div class="flex items-start gap-5 mb-8">
-                <div
-                    class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-purple-500/20"
-                >
-                    <LayoutTemplate size={24} class="text-white" />
-                </div>
-                <div>
-                    <h3 class="text-2xl font-bold mb-2">
-                        Immersive Interfaces
+            <div class="relative z-10 mb-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <Monitor size={20} class="text-white opacity-80" />
+                    <h3 class="text-2xl font-bold text-white tracking-tight">
+                        Modern Web App
                     </h3>
-                    <p class="text-gray-400 text-sm leading-relaxed max-w-xs">
-                        Crafting award-winning, fluid web experiences that merge
-                        art with engineering.
-                    </p>
                 </div>
+                <p class="text-gray-400 text-sm leading-relaxed max-w-md">
+                    Building high-performance, scalable web applications with
+                    cutting-edge features and seamless user experiences.
+                </p>
             </div>
-            <!-- Animated Visual -->
+
+            <!-- Expanded Preview Window -->
             <div
-                class="h-48 w-full bg-black/40 rounded-2xl border border-white/5 overflow-hidden relative group-hover:border-white/10 transition-colors"
+                class="flex-grow relative rounded-[28px] border border-white/5 overflow-hidden bg-[#121212] mb-2"
             >
                 <div
-                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-20 bg-brand-accent/10 rounded-lg border border-brand-accent/20 flex flex-col gap-2 p-2 shadow-2xl skew-y-6 group-hover:skew-y-0 transition-transform duration-500"
+                    class="animate-marquee-vertical flex flex-col gap-0 h-[200%] w-full"
                 >
-                    <div class="flex gap-1">
-                        <div class="w-2 h-2 rounded-full bg-red-400"></div>
-                        <div class="w-2 h-2 rounded-full bg-yellow-400"></div>
-                        <div class="w-2 h-2 rounded-full bg-green-400"></div>
-                    </div>
-                    <div
-                        class="w-full h-2 bg-brand-accent/30 rounded-full animate-pulse"
-                    ></div>
-                    <div
-                        class="w-2/3 h-2 bg-brand-accent/20 rounded-full"
-                    ></div>
+                    <img
+                        src="/images/fade.jpg"
+                        alt="Fade"
+                        class="w-full h-1/2 object-cover opacity-60"
+                    />
+                    <img
+                        src="/images/fade.jpg"
+                        alt="Fade Loop"
+                        class="w-full h-1/2 object-cover opacity-60"
+                    />
                 </div>
-                <!-- Floating elements -->
                 <div
-                    class="absolute top-8 right-8 w-8 h-8 rounded-lg bg-purple-500/20 border border-purple-500/30 backdrop-blur-md animate-bounce delay-700"
-                ></div>
-                <div
-                    class="absolute bottom-8 left-8 w-12 h-12 rounded-full bg-blue-500/10 border border-blue-500/20 backdrop-blur-md animate-pulse"
+                    class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#121212] via-[#121212]/70 to-transparent z-10"
                 ></div>
             </div>
         </div>
 
-        <!-- Optimization -->
+        <!-- 2. SaaS Websites -->
         <div
             use:reveal={{ delay: 100 }}
-            class="group p-8 rounded-[32px] bg-brand-charcoal border border-white/5 hover:border-brand-accent/30 hover:bg-white/[0.02] transition-all"
+            class="md:col-span-6 md:row-span-1 relative rounded-[32px] bg-[#181818] border border-white/5 p-8 flex flex-col group overflow-hidden"
         >
-            <div class="flex items-start gap-5 mb-8">
-                <div
-                    class="w-14 h-14 rounded-2xl bg-[#092e20] flex items-center justify-center shadow-lg shadow-green-900/20"
-                >
-                    <Zap size={24} class="text-emerald-400 fill-emerald-400" />
+            <div class="relative z-10 mb-6">
+                <div class="flex items-center gap-3 mb-3">
+                    <Zap size={20} class="text-white opacity-80" />
+                    <h3 class="text-2xl font-bold text-white tracking-tight">
+                        SaaS Websites
+                    </h3>
                 </div>
-                <div>
-                    <h3 class="text-2xl font-bold mb-2">High Performance</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed max-w-xs">
-                        Zero-compromise speed. Optimizing Core Web Vitals for
-                        instant interactivity.
-                    </p>
-                </div>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Developing robust Software as a Service platforms with
+                    intuitive interfaces.
+                </p>
             </div>
-            <!-- Animated Visual -->
+
+            <!-- Expanded Preview Window -->
             <div
-                class="h-48 w-full bg-black/40 rounded-2xl border border-white/5 overflow-hidden relative flex items-center justify-center gap-6"
+                class="flex-grow relative rounded-[28px] border border-white/5 overflow-hidden bg-[#121212]"
             >
                 <div
-                    class="relative group-hover:-translate-y-2 transition-transform duration-500"
+                    class="animate-marquee-vertical-reverse flex flex-col gap-0 h-[200%] w-full"
                 >
-                    <!-- Ring -->
-                    <svg class="w-24 h-24 transform -rotate-90">
-                        <circle
-                            cx="48"
-                            cy="48"
-                            r="40"
-                            stroke="currentColor"
-                            stroke-width="8"
-                            fill="transparent"
-                            class="text-gray-800"
-                        />
-                        <circle
-                            cx="48"
-                            cy="48"
-                            r="40"
-                            stroke="currentColor"
-                            stroke-width="8"
-                            fill="transparent"
-                            class="text-emerald-500 drop-shadow-[0_0_10px_rgba(16,185,129,0.5)]"
-                            stroke-dasharray="251.2"
-                            stroke-dashoffset="10"
-                            stroke-linecap="round"
-                        />
-                    </svg>
-                    <div
-                        class="absolute inset-0 flex items-center justify-center text-2xl font-bold text-white"
-                    >
-                        100
-                    </div>
-                    <div
-                        class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-emerald-400 font-mono tracking-widest"
-                    >
-                        PERF
-                    </div>
+                    <img
+                        src="/images/fade.jpg"
+                        alt="Fade"
+                        class="w-full h-1/2 object-cover opacity-55"
+                    />
+                    <img
+                        src="/images/fade.jpg"
+                        alt="Fade Loop"
+                        class="w-full h-1/2 object-cover opacity-55"
+                    />
                 </div>
+                <div
+                    class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#121212] via-[#121212]/70 to-transparent z-10"
+                ></div>
             </div>
         </div>
 
-        <!-- Custom Code -->
+        <!-- 3. Ecommerce Website -->
         <div
             use:reveal={{ delay: 200 }}
-            class="group col-span-1 md:col-span-2 p-8 rounded-[32px] bg-brand-charcoal border border-white/5 hover:border-brand-accent/30 hover:bg-white/[0.02] transition-all flex flex-col md:flex-row items-center gap-8"
+            class="md:col-span-6 md:row-span-1 relative rounded-[32px] bg-[#181818] border border-white/5 p-8 flex flex-col group overflow-hidden"
         >
-            <div class="flex-1">
-                <div class="flex items-center gap-5 mb-6">
-                    <div
-                        class="w-14 h-14 rounded-2xl bg-[#0f172a] border border-white/10 flex items-center justify-center shadow-lg"
-                    >
-                        <Code2 size={24} class="text-blue-400" />
-                    </div>
-                    <h3 class="text-2xl font-bold">Full Stack Engineering</h3>
+            <div class="relative z-10 mb-6">
+                <div class="flex items-center gap-3 mb-3">
+                    <ShoppingCart size={20} class="text-white opacity-80" />
+                    <h3 class="text-2xl font-bold text-white tracking-tight">
+                        Ecommerce Website
+                    </h3>
                 </div>
-                <p class="text-gray-400 leading-relaxed mb-6 max-w-lg">
-                    Robust, scalable architecture from day one. I build secure
-                    backends and reactive frontends that scale with your
-                    business logic.
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Creating high-converting online stores with smooth
+                    checkouts.
                 </p>
-                <div class="flex flex-wrap gap-2">
-                    <span
-                        class="px-4 py-1.5 bg-white/5 border border-white/5 rounded-full text-xs hover:bg-white/10 transition-colors"
-                        >Systems Architecture</span
-                    >
-                    <span
-                        class="px-4 py-1.5 bg-white/5 border border-white/5 rounded-full text-xs hover:bg-white/10 transition-colors"
-                        >Database Design</span
-                    >
-                    <span
-                        class="px-4 py-1.5 bg-white/5 border border-white/5 rounded-full text-xs hover:bg-white/10 transition-colors"
-                        >API Development</span
-                    >
+            </div>
+
+            <!-- Expanded Preview Window -->
+            <div
+                class="flex-grow relative rounded-[28px] border border-white/5 overflow-hidden bg-[#121212]"
+            >
+                <div
+                    class="animate-marquee-horizontal flex flex-row h-full w-[200%] gap-0"
+                >
+                    <img
+                        src="/images/fade.jpg"
+                        alt="Fade"
+                        class="h-full w-1/2 object-cover opacity-45"
+                    />
+                    <img
+                        src="/images/fade.jpg"
+                        alt="Fade Loop"
+                        class="h-full w-1/2 object-cover opacity-45"
+                    />
+                </div>
+                <div
+                    class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#121212] via-[#121212]/70 to-transparent z-10"
+                ></div>
+                <div
+                    class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#121212] via-[#121212]/70 to-transparent z-10"
+                ></div>
+            </div>
+        </div>
+
+        <!-- 4. Personal Website -->
+        <div
+            use:reveal={{ delay: 300 }}
+            class="md:col-span-8 md:row-span-1 relative rounded-[32px] bg-[#181818] border border-white/5 p-8 flex flex-col group overflow-hidden"
+        >
+            <div class="relative z-10 mb-6">
+                <div class="flex items-center gap-3 mb-3">
+                    <User size={20} class="text-white opacity-80" />
+                    <h3 class="text-2xl font-bold text-white tracking-tight">
+                        Personal Website
+                    </h3>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+                    Crafting unique personal brands and portfolios that showcase
+                    your talent.
+                </p>
+            </div>
+
+            <!-- Expanded Preview Window -->
+            <div
+                class="flex-grow relative rounded-[28px] border border-white/5 overflow-hidden bg-[#121212]"
+            >
+                <div
+                    class="animate-marquee-horizontal-reverse flex flex-row h-full w-[200%] gap-0"
+                >
+                    <img
+                        src="/images/fade.jpg"
+                        alt="Fade"
+                        class="h-full w-1/2 object-cover opacity-35"
+                    />
+                    <img
+                        src="/images/fade.jpg"
+                        alt="Fade Loop"
+                        class="h-full w-1/2 object-cover opacity-35"
+                    />
+                </div>
+                <div
+                    class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#121212] via-[#121212]/70 to-transparent z-10"
+                ></div>
+                <div
+                    class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#121212] via-[#121212]/70 to-transparent z-10"
+                ></div>
+            </div>
+        </div>
+
+        <!-- 5. Stacks Card -->
+        <div
+            use:reveal={{ delay: 400 }}
+            class="md:col-span-4 md:row-span-1 relative rounded-[32px] bg-[#181818] border border-white/5 p-8 flex flex-col group overflow-hidden"
+        >
+            <div class="relative z-10 mb-6 flex flex-col">
+                <div class="flex items-center gap-3 mb-4">
+                    <Layers size={20} class="text-white opacity-80" />
+                    <h3 class="text-2xl font-bold text-white tracking-tight">
+                        Stacks
+                    </h3>
+                </div>
+                <div class="flex flex-wrap gap-5 mt-2">
+                    <Atom
+                        size={32}
+                        class="text-blue-400 hover:scale-110 transition-transform"
+                    />
+                    <Wind
+                        size={32}
+                        class="text-sky-400 hover:scale-110 transition-transform"
+                    />
+                    <Database
+                        size={32}
+                        class="text-emerald-500 hover:scale-110 transition-transform"
+                    />
+                    <Flame
+                        size={32}
+                        class="text-orange-500 hover:scale-110 transition-transform"
+                    />
+                    <Code
+                        size={32}
+                        class="text-gray-400 hover:scale-110 transition-transform"
+                    />
                 </div>
             </div>
-            <div
-                class="flex-1 w-full h-56 bg-[#0d0d0d] rounded-2xl border border-white/5 font-mono text-xs p-5 text-gray-400 overflow-hidden relative shadow-inner group-hover:border-brand-accent/20 transition-colors"
-            >
-                <!-- Glow -->
-                <div
-                    class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 blur-3xl rounded-full"
-                ></div>
 
-                <div class="flex gap-1.5 mb-4 opacity-50">
-                    <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
-                    <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
-                    <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+            <!-- Expanded side/bottom window -->
+            <div
+                class="absolute bottom-6 right-6 left-6 h-40 md:h-48 rounded-[24px] border border-white/5 overflow-hidden bg-[#121212]"
+            >
+                <div
+                    class="animate-marquee-vertical-reverse flex flex-col gap-0 h-[200%] w-full"
+                >
+                    <img
+                        src="/images/fade.jpg"
+                        alt="Fade"
+                        class="w-full h-1/2 object-cover opacity-25"
+                    />
+                    <img
+                        src="/images/fade.jpg"
+                        alt="Fade Loop"
+                        class="w-full h-1/2 object-cover opacity-25"
+                    />
                 </div>
-                <pre class="relative z-10 text-sm"><code
-                        class="language-python">
-<span class="text-purple-400">class</span> <span class="text-yellow-200"
-                            >System</span
-                        >:
-    <span class="text-blue-400">def</span> <span class="text-yellow-200"
-                            >__init__</span
-                        >(<span class="text-red-300">self</span>):
-        <span class="text-red-300">self</span>.stack = <span
-                            class="text-green-400">"SvelteKit + Django"</span
-                        >
-        <span class="text-red-300">self</span>.performance = <span
-                            class="text-orange-400">100</span
-                        >
-    
-    <span class="text-blue-400">def</span> <span class="text-yellow-200"
-                            >scale</span
-                        >(<span class="text-red-300">self</span>):
-        <span class="text-purple-400">return</span> <span class="text-green-400"
-                            >"Limitless 🚀"</span
-                        >
-</code></pre>
+                <div
+                    class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#121212] to-transparent z-10"
+                ></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Pills Footer (Two-Track Marquee) -->
+    <div
+        class="mt-20 flex flex-col gap-5 overflow-hidden py-4 -mx-4 px-4 relative"
+    >
+        <!-- Fade Masks for the edges -->
+        <div
+            class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#181818] to-transparent z-10"
+        ></div>
+        <div
+            class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#181818] to-transparent z-10"
+        ></div>
+
+        <!-- Track 1: Left to Right -->
+        <div class="flex overflow-hidden group">
+            <div
+                class="flex animate-marquee-horizontal-reverse gap-4 flex-nowrap whitespace-nowrap px-4 w-max"
+            >
+                {#each [...footerServices, ...footerServices] as service}
+                    <div
+                        class="px-6 py-3.5 rounded-full bg-[#1c1c1c] border border-white/10 text-xs text-white font-bold flex items-center gap-3 hover:bg-[#252525] transition-all cursor-default shadow-lg shadow-black/20"
+                    >
+                        <svelte:component
+                            this={service.icon}
+                            size={16}
+                            class="text-white opacity-100"
+                        />
+                        {service.name}
+                    </div>
+                {/each}
+            </div>
+        </div>
+
+        <!-- Track 2: Right to Left -->
+        <div class="flex overflow-hidden group">
+            <div
+                class="flex animate-marquee-horizontal gap-4 flex-nowrap whitespace-nowrap px-4 w-max"
+            >
+                {#each [...footerServices.reverse(), ...footerServices] as service}
+                    <div
+                        class="px-6 py-3.5 rounded-full bg-[#1c1c1c] border border-white/10 text-xs text-white font-bold flex items-center gap-3 hover:bg-[#252525] transition-all cursor-default shadow-lg shadow-black/20"
+                    >
+                        <svelte:component
+                            this={service.icon}
+                            size={16}
+                            class="text-white opacity-100"
+                        />
+                        {service.name}
+                    </div>
+                {/each}
             </div>
         </div>
     </div>
 </section>
+
+<style>
+    @keyframes marquee-vertical {
+        0% {
+            transform: translateY(0);
+        }
+        100% {
+            transform: translateY(-50%);
+        }
+    }
+    @keyframes marquee-vertical-reverse {
+        0% {
+            transform: translateY(-50%);
+        }
+        100% {
+            transform: translateY(0);
+        }
+    }
+    @keyframes marquee-horizontal {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+    @keyframes marquee-horizontal-reverse {
+        0% {
+            transform: translateX(-50%);
+        }
+        100% {
+            transform: translateX(0);
+        }
+    }
+    .animate-marquee-vertical {
+        animation: marquee-vertical 30s linear infinite;
+    }
+    .animate-marquee-vertical-reverse {
+        animation: marquee-vertical-reverse 30s linear infinite;
+    }
+    .animate-marquee-horizontal {
+        animation: marquee-horizontal 30s linear infinite;
+    }
+    .animate-marquee-horizontal-reverse {
+        animation: marquee-horizontal-reverse 30s linear infinite;
+    }
+    .animate-marquee-vertical:hover,
+    .animate-marquee-vertical-reverse:hover,
+    .animate-marquee-horizontal:hover,
+    .animate-marquee-horizontal-reverse:hover {
+        animation-play-state: paused;
+    }
+</style>
