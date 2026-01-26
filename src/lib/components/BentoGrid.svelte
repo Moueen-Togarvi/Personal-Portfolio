@@ -241,45 +241,42 @@
             </div>
         </div>
 
-        <!-- 2. Experience (Consistent Color) -->
+        <!-- 2. Experience (Typographic Impact - Option 2 - Structural Match) -->
         <div
             bind:this={cards[1]}
             use:reveal={{ delay: 100 }}
-            class="md:col-span-2 md:row-span-2 relative rounded-[32px] bg-[#181818] border border-white/5 p-8 flex flex-col items-center justify-center text-center overflow-hidden spotlight-card group"
+            class="md:col-span-2 md:row-span-2 relative rounded-[32px] bg-[#181818] border border-white/5 p-8 flex flex-col justify-center overflow-hidden spotlight-card group"
         >
             <div class="spotlight-overlay"></div>
+
+            <!-- Green Accent Dot (Floating Top Center-Right) -->
             <div
-                class="absolute inset-0 bg-gradient-to-t from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                class="absolute top-10 left-[60%] w-4 h-4 rounded-full bg-[#00ff9d] shadow-[0_0_20px_rgba(0,255,157,0.6)] z-20"
             ></div>
 
-            <div class="relative z-10">
-                <div
-                    class="relative w-20 h-20 mx-auto mb-6 flex items-center justify-center"
+            <!-- Massive Number (Left Aligned) -->
+            <div class="flex items-center justify-start pl-2 md:pl-4 h-full">
+                <h2
+                    class="text-[140px] leading-[0.75] font-black text-white tracking-tighter relative z-10 flex items-start"
                 >
-                    <div
-                        class="absolute inset-0 rounded-full border-2 border-emerald-500/20 border-t-emerald-500 animate-spin-slow"
-                    ></div>
-                    <div
-                        class="absolute inset-2 rounded-full border border-white/5 bg-[#050505] flex items-center justify-center z-10"
+                    5<span class="text-white text-[80px] leading-none mt-4 ml-1"
+                        >+</span
                     >
-                        <Briefcase size={28} class="text-emerald-400" />
-                    </div>
-                </div>
-
-                <h3 class="text-5xl font-bold text-white tracking-tighter mb-2">
-                    5+
-                </h3>
-                <p
-                    class="text-gray-500 text-xs uppercase tracking-widest font-medium"
-                >
-                    Years Experience
-                </p>
-                <div
-                    class="mt-4 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-medium inline-block"
-                >
-                    Professional
-                </div>
+                </h2>
             </div>
+
+            <!-- Vertical Label (Right Side - Reading Up) -->
+            <div
+                class="absolute right-8 top-1/2 -translate-y-1/2 rotate-180 text-right h-[80%] flex items-center"
+                style="writing-mode: vertical-rl;"
+            >
+                <span
+                    class="text-xs md:text-sm font-black tracking-[0.3em] text-white uppercase opacity-80"
+                    >Years Experience</span
+                >
+            </div>
+
+            <!-- Hidden Bottom Text (Cleanup) -->
         </div>
 
         <!-- 3. Testimonials (Quote Cards with Cursors - Reference Style) -->
@@ -352,22 +349,30 @@
             <div class="spotlight-overlay"></div>
 
             <!-- Header (Reference Style) -->
-            <div class="relative z-10 flex items-center justify-between mb-2">
+            <div
+                class="relative z-10 flex flex-col items-start gap-3 mb-3 pl-1"
+            >
+                <!-- Top Left: Title & Icon -->
                 <div class="flex items-center gap-2">
-                    <span class="text-xs text-gray-400 font-medium"
-                        >@Moueen-Togarvi</span
-                    >
-                </div>
-                <!-- Right: Title & Icon -->
-                <div class="flex items-center gap-2">
+                    <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+                        class="w-5 h-5 invert opacity-90"
+                        alt="GitHub"
+                    />
                     <span class="text-sm font-bold text-white tracking-wide"
                         >Open Source</span
                     >
-                    <img
-                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
-                        class="w-5 h-5 invert opacity-80"
-                        alt="GitHub"
-                    />
+                </div>
+                <!-- Below: Handle & Stats -->
+                <div class="flex items-center gap-2">
+                    <span
+                        class="text-xs text-gray-400 font-medium tracking-wide"
+                        >@Moueen-Togarvi</span
+                    >
+                    <span class="text-[10px] text-gray-600">•</span>
+                    <span class="text-[10px] text-gray-500"
+                        >2,534 contributions</span
+                    >
                 </div>
             </div>
 
