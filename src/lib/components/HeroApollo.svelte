@@ -113,11 +113,15 @@
                         class="w-12 h-12 flex-shrink-0 rounded-[14px] flex items-center justify-center bg-white/5 hover:scale-110 transition-transform cursor-default group/icon relative shadow-lg border border-white/10"
                     >
                         {#if tech.icon}
-                            <img
-                                src={tech.icon}
-                                alt={tech.name}
-                                class={`w-7 h-7 object-contain transition-opacity ${tech.invertIcon ? "invert brightness-0" : ""}`}
-                            />
+                            {#if tech.icon.startsWith("http")}
+                                <img
+                                    src={tech.icon}
+                                    alt={tech.name}
+                                    class={`w-7 h-7 object-contain transition-opacity ${tech.invertIcon ? "invert brightness-0" : ""}`}
+                                />
+                            {:else}
+                                <span class="text-3xl">{tech.icon}</span>
+                            {/if}
                         {/if}
 
                         <!-- Tooltip -->

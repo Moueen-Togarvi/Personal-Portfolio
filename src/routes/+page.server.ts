@@ -10,8 +10,8 @@ export const load: PageServerLoad = async () => {
             prisma.blogPost.findMany({ orderBy: { createdAt: 'desc' }, take: 3 }),
             prisma.skill.findMany({ orderBy: { order: 'asc' } }),
             prisma.testimonial.findMany({ orderBy: { order: 'asc' } }),
-            prisma.heroPhrase.findMany({ orderBy: { order: 'asc' } }),
-            prisma.specialty.findMany({ orderBy: { order: 'asc' } }),
+            prisma.herosection.findMany({ orderBy: { order: 'asc' } }),
+            prisma.navbar.findMany({ orderBy: { order: 'asc' } }),
             prisma.servicePhrase.findMany({ orderBy: { order: 'asc' } })
         ]);
 

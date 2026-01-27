@@ -5,7 +5,7 @@ export const load: LayoutServerLoad = async () => {
     try {
         const [profile, specialties] = await Promise.all([
             prisma.profile.findUnique({ where: { id: 'singleton' } }),
-            prisma.specialty.findMany({ orderBy: { order: 'asc' } })
+            prisma.navbar.findMany({ orderBy: { order: 'asc' } })
         ]);
 
         return {

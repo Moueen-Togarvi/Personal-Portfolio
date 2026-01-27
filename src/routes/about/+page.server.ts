@@ -7,8 +7,8 @@ export const load: PageServerLoad = async () => {
             prisma.profile.findUnique({ where: { id: 'singleton' } }),
             prisma.skill.findMany({ orderBy: { order: 'asc' } }),
             prisma.testimonial.findMany({ orderBy: { order: 'asc' } }),
-            prisma.headlineWord.findMany({ orderBy: { order: 'asc' } }),
-            prisma.specialty.findMany({ orderBy: { order: 'asc' } }),
+            prisma.aboutpage.findMany({ orderBy: { order: 'asc' } }),
+            prisma.navbar.findMany({ orderBy: { order: 'asc' } }),
             prisma.blogPost.findMany({ orderBy: { createdAt: 'desc' }, take: 3 })
         ]);
 

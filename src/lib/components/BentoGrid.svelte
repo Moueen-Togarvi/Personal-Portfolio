@@ -19,8 +19,10 @@
     } from "lucide-svelte";
     import { onMount } from "svelte";
     import { reveal } from "$lib/actions/reveal";
-    import { fly } from "svelte/transition";
+    import { fly, fade } from "svelte/transition";
     import { quintOut } from "svelte/easing";
+    import { scaleFade, slideFade, flip3D } from "$lib/utils/transitions";
+    import Counter from "$lib/components/Counter.svelte";
 
     let {
         profile = null,
@@ -306,7 +308,7 @@
                 class="relative z-10 w-full md:w-[40%] p-8 flex flex-col justify-between border-b md:border-b-0 md:border-r border-white/5 bg-brand-charcoal"
             >
                 <!-- Status -->
-                <div class="flex items-center gap-2 mb-6">
+                <div class="flex items-center gap-2 mb-2">
                     <span class="relative flex h-2.5 w-2.5">
                         <span
                             class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"
@@ -321,17 +323,17 @@
                 <!-- Identity -->
                 <div>
                     <h1
-                        class="text-5xl md:text-6xl font-black text-white leading-[0.9] tracking-tighter mb-4"
+                        class="text-5xl md:text-6xl font-black text-white leading-[0.9] tracking-tighter mb-2"
                     >
                         {profile?.name?.split(" ")[0] || "MOUEEN"}<br /><span
                             class="text-gray-500"
                             >{profile?.name?.split(" ")[1] || "TOGARVI"}</span
                         >
                     </h1>
-                    <div class="h-1 w-12 bg-white mb-4 animate-bounce-x"></div>
+                    <div class="h-1 w-12 bg-white mb-2 animate-bounce-x"></div>
 
                     <!-- Animated Roles (Hide & Seek / Lazy Loop) -->
-                    <div class="relative h-12 overflow-hidden">
+                    <div class="relative h-12 overflow-hidden mb-2">
                         {#key currentRoleIndex}
                             <div
                                 in:fly={{ y: 20, duration: 800, delay: 200 }}
@@ -343,7 +345,7 @@
                                 >
                                     {roles[currentRoleIndex].title}<br />
                                     <span
-                                        class="text-gray-500 text-sm font-normal"
+                                        class="text-emerald-500 text-sm font-normal"
                                     >
                                         {roles[currentRoleIndex].subtitle}
                                     </span>
@@ -351,16 +353,20 @@
                             </div>
                         {/key}
                     </div>
-                </div>
 
-                <!-- Decorative Detail (Real-time Clock) -->
-                <div
-                    class="hidden md:block text-[10px] text-gray-600 font-mono mt-auto"
-                >
-                    PK / LHR<br />
-                    <span class="text-gray-400 font-semibold"
-                        >{currentTime}</span
-                    >
+                    <!-- Decorative Detail (Real-time Clock) - Now Grouped Here -->
+                    <div class="hidden md:flex flex-col items-start gap-1">
+                        <span
+                            class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] text-emerald-500 font-bold font-mono"
+                        >
+                            PK / LHR
+                        </span>
+                        <span
+                            class="text-[10px] text-gray-400 font-semibold font-mono pl-1"
+                        >
+                            {currentTime}
+                        </span>
+                    </div>
                 </div>
             </div>
 
@@ -437,46 +443,67 @@
                             >Stack Experience</span
                         >
 
-                        {#key currentStackIndex}
-                            <div
-                                in:fly={{ y: 20, duration: 500 }}
-                                out:fly={{ y: -20, duration: 500 }}
-                                class="w-full flex items-center justify-between mt-3 px-1"
-                            >
-                                <!-- Left: Stack Info -->
-                                <div class="flex items-center gap-3">
-                                    {#if skills[currentStackIndex]?.icon}
-                                        <img
-                                            src={skills[currentStackIndex].icon}
-                                            class={`w-6 h-6 object-contain ${skills[currentStackIndex].invertIcon ? "invert brightness-0" : ""}`}
-                                            alt={skills[currentStackIndex].name}
-                                        />
-                                    {/if}
-                                    <h3
-                                        class="text-xl font-bold text-white tracking-wide"
+                        <div
+                            class="w-full flex items-center justify-between mt-3 px-1"
+                        >
+                            <!-- Left: Stack Info -->
+                            <div class="grid grid-cols-1 items-center">
+                                {#key currentStackIndex}
+                                    <div
+                                        in:fade={{ duration: 600 }}
+                                        out:fade={{ duration: 600 }}
+                                        class="col-start-1 row-start-1 flex items-center gap-3"
                                     >
-                                        {skills.length > 0
-                                            ? skills[currentStackIndex]?.name ||
-                                              "Loading..."
-                                            : "Full Stack"}
-                                    </h3>
-                                </div>
+                                        {#if skills[currentStackIndex]?.icon}
+                                            {#if skills[currentStackIndex].icon.startsWith("http")}
+                                                <img
+                                                    src={skills[
+                                                        currentStackIndex
+                                                    ].icon}
+                                                    class={`w-6 h-6 object-contain ${skills[currentStackIndex].invertIcon ? "invert brightness-0" : ""}`}
+                                                    alt={skills[
+                                                        currentStackIndex
+                                                    ].name}
+                                                />
+                                            {:else}
+                                                <span class="text-2xl"
+                                                    >{skills[currentStackIndex]
+                                                        .icon}</span
+                                                >
+                                            {/if}
+                                        {/if}
+                                        <h3
+                                            class="text-xl font-bold text-white tracking-wide"
+                                        >
+                                            {skills.length > 0
+                                                ? skills[currentStackIndex]
+                                                      ?.name || "Loading..."
+                                                : "Full Stack"}
+                                        </h3>
+                                    </div>
+                                {/key}
+                            </div>
 
-                                <!-- Right: Experience -->
-                                <div class="text-right whitespace-nowrap">
-                                    <p class="text-sm font-bold text-gray-400">
-                                        {skills[currentStackIndex]?.years ||
-                                            "Experience"}
-                                    </p>
+                            <!-- Right: Experience -->
+                            <div class="text-right whitespace-nowrap">
+                                <div class="text-sm font-bold text-gray-400">
+                                    <Counter
+                                        value={skills[currentStackIndex]
+                                            ?.years || "Experience"}
+                                    />
                                 </div>
                             </div>
-                        {/key}
+                        </div>
 
                         {#key currentFocusIndex}
                             <div
-                                in:fly={{ y: 20, duration: 500 }}
-                                out:fly={{ y: -20, duration: 500 }}
-                                class="absolute top-2 right-4 px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[8px] text-gray-500 font-bold uppercase tracking-widest"
+                                in:slideFade={{
+                                    duration: 300,
+                                    delay: 200,
+                                    x: 10,
+                                }}
+                                out:slideFade={{ duration: 200, x: 5 }}
+                                class="absolute top-2 right-4 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[8px] text-emerald-500 font-bold uppercase tracking-widest"
                             >
                                 {focusAreas[currentFocusIndex]}
                             </div>
@@ -604,7 +631,7 @@
                         "{displayQuote1}"
                         <span class="animate-pulse">|</span>
                     </p>
-                    <p class="text-gray-500 text-sm text-right">
+                    <p class="text-emerald-500 text-sm text-right">
                         {displayAuthor1}
                     </p>
 
@@ -632,7 +659,7 @@
                         "{displayQuote2}"
                         <span class="animate-pulse">|</span>
                     </p>
-                    <p class="text-gray-500 text-sm text-right">
+                    <p class="text-emerald-500 text-sm text-right">
                         {displayAuthor2}
                     </p>
 
@@ -679,7 +706,7 @@
                     <!-- Below: Handle & Stats -->
                     <div class="flex items-center gap-2 mt-3">
                         <span
-                            class="text-xs text-gray-400 font-medium tracking-wide"
+                            class="text-xs text-emerald-500 font-medium tracking-wide"
                             >@Moueen-Togarvi</span
                         >
                         <span class="text-[10px] text-gray-600">•</span>
@@ -800,7 +827,7 @@
                     >
                     <span class="text-3xl font-bold text-white">42</span>
                     <span
-                        class="text-[10px] text-gray-500 uppercase tracking-wider font-semibold"
+                        class="text-[10px] text-emerald-500 uppercase tracking-wider font-semibold"
                         >Repos</span
                     >
                 </div>
@@ -829,7 +856,7 @@
                         <span class="text-xl font-bold text-white">128</span>
                     </div>
                     <span
-                        class="text-[10px] text-gray-500 uppercase tracking-wider font-semibold"
+                        class="text-[10px] text-emerald-500 uppercase tracking-wider font-semibold"
                         >Merged</span
                     >
                 </div>
@@ -944,5 +971,6 @@
             transform: rotate(-10deg);
         }
     }
+
     /* Hand Wave Animation Removed */
 </style>
