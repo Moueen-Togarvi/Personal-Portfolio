@@ -80,25 +80,55 @@
 <section
     class="relative min-h-screen flex flex-col mt-32 items-center justify-center bg-brand-black overflow-hidden font-sans selection:bg-brand-accent/30"
 >
-    <!-- Center Content -->
-    <div class="relative z-10 flex flex-col items-center text-center mt-10">
-        <!-- Avatar Circle -->
-        <div
-            class="relative w-48 h-48 md:w-64 md:h-64 mb-10 rounded-full bg-gradient-to-b from-brand-charcoal to-brand-black p-1 shadow-2xl shadow-brand-accent/10 group"
-        >
+    <!-- Floating Particles -->
+    <div class="absolute inset-0 pointer-events-none z-0">
+        {#each Array(5) as _, i}
             <div
-                class="absolute inset-0 rounded-full bg-black/50 overflow-hidden"
-            >
-                <img
-                    src="/profile-bw.jpg"
-                    alt={profile?.name || "Moueen Togarvi"}
-                    class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700 grayscale"
-                />
-            </div>
-            <!-- Inner Shadow/Glow -->
-            <div
-                class="absolute inset-0 rounded-full shadow-[inset_0_0_40px_rgba(0,0,0,0.8)]"
+                class="absolute w-1 h-1 bg-green-500/40 rounded-full animate-float"
+                style="
+                        top: {50 + Math.random() * 20 - 10}%; 
+                        left: {50 + Math.random() * 20 - 10}%; 
+                        animation-delay: {i * 1.5}s;
+                        animation-duration: {3 + Math.random() * 2}s;
+                    "
             ></div>
+        {/each}
+    </div>
+
+    <!-- Avatar Circle -->
+    <div class="relative z-10 flex flex-col items-center text-center mt-10">
+        <div class="relative group">
+            <!-- Breathing Glow (Pulse) -->
+            <div
+                class="absolute inset-0 rounded-full bg-brand-accent/20 blur-[60px] animate-pulse-slow"
+            ></div>
+
+            <!-- Orbiting Rings -->
+            <div
+                class="absolute -inset-8 border border-white/5 rounded-full animate-orbit-slow pointer-events-none"
+            ></div>
+            <div
+                class="absolute -inset-16 border border-white/5 rounded-full animate-orbit-reverse-slower pointer-events-none"
+            ></div>
+
+            <!-- Avatar Circle -->
+            <div
+                class="relative w-48 h-48 md:w-64 md:h-64 mb-10 rounded-full bg-gradient-to-b from-brand-charcoal to-brand-black p-1 shadow-2xl shadow-brand-accent/10 group z-10"
+            >
+                <div
+                    class="absolute inset-0 rounded-full bg-black/50 overflow-hidden"
+                >
+                    <img
+                        src="/profile-bw.jpg"
+                        alt={profile?.name || "Moueen Togarvi"}
+                        class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700 grayscale"
+                    />
+                </div>
+                <!-- Inner Shadow/Glow -->
+                <div
+                    class="absolute inset-0 rounded-full shadow-[inset_0_0_40px_rgba(0,0,0,0.8)]"
+                ></div>
+            </div>
         </div>
 
         <!-- Tech Stack Row (Floating below avatar) -->
@@ -136,7 +166,7 @@
         </div>
 
         <!-- Main Typography -->
-        <div class="flex flex-col items-center gap-2">
+        <div class="flex flex-col items-center gap-2 relative z-10">
             <h2
                 class="text-4xl md:text-6xl font-medium text-white tracking-tight flex items-center gap-4"
             >
@@ -158,9 +188,8 @@
             </div>
         </div>
 
-        <!-- Open to Work Badge -->
         <!-- Open to Work Badge (Glassy Neon Fusion) -->
-        <div class="mt-12 relative group cursor-default">
+        <div class="mt-12 relative group cursor-default z-10">
             <!-- Neon Glow Background/Ring Effect -->
             <div
                 class="absolute -inset-[1px] rounded-full bg-green-500/30 blur-md group-hover:bg-green-500/50 transition-all duration-500"
@@ -181,6 +210,11 @@
                     Open to Work
                 </span>
             </div>
+        </div>
+
+        <!-- Scroll Indicator (Moved below badge) -->
+        <div class="mt-8 animate-bounce z-10 flex flex-col items-center">
+            <ArrowDown size={20} class="text-white/20" />
         </div>
     </div>
 </section>
@@ -252,5 +286,35 @@
     }
     .animate-gradient-text {
         animation: gradient-text 5s ease infinite;
+    }
+
+    @keyframes pulse-slow {
+        0%,
+        100% {
+            transform: scale(1);
+            opacity: 0.2;
+        }
+        50% {
+            transform: scale(1.1);
+            opacity: 0.3;
+        }
+    }
+    .animate-pulse-slow {
+        animation: pulse-slow 4s ease-in-out infinite;
+    }
+
+    @keyframes orbit {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+    .animate-orbit-slow {
+        animation: orbit 20s linear infinite;
+    }
+    .animate-orbit-reverse-slower {
+        animation: orbit 30s linear infinite reverse;
     }
 </style>

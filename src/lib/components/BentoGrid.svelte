@@ -293,6 +293,41 @@
     onmousemove={handleMouseMove}
     aria-label="Bento Grid"
 >
+    <!-- About Header & Pill (New) -->
+    <div class="flex flex-col items-start gap-4 mb-10 px-2 md:px-6" use:reveal>
+        <!-- About Pill -->
+        <div
+            class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md"
+        >
+            <span class="relative flex h-2 w-2">
+                <span
+                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+                ></span>
+                <span
+                    class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"
+                ></span>
+            </span>
+            <span
+                class="text-[10px] font-bold text-emerald-500 uppercase tracking-widest"
+                >About</span
+            >
+        </div>
+
+        <!-- Animated Header -->
+        <h2
+            class="text-3xl md:text-5xl font-black text-white tracking-tighter uppercase leading-tight"
+        >
+            Designing <span
+                class="text-emerald-500/50 italic font-serif lowercase tracking-normal"
+                >with</span
+            ><br />
+            <span
+                class="bg-gradient-to-r from-white via-gray-400 to-gray-600 bg-clip-text text-transparent"
+                >Purpose & Code.</span
+            >
+        </h2>
+    </div>
+
     <!-- Spotlight Group -->
     <div class="grid grid-cols-1 md:grid-cols-6 gap-5 md:auto-rows-[140px]">
         <!-- 1. Bio Card (Swiss Split Layout - Charcoal & White) -->
@@ -362,7 +397,7 @@
                         <span
                             class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] text-emerald-500 font-bold font-mono"
                         >
-                            PK / LHR
+                            BAHAWALNGAR, PUNJAB, PAKISTAN
                         </span>
                         <span
                             class="text-[10px] text-gray-400 font-semibold font-mono pl-1"

@@ -57,12 +57,12 @@
 
   <!-- Centered Navbar Pill -->
   <div
-    class="fixed top-4 left-1/2 -translate-x-1/2 transition-all duration-300 w-[90%] max-w-4xl"
+    class="fixed top-4 left-1/2 -translate-x-1/2 transition-all duration-300 w-[90%] max-w-4xl z-50"
     class:py-2={isScrolled}
     class:py-4={!isScrolled}
   >
     <div
-      class="backdrop-blur-md bg-white/5 border border-white/10 rounded-full px-6 py-3 flex items-center justify-between shadow-lg shadow-black/20"
+      class="backdrop-blur-xl bg-black/20 border border-white/10 rounded-full px-5 py-2.5 flex items-center justify-between shadow-2xl shadow-black/40"
     >
       <!-- Logo Inside Pill -->
       <a
@@ -112,6 +112,29 @@
             <Twitter class="w-5 h-5" />
           </a>
         {/if}
+
+        <div class="h-4 w-[1px] bg-white/10 mx-2 hidden md:block"></div>
+
+        <!-- Location & Time (Now strictly inside Navbar) -->
+        <div class="items-center gap-2 hidden md:flex pointer-events-none">
+          <div class="relative">
+            <span
+              class="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-75"
+            ></span>
+            <span class="relative block w-2 h-2 bg-green-500 rounded-full"
+            ></span>
+          </div>
+          <span
+            class="text-[10px] font-bold text-gray-400 tracking-widest font-mono uppercase"
+          >
+            BWN, PK <span class="text-white/10 mx-0.5">|</span>
+            {new Date().toLocaleTimeString("en-US", {
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: true,
+            })}
+          </span>
+        </div>
       </div>
     </div>
   </div>
