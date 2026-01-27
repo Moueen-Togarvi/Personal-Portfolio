@@ -9,8 +9,6 @@ async function main() {
     const profile = {
         name: "Moueen Togarvi",
         authorRole: "Full Stack Engineer",
-        whoIs: "A visionary Systems Architect and Full Stack Engineer dedicated to bridging the gap between high-performance backends and premium, intuitive user interfaces.",
-        bio: "I specialize in architecting scalable digital ecosystems. From designing robust PostgreSQL schemas with Prisma to crafting fluid, high-fidelity interfaces in SvelteKit, my work is defined by a commitment to technical excellence and aesthetic precision. I believe that every line of code should contribute to a seamless, meaningful human experience.",
         experience: "2+ Years",
         email: "moueenuddintogarvi41@gmail.com",
         resume: "/resume.pdf",
@@ -35,9 +33,9 @@ async function main() {
         "Business.",
     ]
 
-    await prisma.heroPhrase.deleteMany()
+    await prisma.herosection.deleteMany()
     for (const [i, text] of heroPhrases.entries()) {
-        await prisma.heroPhrase.create({ data: { text, order: i } })
+        await prisma.herosection.create({ data: { text, order: i } })
     }
 
     // Seed Headline Words (for About page)
@@ -47,9 +45,9 @@ async function main() {
         "Premium UX",
     ]
 
-    await prisma.headlineWord.deleteMany()
+    await prisma.aboutpage.deleteMany()
     for (const [i, text] of headlineWords.entries()) {
-        await prisma.headlineWord.create({ data: { text, order: i } })
+        await prisma.aboutpage.create({ data: { text, order: i } })
     }
 
     // Seed Specialties (for rotating roles)
@@ -60,9 +58,9 @@ async function main() {
         { title: "Scalable Apps Expert", subtitle: "Architecting high-performance apps" },
     ]
 
-    await prisma.specialty.deleteMany()
+    await prisma.navbar.deleteMany()
     for (const [i, s] of specialties.entries()) {
-        await prisma.specialty.create({ data: { ...s, order: i } })
+        await prisma.navbar.create({ data: { ...s, order: i } })
     }
 
     // Seed Service Phrases (for Services section typewriter)
@@ -164,7 +162,6 @@ let doubled = $derived(count * 2);</code></pre>
           <p>Building a successful application requires more than just a good framework. It requires a deep understanding of data flow, security, and scalability. In the coming years, we will see a tighter integration between edge computing and frontend frameworks, blurring the lines between client and server.</p>
       `,
             date: "Jan 15, 2026",
-            readTime: "5 min read",
             category: "Development",
             tags: ["SvelteKit", "Performance", "Web-Standards"],
             authorName: "Moueen Togarvi",
@@ -188,7 +185,6 @@ let doubled = $derived(count * 2);</code></pre>
           <p>At its core, all technology is built for people. AI is a tool to augment human capabilities, not replace them. By focusing on human-centric design, we can create AI systems that are not only powerful but also intuitive and delightful to use.</p>
       `,
             date: "Jan 10, 2026",
-            readTime: "8 min read",
             category: "AI & UI",
             tags: ["AI", "UX", "Product-Design"],
             authorName: "Moueen Togarvi",

@@ -11,8 +11,6 @@ model Profile {
   id         String   @id @default("singleton")
   name       String
   authorRole String   @default("Full Stack Developer")
-  whoIs      String
-  bio        String
   experience String
   email      String
   resume     String
@@ -48,21 +46,21 @@ model Service {
   createdAt   DateTime @default(now())
 }
 
-model HeroPhrase {
+model herosection {
   id        String   @id @default(cuid())
   text      String
   order     Int      @default(0)
   createdAt DateTime @default(now())
 }
 
-model HeadlineWord {
+model aboutpage {
   id        String   @id @default(cuid())
   text      String
   order     Int      @default(0)
   createdAt DateTime @default(now())
 }
 
-model Specialty {
+model navbar {
   id        String   @id @default(cuid())
   title     String
   subtitle  String?
@@ -84,7 +82,6 @@ model BlogPost {
   excerpt      String
   content      String
   date         String
-  readTime     String
   category     String
   tags         String[]
   authorName   String
