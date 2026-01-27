@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { untrack } from "svelte";
     import { fade } from "svelte/transition";
     import { ArrowDown, Mail, Cpu, Globe } from "lucide-svelte";
     import { reveal } from "$lib/actions/reveal";
@@ -17,11 +18,6 @@
               ],
     );
 
-    $effect(() => {
-        console.log("HeroApollo: heroPhrases =", heroPhrases);
-        console.log("HeroApollo: phrases =", phrases);
-    });
-
     let phraseIndex = $state(0);
     let displayedText = $state("");
     let isDeleting = $state(false);
@@ -29,49 +25,53 @@
     $effect(() => {
         if (phrases.length === 0) return;
 
-        let timer: ReturnType<typeof setTimeout>;
+        return untrack(() => {
+            let timer: ReturnType<typeof setTimeout>;
 
-        const typeWriter = () => {
-            const currentPhrase = phrases[phraseIndex];
-            if (!currentPhrase) return;
+            const typeWriter = () => {
+                if (phraseIndex >= phrases.length) {
+                    phraseIndex = 0;
+                }
 
-            const typeSpeed = isDeleting ? 40 : 80;
+                const currentPhrase = phrases[phraseIndex];
+                if (!currentPhrase) return;
 
-            if (!isDeleting && displayedText.length < currentPhrase.length) {
-                // Typing
-                displayedText = currentPhrase.substring(
-                    0,
-                    displayedText.length + 1,
-                );
-                timer = setTimeout(typeWriter, typeSpeed);
-            } else if (isDeleting && displayedText.length > 0) {
-                // Deleting
-                displayedText = currentPhrase.substring(
-                    0,
-                    displayedText.length - 1,
-                );
-                timer = setTimeout(typeWriter, typeSpeed / 2);
-            } else if (
-                !isDeleting &&
-                displayedText.length === currentPhrase.length
-            ) {
-                // Finished Typing -> Wait
-                isDeleting = true;
-                timer = setTimeout(typeWriter, 2000);
-            } else if (isDeleting && displayedText.length === 0) {
-                // Finished Deleting -> Next Phrase
-                isDeleting = false;
-                phraseIndex = (phraseIndex + 1) % phrases.length;
-                timer = setTimeout(typeWriter, 500);
-            }
-        };
+                const typeSpeed = isDeleting ? 40 : 80;
 
-        const initialTimer = setTimeout(typeWriter, 1500);
+                if (
+                    !isDeleting &&
+                    displayedText.length < currentPhrase.length
+                ) {
+                    displayedText = currentPhrase.substring(
+                        0,
+                        displayedText.length + 1,
+                    );
+                    timer = setTimeout(typeWriter, typeSpeed);
+                } else if (isDeleting && displayedText.length > 0) {
+                    displayedText = currentPhrase.substring(
+                        0,
+                        displayedText.length - 1,
+                    );
+                    timer = setTimeout(typeWriter, typeSpeed / 2);
+                } else if (
+                    !isDeleting &&
+                    displayedText.length === currentPhrase.length
+                ) {
+                    isDeleting = true;
+                    timer = setTimeout(typeWriter, 2000);
+                } else if (isDeleting && displayedText.length === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    timer = setTimeout(typeWriter, 500);
+                }
+            };
 
-        return () => {
-            clearTimeout(initialTimer);
-            clearTimeout(timer);
-        };
+            timer = setTimeout(typeWriter, 1500);
+
+            return () => {
+                clearTimeout(timer);
+            };
+        });
     });
 
     let displaySkills = $derived(skills.length > 0 ? skills : []);
@@ -145,7 +145,7 @@
                 class="h-20 md:h-32 flex items-center justify-center overflow-hidden w-full relative"
             >
                 <h2
-                    class="text-6xl md:text-8xl font-serif italic font-light tracking-tight mt-4 bg-gradient-to-r from-white via-gray-400 to-white bg-[length:200%_auto] bg-clip-text text-transparent pb-4 absolute"
+                    class="text-6xl md:text-8xl font-serif italic font-light tracking-tight mt-4 text-white pb-4"
                 >
                     {displayedText}<span class="animate-pulse text-brand-accent"
                         >|</span

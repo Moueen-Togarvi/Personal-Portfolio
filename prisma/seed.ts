@@ -18,7 +18,7 @@ async function main() {
         linkedin: "www.linkedin.com/in/moueen-togarvi-1b717a37b",
         twitter: "https://x.com/moueentogarvi",
         location: "Pakistan",
-        timezone: "GMT+5:30"
+        timezone: "Asia/Karachi"
     }
 
     await prisma.profile.upsert({
