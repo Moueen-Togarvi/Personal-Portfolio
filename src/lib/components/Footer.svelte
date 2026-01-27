@@ -168,17 +168,7 @@
                 &copy; {currentYear}
                 {profile?.name || "Moueen Togarvi"}. All rights reserved.
             </div>
-            <div
-                class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/5"
-            >
-                <span class="text-gray-500">Built with</span>
-                <span class="text-white font-bold">SvelteKit</span>
-                <span class="text-gray-500">and</span>
-                <Heart
-                    size={12}
-                    class="text-emerald-500 fill-emerald-500 animate-pulse"
-                />
-            </div>
+           
         </div>
     </div>
 </footer>
