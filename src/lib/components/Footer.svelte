@@ -168,7 +168,22 @@
                 &copy; {currentYear}
                 {profile?.name || "Moueen Togarvi"}. All rights reserved.
             </div>
-           
+
+            <!-- Terminal Pulse (Global Metadata) -->
+            <div
+                class="flex items-center gap-6 text-[9px] font-mono text-emerald-400/30 uppercase tracking-[0.2em] select-none"
+            >
+                <div class="flex items-center gap-2">
+                    <span
+                        class="w-1 h-1 rounded-full bg-emerald-500 animate-pulse"
+                    ></span>
+                    <span>Status: Ready_to_deploy</span>
+                </div>
+                <div class="hidden sm:block">
+                    Uptime: {Math.floor((Date.now() / 1000) % 86400)}s
+                </div>
+                <div class="hidden sm:block">Enc: UTF-8_PROTO</div>
+            </div>
         </div>
     </div>
 </footer>

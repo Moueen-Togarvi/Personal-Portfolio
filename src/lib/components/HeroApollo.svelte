@@ -3,6 +3,7 @@
     import { fade } from "svelte/transition";
     import { ArrowDown, Mail, Cpu, Globe } from "lucide-svelte";
     import { reveal } from "$lib/actions/reveal";
+    import { uiState } from "$lib/state.svelte";
 
     let { profile = null, skills = [], heroPhrases = [] } = $props();
 
@@ -75,34 +76,92 @@
     });
 
     let displaySkills = $derived(skills.length > 0 ? skills : []);
+
+    // Local Mouse Tracking for Parallax & Magnetic
+    let mouseX = $state(0);
+    let mouseY = $state(0);
+    let heroRef: HTMLElement;
+
+    function handleMouseMove(e: MouseEvent) {
+        if (!heroRef) return;
+        const rect = heroRef.getBoundingClientRect();
+        mouseX = e.clientX - rect.left - rect.width / 2;
+        mouseY = e.clientY - rect.top - rect.height / 2;
+    }
+
+    // Magnetic logic for name
+    let magneticX = $state(0);
+    let magneticY = $state(0);
+    function handleNameMouseMove(e: MouseEvent) {
+        const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const deltaX = e.clientX - centerX;
+        const deltaY = e.clientY - centerY;
+        magneticX = deltaX * 0.35;
+        magneticY = deltaY * 0.35;
+    }
+    function handleNameMouseLeave() {
+        magneticX = 0;
+        magneticY = 0;
+    }
 </script>
 
 <section
+    bind:this={heroRef}
+    onmousemove={handleMouseMove}
+    aria-label="Hero Section"
     class="relative min-h-screen flex flex-col mt-32 items-center justify-center bg-brand-black overflow-hidden font-sans selection:bg-brand-accent/30"
 >
-    <!-- Floating Particles -->
-    <div class="absolute inset-0 pointer-events-none z-0">
-        {#each Array(5) as _, i}
-            <div
-                class="absolute w-1 h-1 bg-green-500/40 rounded-full animate-float"
-                style="
-                        top: {50 + Math.random() * 20 - 10}%; 
-                        left: {50 + Math.random() * 20 - 10}%; 
-                        animation-delay: {i * 1.5}s;
-                        animation-duration: {3 + Math.random() * 2}s;
-                    "
-            ></div>
-        {/each}
+    <!-- 4. Minimalist Meta-Framing -->
+    <div class="absolute inset-0 pointer-events-none z-0 hidden lg:block">
+        <div
+            class="absolute left-8 top-1/2 -translate-y-1/2 rotate-180 [writing-mode:vertical-lr] text-[10px] font-mono text-emerald-400/40 tracking-[0.5em] uppercase"
+        >
+            &lt;moueen.dev /&gt;
+        </div>
+        <div
+            class="absolute right-8 top-1/2 -translate-y-1/2 [writing-mode:vertical-lr] text-[10px] font-mono text-emerald-400/40 tracking-[0.5em] uppercase"
+        >
+            [SYS_ACTIVE: 2024]
+        </div>
     </div>
+
+    <!-- 8. Source Peek Overlay (The "Code" Background) -->
+    {#if uiState.sourcePeekActive}
+        <div
+            transition:fade={{ duration: 400 }}
+            class="absolute inset-0 z-0 pointer-events-none overflow-hidden p-12 select-none opacity-20"
+        >
+            <pre
+                class="text-[10px] md:text-sm font-mono text-emerald-500 leading-relaxed whitespace-pre-wrap">
+{`<script>
+  let { profile = null } = $props();
+  let sourcePeek = $state(false);
+  
+  // Kinetic Logic Initialization...
+  // 3D Matrix Rendering Buffer...
+</script>
+
+<section class="max-w-7xl mx-auto px-6">
+  <div class="grid grid-cols-12 gap-8">
+    <div class="col-span-8">
+      <h1 class="text-9xl font-black italic tracking-tighter">
+        CODE IS <span class="emerald">ART</span>
+      </h1>
+    </div>
+  </div>
+</section>
+
+/* CSS Post-Processing Layer */
+.emerald { color: #10b981; filter: drop-shadow(0 0 10px #10b981); }`}
+            </pre>
+        </div>
+    {/if}
 
     <!-- Avatar Circle -->
     <div class="relative z-10 flex flex-col items-center text-center mt-10">
         <div class="relative group">
-            <!-- Breathing Glow (Pulse) -->
-            <div
-                class="absolute inset-0 rounded-full bg-brand-accent/20 blur-[60px] animate-pulse-slow"
-            ></div>
-
             <!-- Orbiting Rings -->
             <div
                 class="absolute -inset-8 border border-white/5 rounded-full animate-orbit-slow pointer-events-none"
@@ -168,11 +227,23 @@
         <!-- Main Typography -->
         <div class="flex flex-col items-center gap-2 relative z-10">
             <h2
-                class="text-4xl md:text-6xl font-medium text-white tracking-tight flex items-center gap-4"
+                class="text-4xl md:text-5xl font-medium tracking-tight flex items-center gap-4"
             >
-                Hi, I'm {profile?.name?.split(" ")[0] || "Moueen"}
+                <span class="text-white">Hi, I'm</span>
+                <span
+                    class="inline-block transition-transform duration-200 ease-out cursor-default text-emerald-400 font-title"
+                    onmousemove={handleNameMouseMove}
+                    onmouseleave={handleNameMouseLeave}
+                    role="presentation"
+                    style="transform: translate({magneticX}px, {magneticY}px);"
+                >
+                    {profile?.name?.split(" ")[0] || "Moueen"}
+                </span>
                 <span class="inline-block animate-wave text-4xl">👋</span>
-                I develop
+                <span
+                    class="text-emerald-500/80 font-code text-3xl tracking-tighter"
+                    >I develop</span
+                >
             </h2>
 
             <div
@@ -186,35 +257,46 @@
                     >
                 </h2>
             </div>
-        </div>
 
-        <!-- Open to Work Badge (Glassy Neon Fusion) -->
-        <div class="mt-12 relative group cursor-default z-10">
-            <!-- Neon Glow Background/Ring Effect -->
+            <!-- Handwritten Signature (Personal Touch) -->
             <div
-                class="absolute -inset-[1px] rounded-full bg-green-500/30 blur-md group-hover:bg-green-500/50 transition-all duration-500"
-            ></div>
-
-            <!-- Glassy Container -->
-            <div
-                class="relative px-6 py-2.5 rounded-full bg-white/5 backdrop-blur-md border border-green-500/30 flex items-center gap-3 shadow-[0_0_15px_rgba(34,197,94,0.1)] group-hover:shadow-[0_0_25px_rgba(34,197,94,0.3)] transition-all duration-500"
+                class="mt-8 mb-2 relative z-10 select-none pointer-events-none"
             >
-                <div class="relative">
-                    <div
-                        class="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_10px_#4ade80] animate-pulse"
-                    ></div>
-                </div>
                 <span
-                    class="text-sm font-medium text-green-100 tracking-wide drop-shadow-[0_0_5px_rgba(34,197,94,0.5)]"
+                    class="text-6xl md:text-7xl text-emerald-400 font-['Mr_De_Haviland'] drop-shadow-[0_0_15px_rgba(52,211,153,0.3)] opacity-90 block -rotate-3"
                 >
-                    Open to Work
+                    Moueen
                 </span>
             </div>
-        </div>
 
-        <!-- Scroll Indicator (Moved below badge) -->
-        <div class="mt-8 animate-bounce z-10 flex flex-col items-center">
-            <ArrowDown size={20} class="text-white/20" />
+            <!-- Open to Work Badge (Glassy Neon Fusion) -->
+            <div class="relative group cursor-default z-10">
+                <!-- Neon Glow Background/Ring Effect -->
+                <div
+                    class="absolute -inset-[1px] rounded-full bg-green-500/30 blur-md group-hover:bg-green-500/50 transition-all duration-500"
+                ></div>
+
+                <!-- Glassy Container -->
+                <div
+                    class="relative px-6 py-2.5 rounded-full bg-white/5 backdrop-blur-md border border-green-500/30 flex items-center gap-3 shadow-[0_0_15px_rgba(34,197,94,0.1)] group-hover:shadow-[0_0_25px_rgba(34,197,94,0.3)] transition-all duration-500"
+                >
+                    <div class="relative">
+                        <div
+                            class="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_10px_#4ade80] animate-pulse"
+                        ></div>
+                    </div>
+                    <span
+                        class="text-sm font-medium text-green-100 tracking-wide drop-shadow-[0_0_5px_rgba(34,197,94,0.5)]"
+                    >
+                        Open to Work
+                    </span>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator (Moved below badge) -->
+            <div class="mt-8 animate-bounce z-10 flex flex-col items-center">
+                <ArrowDown size={20} class="text-white/20" />
+            </div>
         </div>
     </div>
 </section>
@@ -316,5 +398,20 @@
     }
     .animate-orbit-reverse-slower {
         animation: orbit 30s linear infinite reverse;
+    }
+
+    @keyframes sig-reveal {
+        from {
+            stroke-dashoffset: 350;
+        }
+        to {
+            stroke-dashoffset: 0;
+        }
+    }
+    .animate-signature {
+        stroke-dasharray: 350;
+        stroke-dashoffset: 350;
+        animation: sig-reveal 3s ease-in-out forwards;
+        animation-delay: 1s;
     }
 </style>

@@ -1,9 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Mr+De+Haviland&display=swap');
 @import "tailwindcss";
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
 
 :root {
+  --font-signature: 'Mr De Haviland', cursive;
   --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-mono: 'JetBrains Mono', monospace;
   --bg-primary: #1c1c1c;
   --bg-secondary: #181818;
   --accent: #10b981;
@@ -16,6 +20,8 @@
   --color-brand-charcoal: #181818;
   --color-brand-accent: #10b981;
   --font-display: 'Inter', sans-serif;
+  --font-title: 'Playfair Display', serif;
+  --font-code: 'JetBrains Mono', monospace;
 }
 
 html,
