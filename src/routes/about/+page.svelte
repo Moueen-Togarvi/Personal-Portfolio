@@ -356,10 +356,24 @@
     <div class="max-w-7xl mx-auto relative z-10">
         <!-- Hero Section -->
         <div class="mb-24 text-center" in:particle={{ duration: 1000 }}>
+            <div class="flex justify-center mb-6">
+                <span
+                    class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-500 font-bold tracking-widest uppercase flex items-center gap-2"
+                >
+                    <span class="relative flex h-2 w-2">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+                        ></span>
+                        <span
+                            class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"
+                        ></span>
+                    </span>
+                    About
+                </span>
+            </div>
             <h1
-                class="text-6xl md:text-8xl font-black mb-8 tracking-tighter leading-[0.9] text-white"
+                class="text-5xl md:text-7xl font-black mb-6 tracking-tighter leading-[0.9] text-white"
             >
-                Architecting <br />
                 <span
                     class="font-serif italic font-light tracking-tight bg-gradient-to-r from-white via-gray-400 to-white bg-clip-text text-transparent pb-4 inline-block"
                 >
@@ -374,6 +388,13 @@
                     />
                 </span>
             </h1>
+            <p
+                class="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed"
+            >
+                Crafting scalable applications and immersive digital experiences
+                with a focus on performance, design, and user-centric
+                engineering.
+            </p>
         </div>
 
         <!-- Spotlight Group (The Bento Grid) -->
@@ -391,8 +412,11 @@
                     class="relative z-10 w-full md:w-[40%] p-8 flex flex-col justify-between border-b md:border-b-0 md:border-r border-white/5 bg-brand-charcoal"
                 >
                     <!-- Status -->
-                    <div class="flex items-center gap-2 mb-6">
+                    <div class="flex items-center gap-2 mb-2">
                         <span class="relative flex h-2.5 w-2.5">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"
+                            ></span>
                             <span
                                 class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"
                             ></span>
@@ -406,7 +430,7 @@
                     <!-- Identity -->
                     <div>
                         <h1
-                            class="text-5xl md:text-6xl font-black text-white leading-[0.9] tracking-tighter mb-4"
+                            class="text-5xl md:text-6xl font-black text-white leading-[0.9] tracking-tighter mb-2"
                         >
                             {profile?.name?.split(" ")[0] || "MOUEEN"}<br
                             /><span class="text-gray-500"
@@ -415,7 +439,7 @@
                             >
                         </h1>
                         <div
-                            class="h-1 w-12 bg-white mb-4 animate-bounce-x"
+                            class="h-1 w-12 bg-white mb-2 animate-bounce-x"
                         ></div>
 
                         <!-- Animated Roles (Hide & Seek / Lazy Loop) -->
@@ -965,47 +989,52 @@
         </div>
 
         <!-- NEW: Professional Experience Section -->
+        <!-- NEW: Professional Experience Section -->
         <div class="mt-32">
             <h2
                 class="text-3xl font-black text-white mb-12 flex items-center gap-4"
             >
-                <Briefcase class="text-brand-accent" />
+                <Briefcase class="text-emerald-500" />
                 Professional Experience
             </h2>
             <div class="space-y-6">
                 {#each experienceLog as exp, i}
                     <div
                         use:reveal={{ delay: i * 100 }}
-                        class="group relative p-8 rounded-[32px] bg-brand-charcoal hover:bg-white/5 border border-white/5 transition-all duration-500 overflow-hidden"
+                        class="group relative p-8 rounded-[32px] bg-[#0a0a0a] hover:bg-[#111] border border-white/5 transition-all duration-300"
                     >
                         <div
-                            class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6"
+                            class="relative z-10 flex flex-col md:flex-row md:items-start justify-between gap-6"
                         >
-                            <div class="flex-1">
-                                <div class="flex items-center gap-3 mb-2">
+                            <div class="flex-1 space-y-2">
+                                <div class="flex items-center gap-3">
                                     <h3
-                                        class="text-2xl font-bold text-white tracking-tight"
+                                        class="text-xl font-bold text-white tracking-tight"
                                     >
                                         {exp.role}
                                     </h3>
                                     <span
-                                        class="px-2 py-0.5 rounded-full bg-brand-accent/10 border border-brand-accent/20 text-[10px] text-brand-accent font-bold uppercase tracking-widest"
+                                        class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/10 text-[10px] text-emerald-500 font-bold uppercase tracking-widest"
                                         >{exp.period}</span
                                     >
                                 </div>
-                                <p class="text-lg text-gray-400 mb-4">
+                                <p class="text-base text-gray-400 font-medium">
                                     {exp.company}
                                 </p>
                                 <p
-                                    class="text-sm text-gray-500 leading-relaxed max-w-2xl"
+                                    class="text-sm text-gray-500 leading-relaxed max-w-2xl pt-2"
                                 >
                                     {exp.description}
                                 </p>
                             </div>
-                            <div class="flex flex-wrap gap-2">
+
+                            <!-- Right Side Tech Pills -->
+                            <div
+                                class="flex flex-wrap gap-2 md:justify-end content-start md:max-w-xs"
+                            >
                                 {#each exp.tech as tech}
                                     <span
-                                        class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-gray-300 font-medium"
+                                        class="px-3 py-1.5 rounded-full bg-[#1a1a1a] border border-white/5 text-[10px] text-gray-400 font-medium hover:text-white hover:border-white/10 transition-colors"
                                         >{tech}</span
                                     >
                                 {/each}

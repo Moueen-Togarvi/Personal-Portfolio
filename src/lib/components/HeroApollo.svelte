@@ -149,7 +149,7 @@
                 class="h-20 md:h-32 flex items-center justify-center overflow-hidden w-full relative"
             >
                 <h2
-                    class="text-6xl md:text-8xl font-serif italic font-light tracking-tight mt-4 text-white pb-4"
+                    class="text-5xl md:text-7xl font-serif italic font-light tracking-tight mt-4 bg-gradient-to-r from-white via-gray-400 to-white bg-clip-text text-transparent pb-4 inline-block"
                 >
                     {displayedText}<span class="animate-pulse text-brand-accent"
                         >|</span

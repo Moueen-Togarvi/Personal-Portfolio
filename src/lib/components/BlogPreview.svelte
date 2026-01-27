@@ -9,11 +9,30 @@
 </script>
 
 <section id="blog-preview" class="py-24 px-4 max-w-7xl mx-auto overflow-hidden">
-    <div class="mb-12">
-        <h2 class="text-4xl font-bold mb-4 h-[1.2em] flex items-center">
-            <Typewriter words={titles} />
+    <div class="mb-12 flex flex-col items-start gap-4">
+        <div
+            class="px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 text-[10px] font-bold uppercase tracking-wider text-emerald-500 flex items-center gap-2"
+        >
+            <span class="relative flex h-2 w-2">
+                <span
+                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+                ></span>
+                <span
+                    class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"
+                ></span>
+            </span>
+            Blog
+        </div>
+        <h2
+            class="text-4xl md:text-5xl font-black mb-4 h-[1.2em] flex items-center text-white"
+        >
+            <span
+                class="font-serif italic font-light tracking-tight bg-gradient-to-r from-white via-gray-400 to-white bg-clip-text text-transparent inline-block"
+            >
+                <Typewriter words={titles} />
+            </span>
         </h2>
-        <p class="text-gray-500 max-w-xl">
+        <p class="text-gray-200 text-lg md:text-xl max-w-xl leading-relaxed">
             Technical deep dives and reflections on building high-performance
             digital architectures.
         </p>

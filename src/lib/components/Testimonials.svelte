@@ -8,28 +8,24 @@
 
 <section
     id="testimonials"
-    class="py-24 px-4 max-w-7xl mx-auto relative overflow-hidden"
+    class="py-24 px-4 max-w-5xl mx-auto relative overflow-hidden"
 >
     <!-- Edge Masks for smooth emergence/vanishing -->
     <div
-        class="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-brand-black to-transparent z-20 pointer-events-none"
+        class="absolute inset-x-0 top-0 h-96 bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a]/90 to-transparent z-20 pointer-events-none"
     ></div>
     <div
-        class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-brand-black to-transparent z-20 pointer-events-none"
+        class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0a0a0a] to-transparent z-20 pointer-events-none"
+    ></div>
+    <!-- Side Masks for smooth horizontal fading -->
+    <div
+        class="absolute inset-y-0 left-0 w-24 md:w-32 bg-gradient-to-r from-[#0a0a0a] to-transparent z-20 pointer-events-none"
+    ></div>
+    <div
+        class="absolute inset-y-0 right-0 w-24 md:w-32 bg-gradient-to-l from-[#0a0a0a] to-transparent z-20 pointer-events-none"
     ></div>
 
     <div class="text-center mb-10 relative z-30 py-10">
-        <!-- Background shade for text legibility (Emerald Tinted) -->
-        <div
-            class="absolute inset-x-0 inset-y-0 bg-brand-accent/5 blur-[120px] -z-10 rounded-full scale-150"
-        ></div>
-        <div
-            class="absolute inset-x-0 inset-y-0 bg-brand-black/95 blur-3xl -z-10 rounded-full scale-125"
-        ></div>
-        <div
-            class="absolute inset-x-0 inset-y-0 bg-gradient-to-b from-brand-black via-brand-black/90 to-transparent -z-10 h-[220%] -translate-y-1/4"
-        ></div>
-
         <div
             class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-accent/20 bg-brand-accent/5 text-sm mb-6 text-brand-accent uppercase tracking-widest font-bold"
         >

@@ -28,7 +28,7 @@
         <!-- Header -->
         <div class="mb-16 text-center">
             <div
-                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-accent/20 bg-brand-accent/5 text-sm mb-6 text-brand-accent uppercase tracking-wider relative overflow-hidden group"
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 text-sm mb-6 text-emerald-500 uppercase tracking-wider relative overflow-hidden group"
             >
                 <!-- Shimmer Effect -->
                 <div
@@ -38,21 +38,27 @@
                 <!-- Pulsing Indicator -->
                 <span class="relative flex h-2 w-2">
                     <span
-                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-accent opacity-75"
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
                     ></span>
                     <span
-                        class="relative inline-flex rounded-full h-2 w-2 bg-brand-accent"
+                        class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"
                     ></span>
                 </span>
 
                 Portfolio
             </div>
             <h1
-                class="text-5xl md:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/50 h-[1.2em] flex items-center justify-center"
+                class="text-5xl md:text-7xl font-black mb-6 tracking-tighter leading-[0.9] text-white"
             >
-                <Typewriter words={titles} />
+                <span
+                    class="font-serif italic font-light tracking-tight bg-gradient-to-r from-white via-gray-400 to-white bg-clip-text text-transparent pb-4 inline-block"
+                >
+                    <Typewriter words={titles} />
+                </span>
             </h1>
-            <p class="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+            <p
+                class="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed"
+            >
                 A curated collection of projects that showcase my expertise in
                 full-stack development, UI/UX design, and performance
                 optimization.

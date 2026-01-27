@@ -62,13 +62,32 @@
     <div class="max-w-7xl mx-auto relative z-10">
         <!-- Header -->
         <div class="mb-20 text-center">
+            <div class="flex justify-center mb-6">
+                <span
+                    class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-500 font-bold tracking-widest uppercase flex items-center gap-2"
+                >
+                    <span class="relative flex h-2 w-2">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+                        ></span>
+                        <span
+                            class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"
+                        ></span>
+                    </span>
+                    Blog
+                </span>
+            </div>
             <h1
-                class="text-6xl md:text-8xl font-black tracking-tighter mb-6 h-[1.2em] flex items-center justify-center text-white"
+                class="text-5xl md:text-7xl font-black mb-6 tracking-tighter leading-[0.9] text-white"
             >
-                <Typewriter words={titles} />
+                <span
+                    class="font-serif italic font-light tracking-tight bg-gradient-to-r from-white via-gray-400 to-white bg-clip-text text-transparent pb-4 inline-block"
+                >
+                    <Typewriter words={titles} />
+                </span>
             </h1>
             <p
-                class="text-gray-500 max-w-2xl mx-auto text-lg leading-relaxed font-medium"
+                class="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed"
             >
                 Exploring the intersection of robust backend engineering and
                 high-fidelity frontend aesthetics.

@@ -72,26 +72,39 @@
     >
         <div class="flex flex-col items-start gap-4">
             <div
-                class="px-3 py-1 rounded-full border border-white/10 bg-white/5 text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-2"
+                class="px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/10 text-[10px] font-bold uppercase tracking-wider text-emerald-500 flex items-center gap-2"
             >
-                <span class="w-1 h-1 rounded-full bg-emerald-500"></span>
+                <span class="relative flex h-2 w-2">
+                    <span
+                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+                    ></span>
+                    <span
+                        class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"
+                    ></span>
+                </span>
                 Full Stack Developer
             </div>
             <h2
-                class="text-6xl md:text-7xl font-bold tracking-tighter min-h-[1.2em] flex items-center"
+                class="text-5xl md:text-7xl font-black tracking-tighter min-h-[1.2em] flex items-center text-white"
             >
-                <Typewriter
-                    words={servicePhrases.length > 0
-                        ? servicePhrases.map((p: any) => p.text)
-                        : [
-                              "Full Stack Development",
-                              "Scalable Systems",
-                              "Premium Web Apps",
-                              "Systems Architecture",
-                          ]}
-                />
+                <span
+                    class="font-serif italic font-light tracking-tight bg-gradient-to-r from-white via-gray-400 to-white bg-clip-text text-transparent pb-4 inline-block"
+                >
+                    <Typewriter
+                        words={servicePhrases.length > 0
+                            ? servicePhrases.map((p: any) => p.text)
+                            : [
+                                  "Full Stack Development",
+                                  "Scalable Systems",
+                                  "Premium Web Apps",
+                                  "Systems Architecture",
+                              ]}
+                    />
+                </span>
             </h2>
-            <p class="text-gray-500 text-lg max-w-sm leading-snug">
+            <p
+                class="text-gray-200 text-lg md:text-xl max-w-sm leading-relaxed"
+            >
                 Architecting high-performance digital ecosystems from backend to
                 UI.
             </p>
@@ -183,7 +196,6 @@
         {/each}
 
         <!-- 5. Stacks Card (Full Width Footer) -->
-            
     </div>
 
     <!-- Services Pills Footer (Two-Track Marquee) -->
