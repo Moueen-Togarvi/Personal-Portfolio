@@ -487,11 +487,11 @@
                 <!-- Spacer -->
                 <div class="h-6"></div>
 
-                <!-- Action Buttons (Side-by-Side Grid) -->
-                <div class="grid grid-cols-2 gap-3">
+                <!-- Action Buttons (Weighted Flex for long email) -->
+                <div class="flex gap-3">
                     <button
                         onclick={copyEmail}
-                        class="flex items-center justify-center gap-3 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-all group/btn cursor-pointer"
+                        class="flex-[2] flex items-center justify-center gap-3 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-all group/btn cursor-pointer whitespace-nowrap overflow-hidden"
                     >
                         {#if copied}
                             <div
@@ -502,12 +502,13 @@
                                 <span class="text-sm">Copied!</span>
                             </div>
                         {:else}
-                            <div class="flex items-center gap-2">
+                            <div class="flex items-center gap-2 px-2">
                                 <Copy
                                     size={16}
-                                    class="text-gray-400 group-hover/btn:text-white transition-colors"
+                                    class="text-gray-400 group-hover/btn:text-white transition-colors shrink-0"
                                 />
-                                <span class="text-sm font-mono tracking-tight"
+                                <span
+                                    class="text-[11px] md:text-sm font-mono tracking-tight truncate"
                                     >{email}</span
                                 >
                             </div>
@@ -517,9 +518,9 @@
                     <a
                         href={profile?.resume || "/resume.pdf"}
                         target="_blank"
-                        class="flex items-center justify-center gap-2 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-colors group/cv"
+                        class="flex-[1] flex items-center justify-center gap-2 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-colors group/cv"
                     >
-                        <span>Resume</span>
+                        <span class="text-sm">Resume</span>
                         <Download
                             size={16}
                             class="text-emerald-500/60 group-hover/cv:text-emerald-400 group-hover/cv:translate-y-0.5 transition-all"

@@ -24,9 +24,16 @@
     import { fly } from "svelte/transition";
     import { quintOut } from "svelte/easing";
     import Typewriter from "$lib/components/Typewriter.svelte";
+    import Separator from "$lib/components/Separator.svelte";
 
     let { data } = $props();
-    const { profile, skills, specialties, headlineWords } = data;
+
+    // Reactive derivations from data prop to follow Svelte 5 best practices
+    const profile = $derived(data.profile);
+    const skills = $derived(data.skills || []);
+    const specialties = $derived(data.specialties || []);
+    const headlineWords = $derived(data.headlineWords || []);
+    const blogPosts = $derived(data.blogPosts || []);
 
     // Custom Particle Transition
     function particle(node: Element, { duration = 800 }) {
@@ -135,7 +142,7 @@
     );
 
     /* Real-time Clock Data */
-    let currentTime = "";
+    let currentTime = $state("");
 
     function updateTime() {
         currentTime = new Intl.DateTimeFormat("en-US", {
@@ -289,6 +296,41 @@
             copied = false;
         }, 2000);
     }
+
+    /* Experience Data (Hardcoded for now) */
+    const experienceLog = [
+        {
+            company: "Full Stack Lab",
+            role: "Lead Developer",
+            period: "2023 - Present",
+            description:
+                "Architecting high-performance systems and leading agile teams.",
+            tech: ["SvelteKit", "Node.js", "PostgreSQL"],
+        },
+        {
+            company: "Creative Agency",
+            role: "Senior Engineer",
+            period: "2021 - 2023",
+            description:
+                "Built scalable web apps and interactive UI experiences.",
+            tech: ["React", "TypeScript", "Tailwind"],
+        },
+        {
+            company: "Tech Start-up",
+            role: "Software Developer",
+            period: "2019 - 2021",
+            description:
+                "Developed core product features and API integrations.",
+            tech: ["Vue.js", "Python", "Docker"],
+        },
+    ];
+
+    /* Categorized Skills for Detailed View */
+    const categories = $derived([
+        ...new Set(skills.map((s: any) => s.category)),
+    ]);
+    const getSkillsByCategory = (cat: string) =>
+        skills.filter((s: any) => s.category === cat);
 </script>
 
 <svelte:head>
@@ -298,6 +340,7 @@
 <div
     class="min-h-screen pt-32 pb-24 px-4 bg-brand-black relative overflow-hidden"
     onmousemove={handleMouseMove}
+    role="main"
     aria-label="About Page"
 >
     <!-- Background Accents -->
@@ -540,11 +583,11 @@
                     <!-- Spacer -->
                     <div class="h-6"></div>
 
-                    <!-- Action Buttons (Side-by-Side Grid) -->
-                    <div class="grid grid-cols-2 gap-3">
+                    <!-- Action Buttons (Weighted Flex for long email) -->
+                    <div class="flex gap-3">
                         <button
                             onclick={copyEmail}
-                            class="flex items-center justify-center gap-3 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-all group/btn cursor-pointer"
+                            class="flex-[2] flex items-center justify-center gap-3 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-all group/btn cursor-pointer whitespace-nowrap overflow-hidden"
                         >
                             {#if copied}
                                 <div
@@ -555,26 +598,25 @@
                                     <span class="text-sm">Copied!</span>
                                 </div>
                             {:else}
-                                <div class="flex items-center gap-2">
+                                <div class="flex items-center gap-2 px-2">
                                     <Copy
                                         size={16}
-                                        class="text-gray-400 group-hover/btn:text-white transition-colors"
+                                        class="text-gray-400 group-hover/btn:text-white transition-colors shrink-0"
                                     />
                                     <span
-                                        class="text-sm font-mono tracking-tight"
+                                        class="text-[11px] md:text-sm font-mono tracking-tight truncate"
                                         >{email}</span
                                     >
                                 </div>
                             {/if}
                         </button>
 
-                        <!-- Resume Button (Dark, White Text) -->
                         <a
                             href={profile?.resume || "/resume.pdf"}
                             target="_blank"
-                            class="flex items-center justify-center gap-2 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-colors group/cv"
+                            class="flex-[1] flex items-center justify-center gap-2 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-colors group/cv"
                         >
-                            <span>Resume</span>
+                            <span class="text-sm">Resume</span>
                             <Download
                                 size={16}
                                 class="text-emerald-500/60 group-hover/cv:text-emerald-400 group-hover/cv:translate-y-0.5 transition-all"
@@ -650,7 +692,7 @@
                 >
                     <!-- Quote 1 (Top Left - Tilted Left) -->
                     <div
-                        class="absolute top-5 left-0 md:left-6 bg-brand-charcoal hover:bg-white/10 border border-white/10 p-6 rounded-2xl shadow-2xl transform -rotate-12 transition-all hover:scale-105 hover:-rotate-6 hover:z-20 w-64 animate-float-slow pointer-events-auto group/card1"
+                        class="absolute top-10 left-0 md:left-6 bg-brand-charcoal hover:bg-white/10 border border-white/10 p-6 rounded-2xl shadow-2xl transform -rotate-12 transition-all hover:scale-105 hover:-rotate-6 hover:z-20 w-64 animate-float-slow pointer-events-auto group/card1"
                     >
                         <p
                             class="text-white text-lg font-medium leading-relaxed mb-4 min-h-[84px]"
@@ -885,6 +927,195 @@
                     </div>
                 </div>
             </a>
+        </div>
+
+        <!-- Section Separator with Continuous Light Animation -->
+        <div class="relative h-[2px] w-full overflow-hidden my-24 group/sep">
+            <div
+                class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"
+            ></div>
+            <div
+                class="absolute inset-0 bg-gradient-to-r from-transparent via-brand-accent/40 via-white/20 via-brand-accent/40 to-transparent animate-shimmer-fast opacity-50 group-hover/sep:opacity-100 transition-opacity duration-500"
+            ></div>
+        </div>
+
+        <!-- NEW: Professional Experience Section -->
+        <div class="mt-32">
+            <h2
+                class="text-3xl font-black text-white mb-12 flex items-center gap-4"
+            >
+                <Briefcase class="text-brand-accent" />
+                Professional Experience
+            </h2>
+            <div class="space-y-6">
+                {#each experienceLog as exp, i}
+                    <div
+                        use:reveal={{ delay: i * 100 }}
+                        class="group relative p-8 rounded-[32px] bg-brand-charcoal hover:bg-white/5 border border-white/5 transition-all duration-500 overflow-hidden"
+                    >
+                        <div
+                            class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6"
+                        >
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <h3
+                                        class="text-2xl font-bold text-white tracking-tight"
+                                    >
+                                        {exp.role}
+                                    </h3>
+                                    <span
+                                        class="px-2 py-0.5 rounded-full bg-brand-accent/10 border border-brand-accent/20 text-[10px] text-brand-accent font-bold uppercase tracking-widest"
+                                        >{exp.period}</span
+                                    >
+                                </div>
+                                <p class="text-lg text-gray-400 mb-4">
+                                    {exp.company}
+                                </p>
+                                <p
+                                    class="text-sm text-gray-500 leading-relaxed max-w-2xl"
+                                >
+                                    {exp.description}
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                {#each exp.tech as tech}
+                                    <span
+                                        class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-gray-300 font-medium"
+                                        >{tech}</span
+                                    >
+                                {/each}
+                            </div>
+                        </div>
+                    </div>
+                {/each}
+            </div>
+        </div>
+
+        <!-- Section Separator with Continuous Light Animation -->
+        <div class="relative h-[2px] w-full overflow-hidden my-24 group/sep">
+            <div
+                class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"
+            ></div>
+            <div
+                class="absolute inset-0 bg-gradient-to-r from-transparent via-brand-accent/40 via-white/20 via-brand-accent/40 to-transparent animate-shimmer-fast opacity-50 group-hover/sep:opacity-100 transition-opacity duration-500"
+            ></div>
+        </div>
+
+        <!-- NEW: Tech Stack & Tools (Categorized) -->
+        <div class="mt-32">
+            <h2
+                class="text-3xl font-black text-white mb-12 flex items-center gap-4"
+            >
+                <Zap class="text-brand-accent" />
+                Tech Stack & Tools
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {#each categories as category, i}
+                    <div
+                        use:reveal={{ delay: i * 150 }}
+                        class="p-8 rounded-[32px] bg-brand-charcoal border border-white/5 space-y-6"
+                    >
+                        <h3
+                            class="text-xs font-black text-gray-500 uppercase tracking-[0.2em]"
+                        >
+                            {category}
+                        </h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            {#each getSkillsByCategory(category) as skill}
+                                <div
+                                    class="group flex flex-col items-center gap-3 p-4 rounded-2xl bg-white/2 hover:bg-white/5 border border-white/5 transition-all text-center"
+                                >
+                                    {#if skill.icon}
+                                        <img
+                                            src={skill.icon}
+                                            alt={skill.name}
+                                            class={`w-8 h-8 object-contain ${skill.invertIcon ? "invert brightness-0" : ""}`}
+                                        />
+                                    {/if}
+                                    <span
+                                        class="text-xs font-bold text-white tracking-wide"
+                                        >{skill.name}</span
+                                    >
+                                </div>
+                            {/each}
+                        </div>
+                    </div>
+                {/each}
+            </div>
+        </div>
+
+        <!-- Section Separator with Continuous Light Animation -->
+        <div class="relative h-[2px] w-full overflow-hidden my-24 group/sep">
+            <div
+                class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"
+            ></div>
+            <div
+                class="absolute inset-0 bg-gradient-to-r from-transparent via-brand-accent/40 via-white/20 via-brand-accent/40 to-transparent animate-shimmer-fast opacity-50 group-hover/sep:opacity-100 transition-opacity duration-500"
+            ></div>
+        </div>
+
+        <!-- NEW: Latest Logs (Blog Preview) -->
+        <div class="mt-32">
+            <div class="flex items-center justify-between mb-12">
+                <h2
+                    class="text-3xl font-black text-white flex items-center gap-4"
+                >
+                    <Terminal class="text-brand-accent" />
+                    Latest Logs
+                </h2>
+                <a
+                    href="/blog"
+                    class="text-xs font-bold text-gray-500 hover:text-white uppercase tracking-widest flex items-center gap-2 transition-colors"
+                >
+                    View All <ArrowUpRight size={14} />
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {#if blogPosts.length > 0}
+                    {#each blogPosts as post, i}
+                        <a
+                            href={`/blog/${post.slug}`}
+                            use:reveal={{ delay: i * 100 }}
+                            class="group p-8 rounded-[32px] bg-brand-charcoal hover:bg-white/5 border border-white/5 space-y-4 transition-all"
+                        >
+                            <span
+                                class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[9px] text-gray-500 font-bold uppercase tracking-widest"
+                            >
+                                {post.category || "Engineering"}
+                            </span>
+                            <h3
+                                class="text-xl font-bold text-white group-hover:text-brand-accent transition-colors leading-tight"
+                            >
+                                {post.title}
+                            </h3>
+                            <p
+                                class="text-sm text-gray-500 line-clamp-2 leading-relaxed"
+                            >
+                                {post.excerpt}
+                            </p>
+                            <div class="pt-4 flex items-center justify-between">
+                                <span
+                                    class="text-[10px] text-gray-600 font-mono italic"
+                                    >{post.date}</span
+                                >
+                                <ArrowUpRight
+                                    size={16}
+                                    class="text-gray-600 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                                />
+                            </div>
+                        </a>
+                    {/each}
+                {:else}
+                    <div
+                        class="col-span-3 p-12 rounded-[32px] bg-brand-charcoal border border-dashed border-white/10 text-center"
+                    >
+                        <p class="text-gray-500 font-italic">
+                            No logs transmitted yet...
+                        </p>
+                    </div>
+                {/if}
+            </div>
         </div>
     </div>
 </div>
