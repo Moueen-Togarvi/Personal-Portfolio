@@ -1080,7 +1080,7 @@
                             class="group p-8 rounded-[32px] bg-brand-charcoal hover:bg-white/5 border border-white/5 space-y-4 transition-all"
                         >
                             <span
-                                class="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[9px] text-gray-500 font-bold uppercase tracking-widest"
+                                class="px-2 py-0.5 rounded-full bg-brand-accent/10 border border-brand-accent/20 text-[9px] text-brand-accent font-black uppercase tracking-widest"
                             >
                                 {post.category || "Engineering"}
                             </span>

@@ -16,7 +16,7 @@
         class="relative z-10 mb-[-40px] px-6 transition-transform duration-700 ease-out group-hover:-translate-y-4"
     >
         <div
-            class="aspect-[4/3] rounded-2xl bg-brand-black border border-white/10 overflow-hidden shadow-[0_15px_40px_rgba(0,0,0,0.5)] relative"
+            class="aspect-[3/2.2] rounded-2xl bg-brand-black border border-white/10 overflow-hidden shadow-[0_15px_40px_rgba(0,0,0,0.5)] relative"
         >
             {#if image}
                 <img
@@ -40,9 +40,9 @@
                 </div>
             {/if}
 
-            <!-- Type Badge (Always Visible) -->
+            <!-- Type Badge (Bright Green Pill) -->
             <div
-                class="absolute top-4 left-4 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-xl border border-white/10 text-[8px] font-black text-white/60 uppercase tracking-widest z-20"
+                class="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-brand-accent/15 backdrop-blur-xl border border-brand-accent/30 text-[10px] font-black text-brand-accent uppercase tracking-widest z-20"
             >
                 {type}
             </div>
@@ -50,26 +50,19 @@
     </div>
 
     <div
-        class="relative bg-brand-charcoal border border-white/5 rounded-[32px] p-6 pt-12 transition-all duration-500 group-hover:border-brand-accent/20 spotlight-card shadow-2xl"
+        class="top-4 relative bg-brand-charcoal border border-white/5 rounded-[32px] px-7 pb-5 pt-9 transition-all duration-500 group-hover:border-brand-accent/20 spotlight-card shadow-2xl"
     >
         <div class="spotlight-overlay"></div>
         <!-- Header: Title & Action Icons -->
         <div
             class="flex items-center justify-between gap-4 mb-3 overflow-hidden"
         >
-            <div class="flex-grow overflow-hidden relative">
-                <div class="marquee-container">
-                    <h3
-                        class="text-xl md:text-2xl font-bold text-white tracking-tighter whitespace-nowrap inline-block pr-8 group-hover:text-brand-accent transition-colors duration-300"
-                    >
-                        {title}
-                    </h3>
-                    <h3
-                        class="text-xl md:text-2xl font-bold text-white tracking-tighter whitespace-nowrap inline-block pr-8 group-hover:text-brand-accent transition-colors duration-300 hidden group-hover:inline-block"
-                    >
-                        {title}
-                    </h3>
-                </div>
+            <div class="flex-grow overflow-hidden">
+                <h3
+                    class="text-lg md:text-xl font-bold text-white tracking-tighter truncate group-hover:text-brand-accent transition-colors duration-300"
+                >
+                    {title}
+                </h3>
             </div>
 
             <div class="flex gap-2 shrink-0">
@@ -92,76 +85,63 @@
             </div>
         </div>
 
-        <!-- Hashtags (Continuous Marquee) -->
-        <div class="overflow-hidden mb-4 relative">
-            <div class="marquee-container-fast">
-                <div class="flex gap-3 whitespace-nowrap items-center">
+        <!-- Hashtags (Conditional Marquee) -->
+        <div class="overflow-hidden mb-4 relative tags-container">
+            <div class="marquee-content-wrapper">
+                <div class="flex gap-2 whitespace-nowrap items-center tag-list">
                     {#each tags as tag}
                         <span
-                            class="text-[9px] font-bold text-white/80 font-mono uppercase tracking-wider shrink-0"
+                            class="text-[9px] font-black text-brand-accent bg-brand-accent/5 border border-brand-accent/10 px-2 py-0.5 rounded-full font-mono uppercase tracking-wider shrink-0"
                         >
                             #{tag.replace(/\s+/g, "")}
                         </span>
                     {/each}
-                    <!-- Seamless Loop -->
+                    <!-- Duplicated for Marquee Effect -->
                     {#each tags as tag}
                         <span
-                            class="text-[9px] font-bold text-white/80 font-mono uppercase tracking-wider shrink-0"
+                            class="text-[9px] font-black text-brand-accent bg-brand-accent/5 border border-brand-accent/10 px-2 py-0.5 rounded-full font-mono uppercase tracking-wider shrink-0 opacity-0 marquee-only"
                         >
                             #{tag.replace(/\s+/g, "")}
                         </span>
                     {/each}
                 </div>
             </div>
-            <div
-                class="absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-brand-charcoal to-transparent z-10"
-            ></div>
         </div>
 
-        <!-- Description (Marquee on Hover) -->
-        <div class="overflow-hidden relative">
-            <div class="marquee-container-slow">
-                <p
-                    class="text-white text-xs font-bold whitespace-nowrap pr-12 opacity-80 inline-block"
-                >
-                    {description}
-                </p>
-                <p
-                    class="text-white text-xs font-bold whitespace-nowrap pr-12 opacity-80 hidden group-hover:inline-block"
-                >
-                    {description}
-                </p>
-            </div>
+        <!-- Description (Strict 2 Lines with Ellipsis) -->
+        <div class="relative overflow-hidden">
+            <p
+                class="text-white/70 text-[11px] font-bold leading-relaxed line-clamp-2 overflow-hidden h-[2.8em]"
+            >
+                {description}
+            </p>
         </div>
     </div>
 </div>
 
 <style>
-    .marquee-container {
-        display: inline-flex;
-        white-space: nowrap;
+    .marquee-content-wrapper {
+        display: flex;
+        width: 100%;
     }
 
-    .marquee-container-fast {
-        display: flex;
+    /* Only animate if it overflows - simplified approach */
+    .group:hover .tag-list {
+        animation: marquee-tags 10s linear infinite;
         width: max-content;
     }
 
-    .group:hover .marquee-container-fast {
-        animation: marquee-h 20s linear infinite;
+    .group:hover .marquee-only {
+        opacity: 1;
     }
 
-    .marquee-container-slow {
-        display: inline-flex;
-        white-space: nowrap;
-    }
-
-    .group:hover .marquee-container-slow {
-        animation: marquee-h 15s linear infinite;
-    }
-
-    .group:hover .marquee-container {
-        animation: marquee-h 10s linear infinite;
+    @keyframes marquee-tags {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
     }
 
     @keyframes marquee-h {
@@ -174,8 +154,19 @@
     }
 
     /* Edge masking for tags */
-    .marquee-container-fast {
-        mask-image: linear-gradient(to right, black 80%, transparent 100%);
+    .tags-container::after {
+        content: "";
+        position: absolute;
+        inset-y: 0;
+        right: 0;
+        width: 2rem;
+        background: linear-gradient(
+            to left,
+            var(--color-brand-charcoal),
+            transparent
+        );
+        pointer-events: none;
+        z-index: 10;
     }
 
     .spotlight-card {

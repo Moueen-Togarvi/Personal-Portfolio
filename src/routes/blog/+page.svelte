@@ -91,13 +91,13 @@
         </div>
 
         <!-- Blog Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {#each filteredPosts as post, i}
                 <a
                     href="/blog/{post.slug}"
                     bind:this={cards[i]}
                     use:reveal={{ delay: i * 100 }}
-                    class="group relative flex flex-col md:flex-row gap-8 p-8 rounded-[40px] bg-brand-charcoal border border-white/5 transition-all duration-500 hover:border-brand-accent/30 spotlight-card overflow-hidden h-full"
+                    class="group relative flex flex-col gap-6 p-8 rounded-[40px] bg-brand-charcoal border border-white/5 transition-all duration-500 hover:border-brand-accent/30 spotlight-card overflow-hidden h-full"
                 >
                     <div class="spotlight-overlay"></div>
 
@@ -105,7 +105,7 @@
                         <!-- Top Meta -->
                         <div class="flex items-center justify-between mb-6">
                             <span
-                                class="px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/20 text-[10px] font-black text-brand-accent uppercase tracking-widest"
+                                class="px-3 py-1.5 rounded-full bg-brand-accent/15 backdrop-blur-xl border border-brand-accent/30 text-[10px] font-black text-brand-accent uppercase tracking-widest"
                             >
                                 {post.category}
                             </span>
@@ -137,9 +137,12 @@
                         <div class="flex flex-wrap gap-2 mb-8 mt-auto">
                             {#each post.tags as tag}
                                 <span
-                                    class="flex items-center gap-1 text-[9px] font-bold text-gray-700 uppercase tracking-widest bg-white/5 px-2 py-1 rounded-md"
+                                    class="flex items-center gap-1 text-[9px] font-black text-brand-accent/60 uppercase tracking-widest bg-brand-accent/5 px-2 py-1 rounded-full border border-brand-accent/10 shadow-sm transition-colors group-hover:bg-brand-accent/10"
                                 >
-                                    <Tag size={10} />
+                                    <Tag
+                                        size={10}
+                                        class="text-brand-accent/40"
+                                    />
                                     {tag}
                                 </span>
                             {/each}

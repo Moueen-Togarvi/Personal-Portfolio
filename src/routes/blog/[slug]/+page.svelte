@@ -84,7 +84,7 @@
             <header class="mb-16" in:fade={{ duration: 800 }}>
                 <div class="flex items-center gap-3 mb-6">
                     <span
-                        class="px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/20 text-[10px] font-black text-brand-accent uppercase tracking-widest"
+                        class="px-3 py-1.5 rounded-full bg-brand-accent/15 backdrop-blur-xl border border-brand-accent/30 text-[10px] font-black text-brand-accent uppercase tracking-widest"
                     >
                         {post.category}
                     </span>
@@ -173,7 +173,7 @@
                 <div class="flex flex-wrap gap-2">
                     {#each post.tags as tag}
                         <span
-                            class="px-4 py-2 rounded-xl bg-brand-charcoal border border-white/5 text-[11px] font-bold text-gray-500 uppercase tracking-widest"
+                            class="px-3 py-1.5 rounded-full bg-brand-accent/5 border border-brand-accent/10 text-[10px] font-black text-brand-accent uppercase tracking-widest"
                         >
                             #{tag}
                         </span>

@@ -32,7 +32,7 @@
                     <!-- Top Meta -->
                     <div class="flex items-center justify-between mb-6">
                         <span
-                            class="px-3 py-1 rounded-full bg-brand-accent/10 border border-brand-accent/20 text-[10px] font-black text-brand-accent uppercase tracking-widest"
+                            class="px-3 py-1.5 rounded-full bg-brand-accent/15 backdrop-blur-xl border border-brand-accent/30 text-[10px] font-black text-brand-accent uppercase tracking-widest"
                         >
                             {post.category}
                         </span>
@@ -62,9 +62,9 @@
                     <div class="flex flex-wrap gap-2 mb-8 mt-auto">
                         {#each post.tags as tag}
                             <span
-                                class="flex items-center gap-1 text-[9px] font-bold text-gray-600 uppercase tracking-widest"
+                                class="flex items-center gap-1 text-[9px] font-black text-brand-accent/60 uppercase tracking-widest"
                             >
-                                <Tag size={10} from="lucide-svelte" />
+                                <Tag size={10} class="text-brand-accent/40" />
                                 {tag}
                             </span>
                         {/each}
