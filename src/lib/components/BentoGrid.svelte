@@ -1,4 +1,4 @@
-<script context="module">
+<script module>
     import { ArrowUpRight } from "lucide-svelte";
 </script>
 
@@ -22,6 +22,15 @@
     import { fly } from "svelte/transition";
     import { quintOut } from "svelte/easing";
 
+    let {
+        profile = null,
+        projects = [],
+        blogPosts = [],
+        skills = [],
+        testimonials = [],
+        specialties = [],
+    } = $props();
+
     // Custom Particle Transition
     function particle(node: Element, { duration = 800 }) {
         return {
@@ -39,7 +48,7 @@
     }
 
     // Mouse Spotlight Effect
-    let cards: HTMLElement[] = [];
+    let cards: HTMLElement[] = $state([]);
 
     function handleMouseMove(e: MouseEvent) {
         cards.forEach((card) => {
@@ -53,19 +62,34 @@
         });
     }
 
-    /* Roles Animation Data */
-    const roles = [
-        { title: "Full Stack Engineer", subtitle: "Building scalable systems" },
-        { title: "Building Business", subtitle: "Empowering growth" },
-        { title: "Web Developer", subtitle: "Crafting digital experiences" },
-        { title: "Problem Solver", subtitle: "Optimizing for performance" },
-    ];
-    let currentRoleIndex = 0;
-    let currentStackIndex = 0;
+    /* Roles Animation Data (Reactive) */
+    const roles = $derived(
+        specialties.length > 0
+            ? specialties.map((s: any) => ({
+                  title: s.title,
+                  subtitle: s.subtitle || "Building scalable systems",
+              }))
+            : [
+                  {
+                      title: profile?.authorRole || "Full Stack Engineer",
+                      subtitle: "Building scalable systems",
+                  },
+                  {
+                      title: "Systems Architect",
+                      subtitle: "Designing digital ecosystems",
+                  },
+                  {
+                      title: "Backend Specialist",
+                      subtitle: "Optimizing for performance",
+                  },
+              ],
+    );
+    let currentRoleIndex = $state(0);
+    let currentStackIndex = $state(0);
 
     /* Focus Areas Data */
-    const focusAreas = ["Architect", "Systems", "Performance", "UI/UX"];
-    let currentFocusIndex = 0;
+    const focusAreas = ["Full Stack", "Systems", "Scalability", "Architecture"];
+    let currentFocusIndex = $state(0);
 
     /* 3D Particle Hand Data */
     let handParticles: Array<{
@@ -74,7 +98,7 @@
         r: number;
         opacity: number;
         delay: number;
-    }> = [];
+    }> = $state([]);
 
     function generateHandParticles() {
         const particles = [];
@@ -103,12 +127,18 @@
     }
     handParticles = generateHandParticles();
 
+    /* Experience Count-up logic */
+    let displayExperience = $state(0);
+    const targetExperience = $derived(
+        parseInt(profile?.experience?.split(" ")[0] || "5"),
+    );
+
     /* Real-time Clock Data */
-    let currentTime = "";
+    let currentTime = $state("");
 
     function updateTime() {
         currentTime = new Intl.DateTimeFormat("en-US", {
-            timeZone: "Asia/Karachi",
+            timeZone: profile?.timezone || "UTC",
             hour: "2-digit",
             minute: "2-digit",
             second: "2-digit",
@@ -116,28 +146,12 @@
         }).format(new Date());
     }
 
-    /* Testimonials Data & Typewriter Logic */
-    const testimonials = [
-        { quote: "Working with him was a game changer!", name: "@pranavnb" },
-        { quote: "We Increased our conversions by 200%", name: "@vijaynb" },
-        {
-            quote: "Absolutely mind-blowing attention to detail.",
-            name: "@sarah_des",
-        },
-        {
-            quote: "Best developer I've worked with in years.",
-            name: "@mike_builds",
-        },
-        {
-            quote: "Delivered way ahead of schedule. 10/10.",
-            name: "@alex_startups",
-        },
-    ];
+    /* Testimonials Typewriter Logic */
 
-    let displayQuote1 = "";
-    let displayAuthor1 = "";
-    let displayQuote2 = "";
-    let displayAuthor2 = "";
+    let displayQuote1 = $state("");
+    let displayAuthor1 = $state("");
+    let displayQuote2 = $state("");
+    let displayAuthor2 = $state("");
 
     // Typewriter Effect Function
     function typeWriter(
@@ -158,64 +172,99 @@
         return interval;
     }
 
-    onMount(() => {
-        updateTime(); // Initial call
+    /* Animation Management */
+    $effect(() => {
+        // Clock
+        updateTime();
         const timeInterval = setInterval(updateTime, 1000);
 
-        // Roles Animation Loop (Every 4s)
+        // Experience Count-up (Reactive to target change)
+        displayExperience = 0; // Reset on change
+        const countInterval = setInterval(() => {
+            if (displayExperience < targetExperience) {
+                displayExperience++;
+            } else {
+                clearInterval(countInterval);
+            }
+        }, 100);
+
+        // Roles Loop
         const roleInterval = setInterval(() => {
-            currentRoleIndex = (currentRoleIndex + 1) % roles.length;
+            if (roles.length > 0) {
+                currentRoleIndex = (currentRoleIndex + 1) % roles.length;
+            }
         }, 4000);
 
-        // Stack Animation Loop (Every 2.5s)
+        // Stack Loop
         const stackInterval = setInterval(() => {
-            currentStackIndex = (currentStackIndex + 1) % stack.length;
+            if (skills.length > 0) {
+                currentStackIndex = (currentStackIndex + 1) % skills.length;
+            } else {
+                currentStackIndex = 0;
+            }
         }, 2500);
 
-        // Focus Animation Loop (Every 2s)
+        // Focus Loop
         const focusInterval = setInterval(() => {
-            currentFocusIndex = (currentFocusIndex + 1) % focusAreas.length;
+            if (focusAreas.length > 0) {
+                currentFocusIndex = (currentFocusIndex + 1) % focusAreas.length;
+            }
         }, 2000);
 
+        // Testimonials Logic
         let q1Index = 0;
         let q2Index = 1;
 
-        // Initial Set
-        displayQuote1 = testimonials[q1Index].quote;
-        displayAuthor1 = testimonials[q1Index].name;
-        displayQuote2 = testimonials[q2Index].quote;
-        displayAuthor2 = testimonials[q2Index].name;
+        // Reactive Initialization
+        const getQuote = (idx: number) => {
+            const t = testimonials[idx];
+            return t?.text || t?.quote || "Excellent work!";
+        };
+        const getAuthor = (idx: number) => testimonials[idx]?.name || "@client";
 
-        // Cycle Logic for Card 1 (Every 6s)
+        // Initialize with data or fallbacks immediately
+        if (testimonials.length > 0) {
+            displayQuote1 = getQuote(0);
+            displayAuthor1 = getAuthor(0);
+            if (testimonials.length > 1) {
+                displayQuote2 = getQuote(1);
+                displayAuthor2 = getAuthor(1);
+            } else {
+                // If only 1 testimonial, duplicate it for the second card or use fallback
+                displayQuote2 = "Highly recommended.";
+                displayAuthor2 = "@user";
+            }
+        } else {
+            // Hard fallback if no data
+            displayQuote1 = "Excellent work!";
+            displayAuthor1 = "@client";
+            displayQuote2 = "Highly recommended.";
+            displayAuthor2 = "@user";
+        }
+
         const timer1 = setInterval(() => {
-            q1Index = (q1Index + 1) % testimonials.length;
-            if (q1Index === q2Index)
-                q1Index = (q1Index + 1) % testimonials.length; // Avoid duplicate
-
-            // Clear and Type
-            displayAuthor1 = testimonials[q1Index].name;
-            typeWriter(
-                testimonials[q1Index].quote,
-                (str) => (displayQuote1 = str),
-            );
+            if (testimonials.length > 1) {
+                q1Index = (q1Index + 1) % testimonials.length;
+                if (q1Index === q2Index)
+                    q1Index = (q1Index + 1) % testimonials.length;
+                displayAuthor1 = getAuthor(q1Index);
+                typeWriter(getQuote(q1Index), (str) => (displayQuote1 = str));
+            }
         }, 6000);
 
-        // Cycle Logic for Card 2 (Every 7s - Offset)
         const timer2 = setInterval(() => {
-            q2Index = (q2Index + 1) % testimonials.length;
-            if (q2Index === q1Index)
-                q2Index = (q2Index + 1) % testimonials.length; // Avoid duplicate
-
-            // Clear and Type
-            displayAuthor2 = testimonials[q2Index].name;
-            typeWriter(
-                testimonials[q2Index].quote,
-                (str) => (displayQuote2 = str),
-            );
+            if (testimonials.length > 1) {
+                q2Index = (q2Index + 1) % testimonials.length;
+                if (q2Index === q1Index)
+                    q2Index = (q2Index + 1) % testimonials.length;
+                displayAuthor2 = getAuthor(q2Index);
+                typeWriter(getQuote(q2Index), (str) => (displayQuote2 = str));
+            }
         }, 7000);
 
         return () => {
             clearInterval(timeInterval);
+            clearInterval(countInterval); // Added cleanup!
             clearInterval(roleInterval);
             clearInterval(stackInterval);
             clearInterval(focusInterval);
@@ -224,66 +273,9 @@
         };
     });
 
-    /* Premium Stack Data */
-    const stack = [
-        {
-            name: "SvelteKit",
-            bg: "bg-[#FF3E00]/10",
-            border: "border-[#FF3E00]/20",
-            text: "text-[#FF3E00]",
-            icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/svelte/svelte-plain.svg",
-            invert: true,
-            years: "3+ Years",
-        },
-        {
-            name: "Django",
-            bg: "bg-[#092e20]/40",
-            border: "border-[#092e20]",
-            text: "text-emerald-400",
-            icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg",
-            invert: true,
-            years: "4+ Years",
-        },
-        {
-            name: "Tailwind",
-            bg: "bg-[#38bdf8]/10",
-            border: "border-[#38bdf8]/20",
-            text: "text-[#38bdf8]",
-            icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
-            invert: false,
-            years: "3+ Years",
-        },
-        {
-            name: "Python",
-            bg: "bg-blue-500/10",
-            border: "border-blue-500/20",
-            text: "text-blue-400",
-            icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-plain.svg",
-            invert: true,
-            years: "5+ Years",
-        },
-        {
-            name: "PostgreSQL",
-            bg: "bg-indigo-500/10",
-            border: "border-indigo-500/20",
-            text: "text-indigo-400",
-            icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-plain.svg",
-            invert: true,
-            years: "5+ Years",
-        },
-        {
-            name: "Docker",
-            bg: "bg-sky-500/10",
-            border: "border-sky-500/20",
-            text: "text-sky-400",
-            icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-plain.svg",
-            invert: true,
-            years: "2+ Years",
-        },
-    ];
     /* Copy Email Functionality */
-    let copied = false;
-    const email = "contact@moueen.dev";
+    let copied = $state(false);
+    const email = $derived(profile?.email || "contact@moueen.dev");
 
     function copyEmail() {
         navigator.clipboard.writeText(email);
@@ -296,8 +288,7 @@
 
 <section
     class="py-24 px-4 max-w-7xl mx-auto"
-    on:mousemove={handleMouseMove}
-    role="region"
+    onmousemove={handleMouseMove}
     aria-label="Bento Grid"
 >
     <!-- Spotlight Group -->
@@ -332,7 +323,10 @@
                     <h1
                         class="text-5xl md:text-6xl font-black text-white leading-[0.9] tracking-tighter mb-4"
                     >
-                        MOUEEN<br /><span class="text-gray-500">TOGARVI</span>
+                        {profile?.name?.split(" ")[0] || "MOUEEN"}<br /><span
+                            class="text-gray-500"
+                            >{profile?.name?.split(" ")[1] || "TOGARVI"}</span
+                        >
                     </h1>
                     <div class="h-1 w-12 bg-white mb-4 animate-bounce-x"></div>
 
@@ -393,7 +387,7 @@
                                     class="text-white relative z-10"
                                 />
                             </div>
-                            Pakistan
+                            {profile?.location || "Global"}
                             <!-- Mini Waving Flag -->
                             <svg
                                 class="w-5 h-3.5 ml-1 animate-flag-wave origin-left shadow-sm rounded-sm shrink-0"
@@ -451,22 +445,28 @@
                             >
                                 <!-- Left: Stack Info -->
                                 <div class="flex items-center gap-3">
-                                    <img
-                                        src={stack[currentStackIndex].icon}
-                                        class="w-6 h-6 object-contain"
-                                        alt={stack[currentStackIndex].name}
-                                    />
+                                    {#if skills[currentStackIndex]?.icon}
+                                        <img
+                                            src={skills[currentStackIndex].icon}
+                                            class={`w-6 h-6 object-contain ${skills[currentStackIndex].invertIcon ? "invert brightness-0" : ""}`}
+                                            alt={skills[currentStackIndex].name}
+                                        />
+                                    {/if}
                                     <h3
                                         class="text-xl font-bold text-white tracking-wide"
                                     >
-                                        {stack[currentStackIndex].name}
+                                        {skills.length > 0
+                                            ? skills[currentStackIndex]?.name ||
+                                              "Loading..."
+                                            : "Full Stack"}
                                     </h3>
                                 </div>
 
                                 <!-- Right: Experience -->
                                 <div class="text-right whitespace-nowrap">
                                     <p class="text-sm font-bold text-gray-400">
-                                        {stack[currentStackIndex].years}
+                                        {skills[currentStackIndex]?.years ||
+                                            "Experience"}
                                     </p>
                                 </div>
                             </div>
@@ -490,7 +490,7 @@
                 <!-- Action Buttons (Side-by-Side Grid) -->
                 <div class="grid grid-cols-2 gap-3">
                     <button
-                        on:click={copyEmail}
+                        onclick={copyEmail}
                         class="flex items-center justify-center gap-3 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-all group/btn cursor-pointer"
                     >
                         {#if copied}
@@ -514,20 +514,9 @@
                         {/if}
                     </button>
 
-                    <!-- Resume Button (Dark, White Text) -->
                     <a
-                        href="/resume.pdf"
+                        href={profile?.resume || "/resume.pdf"}
                         target="_blank"
-                        on:click={(e) => {
-                            fetch("/resume.pdf", { method: "HEAD" }).catch(
-                                () => {
-                                    e.preventDefault();
-                                    alert(
-                                        "Resume file is missing. Please contact via email.",
-                                    );
-                                },
-                            );
-                        }}
                         class="flex items-center justify-center gap-2 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-colors group/cv"
                     >
                         <span>Resume</span>
@@ -574,7 +563,7 @@
                     <h2
                         class="text-[180px] leading-[0.65] font-black text-white tracking-tighter relative z-10 flex items-start select-none"
                     >
-                        5<span
+                        {displayExperience}<span
                             class="text-white text-[100px] leading-none mt-4 ml-0"
                             >+</span
                         >

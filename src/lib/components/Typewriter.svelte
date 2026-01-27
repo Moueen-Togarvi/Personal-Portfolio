@@ -1,18 +1,21 @@
 <script lang="ts">
     import { onMount, onDestroy } from "svelte";
 
-    export let words: string[] = [];
-    export let typingSpeed = 100;
-    export let deletingSpeed = 50;
-    export let pauseDuration = 2000;
-    export let repeat = true;
+    let {
+        words = [],
+        typingSpeed = 100,
+        deletingSpeed = 50,
+        pauseDuration = 2000,
+        repeat = true,
+    } = $props();
 
-    let currentWordIndex = 0;
-    let currentText = "";
-    let isDeleting = false;
-    let timeoutId: number;
+    let currentWordIndex = $state(0);
+    let currentText = $state("");
+    let isDeleting = $state(false);
+    let timeoutId: ReturnType<typeof setTimeout>;
 
     function type() {
+        // console.log("Typewriter tick", { currentText, isDeleting, wordIndex: currentWordIndex });
         const fullText = words[currentWordIndex];
 
         if (isDeleting) {
@@ -37,8 +40,11 @@
     }
 
     onMount(() => {
+        console.log("Typewriter mounted with words:", words);
         if (words.length > 0) {
             type();
+        } else {
+            console.warn("Typewriter: No words provided!");
         }
     });
 

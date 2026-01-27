@@ -3,29 +3,7 @@
     import { reveal } from "$lib/actions/reveal";
     import Typewriter from "./Typewriter.svelte";
 
-    const people = [
-        {
-            name: "Sarah Jenkins",
-            role: "CTO @ TechFlow",
-            text: "Moueen transformed our legacy dashboard into a high-performance Svelte app. The speed improvement was incredible.",
-            image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop",
-            rating: 5,
-        },
-        {
-            name: "David Chen",
-            role: "Founder @ StartupX",
-            text: "A true full-stack engineer who understands both design and database architecture. Delivered ahead of schedule.",
-            image: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=200&auto=format&fit=crop",
-            rating: 5,
-        },
-        {
-            name: "Elena Rodriguez",
-            role: "Product Manager",
-            text: "The attention to detail in the UI animations made our product feel incredibly premium. Highly recommended.",
-            image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=200&auto=format&fit=crop",
-            rating: 5,
-        },
-    ];
+    let { testimonials = [] } = $props();
 </script>
 
 <section
@@ -83,7 +61,7 @@
         <div class="marquee-track flex flex-col gap-8">
             {#each [1, 2] as _}
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {#each people as person, i}
+                    {#each testimonials as person, i}
                         <div
                             class="testimonial-card group relative p-8 rounded-[32px] bg-[#181818] border border-white/5 transition-all duration-500 hover:border-brand-accent/30 hover:shadow-[0_20px_50px_rgba(0,255,136,0.1)] h-fit"
                         >

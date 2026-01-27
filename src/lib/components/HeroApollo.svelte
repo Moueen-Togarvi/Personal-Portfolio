@@ -1,25 +1,40 @@
 <script lang="ts">
-    import { onMount } from "svelte";
     import { fade } from "svelte/transition";
-    import { Briefcase, FileText, Mail, Circle } from "lucide-svelte";
+    import { ArrowDown, Mail, Cpu, Globe } from "lucide-svelte";
+    import { reveal } from "$lib/actions/reveal";
 
-    let { profile = null } = $props();
+    let { profile = null, skills = [], heroPhrases = [] } = $props();
 
     // Main Headline Typewriter (Spelling Animation)
-    const phrases = [
-        "Web Experiences.",
-        "Scalable Systems.",
-        "Modern UI/UX.",
-        "Digital Ecosystems.",
-    ];
-    let phraseIndex = 0;
-    let displayedText = "";
-    let isDeleting = false;
+    const phrases = $derived(
+        heroPhrases.length > 0
+            ? heroPhrases.map((p: any) => p.text)
+            : [
+                  "Scalable Systems.",
+                  "SaaS Web App.",
+                  "Full Stack Web.",
+                  "Systems Architecture.",
+              ],
+    );
 
-    onMount(() => {
-        let timer: number;
+    $effect(() => {
+        console.log("HeroApollo: heroPhrases =", heroPhrases);
+        console.log("HeroApollo: phrases =", phrases);
+    });
+
+    let phraseIndex = $state(0);
+    let displayedText = $state("");
+    let isDeleting = $state(false);
+
+    $effect(() => {
+        if (phrases.length === 0) return;
+
+        let timer: ReturnType<typeof setTimeout>;
+
         const typeWriter = () => {
             const currentPhrase = phrases[phraseIndex];
+            if (!currentPhrase) return;
+
             const typeSpeed = isDeleting ? 40 : 80;
 
             if (!isDeleting && displayedText.length < currentPhrase.length) {
@@ -50,57 +65,16 @@
                 timer = setTimeout(typeWriter, 500);
             }
         };
-        typeWriter();
+
+        const initialTimer = setTimeout(typeWriter, 1500);
+
         return () => {
+            clearTimeout(initialTimer);
             clearTimeout(timer);
         };
     });
 
-    // Tech Stack with real logos (Fallback/Default)
-    const stack = [
-        {
-            name: "PostgreSQL",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
-            bg: "bg-[#336791]/10",
-            iconClass: "",
-        },
-        {
-            name: "Prisma",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg",
-            bg: "bg-white/5",
-            iconClass: "invert brightness-0",
-        },
-        {
-            name: "SvelteKit",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/svelte/svelte-original.svg",
-            bg: "bg-[#FF3E00]/10",
-            iconClass: "",
-        },
-        {
-            name: "TypeScript",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-plain.svg",
-            bg: "bg-[#3178C6]/10",
-            iconClass: "",
-        },
-        {
-            name: "Node.js",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
-            bg: "bg-[#339933]/10",
-            iconClass: "",
-        },
-        {
-            name: "Tailwind",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
-            bg: "bg-[#0B1120]",
-            iconClass: "",
-        },
-        {
-            name: "Docker",
-            src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-plain.svg",
-            bg: "bg-[#2496ED]/10",
-            iconClass: "",
-        },
-    ];
+    let displaySkills = $derived(skills.length > 0 ? skills : []);
 </script>
 
 <section
@@ -115,11 +89,9 @@
             <div
                 class="absolute inset-0 rounded-full bg-black/50 overflow-hidden"
             >
-                <!-- Using a placeholder that looks like the reference (dark, silhouette-ish) -->
-                <!-- User uploaded profile picture -->
                 <img
                     src="/profile-bw.jpg"
-                    alt="Moueen Togarvi"
+                    alt={profile?.name || "Moueen Togarvi"}
                     class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700 grayscale"
                 />
             </div>
@@ -136,15 +108,17 @@
             <!-- Scrolling Wrapper -->
             <div class="flex gap-4 w-max animate-marquee hover:pause">
                 <!-- Duplicate list for seamless infinite scroll -->
-                {#each [...stack, ...stack, ...stack] as tech}
+                {#each [...displaySkills, ...displaySkills, ...displaySkills] as tech}
                     <div
-                        class={`w-12 h-12 flex-shrink-0 rounded-[14px] flex items-center justify-center ${tech.bg} hover:scale-110 transition-transform cursor-default group/icon relative shadow-lg`}
+                        class="w-12 h-12 flex-shrink-0 rounded-[14px] flex items-center justify-center bg-white/5 hover:scale-110 transition-transform cursor-default group/icon relative shadow-lg border border-white/10"
                     >
-                        <img
-                            src={tech.src}
-                            alt={tech.name}
-                            class={`w-7 h-7 object-contain transition-opacity ${tech.iconClass || ""}`}
-                        />
+                        {#if tech.icon}
+                            <img
+                                src={tech.icon}
+                                alt={tech.name}
+                                class={`w-7 h-7 object-contain transition-opacity ${tech.invertIcon ? "invert brightness-0" : ""}`}
+                            />
+                        {/if}
 
                         <!-- Tooltip -->
                         <div

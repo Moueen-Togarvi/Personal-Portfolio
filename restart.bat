@@ -1,0 +1,13 @@
+@echo off
+echo Stopping all processes...
+taskkill /F /IM node.exe 2>nul
+timeout /t 2 /nobreak >nul
+
+echo Cleaning Prisma client...
+rmdir /s /q node_modules\.prisma 2>nul
+
+echo Regenerating Prisma client...
+call npx prisma generate
+
+echo Starting dev server...
+call npm run dev

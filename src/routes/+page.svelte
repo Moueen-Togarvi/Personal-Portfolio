@@ -18,11 +18,26 @@
     />
 </svelte:head>
 
-<HeroApollo profile={data.profile} />
+<HeroApollo
+    profile={data.profile}
+    skills={data.skills}
+    heroPhrases={data.heroPhrases}
+/>
 
-<BentoGrid />
-<Services services={data.services} />
+<BentoGrid
+    profile={data.profile}
+    projects={data.projects}
+    blogPosts={data.blogPosts}
+    skills={data.skills}
+    testimonials={data.testimonials}
+    specialties={data.specialties}
+/>
+<Services
+    services={data.services}
+    skills={data.skills}
+    servicePhrases={data.servicePhrases}
+/>
 <!-- <Integrations /> -->
-<Projects />
-<BlogPreview />
-<Testimonials />
+<Projects projects={data.projects} />
+<BlogPreview posts={data.blogPosts} />
+<Testimonials testimonials={data.testimonials} />

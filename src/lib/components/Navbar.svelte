@@ -3,18 +3,22 @@
   import { fade } from "svelte/transition";
   import { Github, Linkedin, Twitter } from "lucide-svelte";
 
-  let { profile = null } = $props();
+  let { profile = null, specialties = [] } = $props();
 
-  let isScrolled = false;
+  let isScrolled = $state(false);
 
   // Rotating Roles
-  const roles = [
-    "Software Developer",
-    "AI Developer",
-    "Django Developer",
-    "Systems Architect",
-  ];
-  let roleIndex = 0;
+  const roles = $derived(
+    specialties.length > 0
+      ? specialties.map((s: any) => s.title)
+      : [
+          profile?.authorRole || "Full Stack Developer",
+          "Systems Architect",
+          "Backend Specialist",
+          "Scalable Apps Expert",
+        ],
+  );
+  let roleIndex = $state(0);
 
   onMount(() => {
     const handleScroll = () => {

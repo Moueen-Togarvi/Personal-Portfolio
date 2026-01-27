@@ -12,22 +12,24 @@
         Video,
         PenTool,
         Smartphone,
-        ShoppingCart,
-        User,
         Atom,
         Wind,
         Database,
         Flame,
+        ArrowUpRight,
+        ShoppingBag as ShoppingCart,
     } from "lucide-svelte";
     import { reveal } from "$lib/actions/reveal";
     import Typewriter from "./Typewriter.svelte";
 
-    let { services = [] } = $props();
+    let { services = [], skills = [], servicePhrases = [] } = $props();
 
     // Map Lucide icons - in a real CMS this might be a string from the DB
-    const iconMap = {
-        "Systems Architecture": Layers,
-        "Full Stack Development": Monitor,
+    const iconMap: Record<string, any> = {
+        "Modern Web App": Monitor,
+        "SaaS Application": Zap,
+        "Premium Portfolio": Layout,
+        "E-Commerce": ShoppingCart,
     };
 
     const footerServices = [
@@ -41,35 +43,57 @@
         { name: "Optimization", icon: Zap },
         { name: "Custom Code", icon: Code },
         { name: "SEO", icon: Search },
-        { name: "Icons", icon: Feather },
     ];
 </script>
 
-<section id="services" class="py-24 px-4 max-w-7xl mx-auto">
+<!-- Svelte 5 Snippets for dynamic icons -->
+{#snippet DynamicIcon(
+    title: string,
+    size = 20,
+    className = "text-white opacity-80",
+)}
+    {@const Icon = iconMap[title] || Zap}
+    <Icon {size} class={className} />
+{/snippet}
+
+{#snippet MarqueeIcon(
+    icon: any,
+    size = 16,
+    className = "text-white opacity-100",
+)}
+    {@const Icon = icon}
+    <Icon {size} class={className} />
+{/snippet}
+
+<section id="services" class="py-12 px-4 max-w-7xl mx-auto">
     <!-- Header Section -->
     <div
-        class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8"
+        class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-8"
     >
         <div class="flex flex-col items-start gap-4">
             <div
                 class="px-3 py-1 rounded-full border border-white/10 bg-white/5 text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-2"
             >
                 <span class="w-1 h-1 rounded-full bg-emerald-500"></span>
-                Design services
+                Full Stack Developer
             </div>
             <h2
                 class="text-6xl md:text-7xl font-bold tracking-tighter min-h-[1.2em] flex items-center"
             >
                 <Typewriter
-                    words={[
-                        "Design Services",
-                        "Creative Solutions",
-                        "UI/UX Expertise",
-                    ]}
+                    words={servicePhrases.length > 0
+                        ? servicePhrases.map((p: any) => p.text)
+                        : [
+                              "Full Stack Development",
+                              "Scalable Systems",
+                              "Premium Web Apps",
+                              "Systems Architecture",
+                          ]}
                 />
             </h2>
             <p class="text-gray-500 text-lg max-w-sm leading-snug">
-                Explore a suite of design services to elevate your brand.
+                Architecting high-performance digital ecosystems from backend to
+                UI.
             </p>
         </div>
         <button
@@ -80,34 +104,44 @@
     </div>
 
     <!-- Main Bento Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 auto-rows-[410px]">
+    <div
+        class="grid grid-cols-1 md:grid-cols-12 gap-3 auto-rows-[340px] grid-flow-dense"
+    >
         {#each services as service, i}
+            {@const isShort = i % 4 === 1 || i % 4 === 2}
             <div
                 use:reveal={{ delay: i * 100 }}
-                class={`${i === 0 ? "md:col-span-6 md:row-span-2" : i === 1 ? "md:col-span-6 md:row-span-1" : "md:col-span-4"} relative rounded-[32px] bg-brand-charcoal border border-white/5 p-8 flex flex-col group overflow-hidden spotlight-card`}
+                class={`${
+                    i % 4 === 0
+                        ? "md:col-span-7 md:row-span-2"
+                        : i % 4 === 1
+                          ? "md:col-span-5 md:row-span-1"
+                          : i % 4 === 2
+                            ? "md:col-span-7 md:row-span-1"
+                            : "md:col-span-5 md:row-span-2"
+                } relative rounded-[32px] bg-brand-charcoal border border-white/5 p-6 flex flex-col group overflow-hidden spotlight-card`}
             >
                 <div class="spotlight-overlay"></div>
-                <div class="relative z-10 mb-8">
-                    <div class="flex items-center gap-3 mb-4">
-                        <svelte:component
-                            this={iconMap[service.title] || Zap}
-                            size={20}
-                            class="text-white opacity-80"
-                        />
-                        <h3
-                            class="text-2xl font-bold text-white tracking-tight"
-                        >
+                <div class="relative z-10 mb-4">
+                    <div class="flex items-center gap-3 mb-2">
+                        {@render DynamicIcon(service.title)}
+                        <h3 class="text-xl font-bold text-white tracking-tight">
                             {service.title}
                         </h3>
                     </div>
-                    <p class="text-gray-400 text-sm leading-relaxed max-w-md">
-                        {service.description}
-                    </p>
+                    {#if !isShort}
+                        <p
+                            class="text-gray-400 text-xs leading-relaxed max-w-md line-clamp-2"
+                        >
+                            {service.description}
+                        </p>
+                    {/if}
+
                     {#if service.features?.length}
-                        <ul class="mt-4 flex flex-wrap gap-2">
-                            {#each service.features as feature}
+                        <ul class="mt-3 flex flex-wrap gap-1.5">
+                            {#each service.features.slice(0, isShort ? 2 : 4) as feature}
                                 <li
-                                    class="text-[10px] uppercase tracking-widest text-emerald-500/80 border border-emerald-500/20 px-2 py-0.5 rounded-full bg-emerald-500/5"
+                                    class="text-[9px] uppercase tracking-widest text-emerald-500/80 border border-emerald-500/20 px-2 py-0.5 rounded-full bg-emerald-500/5"
                                 >
                                     {feature}
                                 </li>
@@ -118,7 +152,7 @@
 
                 <!-- Expanded Preview Window -->
                 <div
-                    class="flex-grow relative rounded-[28px] border border-white/5 overflow-hidden bg-[#121212] mb-2"
+                    class="flex-grow relative rounded-[24px] border border-white/5 overflow-hidden bg-black/40 mt-auto min-h-[140px]"
                 >
                     <div
                         class={`${i % 2 === 0 ? "animate-marquee-vertical" : "animate-marquee-vertical-reverse"} flex flex-col gap-0 h-[200%] w-full`}
@@ -126,25 +160,32 @@
                         <img
                             src={service.image}
                             alt={service.title}
-                            class="w-full h-1/2 object-cover opacity-60"
+                            class="w-full h-1/2 object-cover opacity-90 transition-opacity group-hover:opacity-100"
                         />
                         <img
                             src={service.image}
                             alt={service.title}
-                            class="w-full h-1/2 object-cover opacity-60"
+                            class="w-full h-1/2 object-cover opacity-90 transition-opacity group-hover:opacity-100"
                         />
                     </div>
                     <div
-                        class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#121212] via-[#121212]/70 to-transparent z-10"
+                        class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-brand-charcoal/90 via-brand-charcoal/40 to-transparent z-10"
                     ></div>
+                </div>
+
+                <!-- Decorative Arrow (Matching User Photo) -->
+                <div
+                    class="absolute bottom-8 left-8 w-10 h-10 rounded-full border border-white/10 bg-black/40 backdrop-blur-md flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all z-20 shadow-xl"
+                >
+                    <ArrowUpRight size={18} />
                 </div>
             </div>
         {/each}
 
-        <!-- 5. Stacks Card (Keep as static or move to CMS later) -->
+        <!-- 5. Stacks Card (Full Width Footer) -->
         <div
-            use:reveal={{ delay: 400 }}
-            class="md:col-span-4 md:row-span-1 relative rounded-[32px] bg-brand-charcoal border border-white/5 p-8 flex flex-col group overflow-hidden spotlight-card"
+            use:reveal={{ delay: 500 }}
+            class="md:col-span-12 md:row-span-1 relative rounded-[32px] bg-brand-charcoal border border-white/5 p-8 flex flex-col md:flex-row items-center justify-between group overflow-hidden spotlight-card min-h-[180px]"
         >
             <div class="spotlight-overlay"></div>
             <div class="relative z-10 mb-6 flex flex-col">
@@ -154,27 +195,57 @@
                         Stacks
                     </h3>
                 </div>
-                <div class="flex flex-wrap gap-5 mt-2">
-                    <Atom
-                        size={32}
-                        class="text-blue-400 hover:scale-110 transition-transform"
-                    />
-                    <Wind
-                        size={32}
-                        class="text-sky-400 hover:scale-110 transition-transform"
-                    />
-                    <Database
-                        size={32}
-                        class="text-emerald-500 hover:scale-110 transition-transform"
-                    />
-                    <Flame
-                        size={32}
-                        class="text-orange-500 hover:scale-110 transition-transform"
-                    />
-                    <Code
-                        size={32}
-                        class="text-gray-400 hover:scale-110 transition-transform"
-                    />
+                <div class="flex flex-wrap gap-8 mt-4">
+                    <div class="flex flex-col items-center gap-2 group/icon">
+                        <Atom
+                            size={40}
+                            class="text-blue-400 group-hover/icon:scale-110 transition-transform"
+                        />
+                        <span
+                            class="text-[10px] text-gray-500 uppercase tracking-widest font-bold"
+                            >React</span
+                        >
+                    </div>
+                    <div class="flex flex-col items-center gap-2 group/icon">
+                        <Wind
+                            size={40}
+                            class="text-sky-400 group-hover/icon:scale-110 transition-transform"
+                        />
+                        <span
+                            class="text-[10px] text-gray-500 uppercase tracking-widest font-bold"
+                            >Tailwind</span
+                        >
+                    </div>
+                    <div class="flex flex-col items-center gap-2 group/icon">
+                        <Database
+                            size={40}
+                            class="text-emerald-500 group-hover/icon:scale-110 transition-transform"
+                        />
+                        <span
+                            class="text-[10px] text-gray-500 uppercase tracking-widest font-bold"
+                            >PostgreSQL</span
+                        >
+                    </div>
+                    <div class="flex flex-col items-center gap-2 group/icon">
+                        <Flame
+                            size={40}
+                            class="text-orange-500 group-hover/icon:scale-110 transition-transform"
+                        />
+                        <span
+                            class="text-[10px] text-gray-500 uppercase tracking-widest font-bold"
+                            >Firebase</span
+                        >
+                    </div>
+                    <div class="flex flex-col items-center gap-2 group/icon">
+                        <Code
+                            size={40}
+                            class="text-gray-400 group-hover/icon:scale-110 transition-transform"
+                        />
+                        <span
+                            class="text-[10px] text-gray-500 uppercase tracking-widest font-bold"
+                            >TypeScript</span
+                        >
+                    </div>
                 </div>
             </div>
 
@@ -221,11 +292,7 @@
                     <div
                         class="px-6 py-3.5 rounded-full bg-[#1c1c1c] border border-white/10 text-xs text-white font-bold flex items-center gap-3 hover:bg-[#252525] transition-all cursor-default shadow-lg shadow-black/20"
                     >
-                        <svelte:component
-                            this={service.icon}
-                            size={16}
-                            class="text-white opacity-100"
-                        />
+                        {@render MarqueeIcon(service.icon)}
                         {service.name}
                     </div>
                 {/each}
@@ -241,11 +308,7 @@
                     <div
                         class="px-6 py-3.5 rounded-full bg-[#1c1c1c] border border-white/10 text-xs text-white font-bold flex items-center gap-3 hover:bg-[#252525] transition-all cursor-default shadow-lg shadow-black/20"
                     >
-                        <svelte:component
-                            this={service.icon}
-                            size={16}
-                            class="text-white opacity-100"
-                        />
+                        {@render MarqueeIcon(service.icon)}
                         {service.name}
                     </div>
                 {/each}

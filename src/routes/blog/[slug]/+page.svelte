@@ -102,7 +102,7 @@
                     <!-- Author -->
                     <div class="flex items-center gap-3">
                         <img
-                            src={post.authorAvatar}
+                            src={post.authorImage}
                             alt={post.authorName}
                             class="w-10 h-10 rounded-full border border-white/10"
                         />
@@ -180,33 +180,34 @@
                     {/each}
                 </div>
 
-                <!-- Next Post Preview -->
-                <div
-                    class="mt-24 p-12 rounded-[40px] bg-brand-charcoal border border-white/5 relative overflow-hidden group"
-                >
-                    <div class="relative z-10">
-                        <p
-                            class="text-[10px] text-brand-accent font-black uppercase tracking-[0.2em] mb-4"
-                        >
-                            Read Next
-                        </p>
-                        <h4
-                            class="text-3xl font-black text-white mb-6 tracking-tighter"
-                        >
-                            The Human Element in AI Design
-                        </h4>
-                        <a
-                            href="/blog/ai-design-human"
-                            class="inline-flex items-center gap-2 text-white font-bold group/link"
-                        >
-                            <span>Deep Dive</span>
-                            <ChevronRight
-                                size={20}
-                                class="text-brand-accent group-hover/link:translate-x-1 transition-transform"
-                            />
-                        </a>
+                {#if data.nextPost}
+                    <div
+                        class="mt-24 p-12 rounded-[40px] bg-brand-charcoal border border-white/5 relative overflow-hidden group"
+                    >
+                        <div class="relative z-10">
+                            <p
+                                class="text-[10px] text-brand-accent font-black uppercase tracking-[0.2em] mb-4"
+                            >
+                                Read Next
+                            </p>
+                            <h4
+                                class="text-3xl font-black text-white mb-6 tracking-tighter"
+                            >
+                                {data.nextPost.title}
+                            </h4>
+                            <a
+                                href="/blog/{data.nextPost.slug}"
+                                class="inline-flex items-center gap-2 text-white font-bold group/link"
+                            >
+                                <span>Deep Dive</span>
+                                <ChevronRight
+                                    size={20}
+                                    class="text-brand-accent group-hover/link:translate-x-1 transition-transform"
+                                />
+                            </a>
+                        </div>
                     </div>
-                </div>
+                {/if}
             </footer>
         </article>
     </div>

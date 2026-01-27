@@ -8,15 +8,16 @@ async function main() {
     // Seed Profile
     const profile = {
         name: "Moueen Togarvi",
+        authorRole: "Full Stack Engineer",
         whoIs: "A visionary Systems Architect and Full Stack Engineer dedicated to bridging the gap between high-performance backends and premium, intuitive user interfaces.",
         bio: "I specialize in architecting scalable digital ecosystems. From designing robust PostgreSQL schemas with Prisma to crafting fluid, high-fidelity interfaces in SvelteKit, my work is defined by a commitment to technical excellence and aesthetic precision. I believe that every line of code should contribute to a seamless, meaningful human experience.",
-        experience: "5+ Years",
-        email: "moueen@example.com",
+        experience: "2+ Years",
+        email: "moueenuddintogarvi41@gmail.com",
         resume: "/resume.pdf",
         github: "https://github.com/moueen",
-        linkedin: "https://linkedin.com/in/moueen",
-        twitter: "https://twitter.com/moueen",
-        location: "Global / Remote",
+        linkedin: "www.linkedin.com/in/moueen-togarvi-1b717a37b",
+        twitter: "https://x.com/moueentogarvi",
+        location: "Pakistan",
         timezone: "GMT+5:30"
     }
 
@@ -25,6 +26,57 @@ async function main() {
         update: profile,
         create: { id: 'singleton', ...profile }
     })
+
+    // Seed Hero Phrases (for typewriter)
+    const heroPhrases = [
+        "Scalable Systems.",
+        "SaaS Web App.",
+        "Full Stack Web.",
+        "Business.",
+    ]
+
+    await prisma.heroPhrase.deleteMany()
+    for (const [i, text] of heroPhrases.entries()) {
+        await prisma.heroPhrase.create({ data: { text, order: i } })
+    }
+
+    // Seed Headline Words (for About page)
+    const headlineWords = [
+        "Digital Worlds",
+        "Future Systems",
+        "Premium UX",
+    ]
+
+    await prisma.headlineWord.deleteMany()
+    for (const [i, text] of headlineWords.entries()) {
+        await prisma.headlineWord.create({ data: { text, order: i } })
+    }
+
+    // Seed Specialties (for rotating roles)
+    const specialties = [
+        { title: "Full Stack Engineer", subtitle: "Building scalable systems" },
+        { title: "Systems Architect", subtitle: "Designing digital ecosystems" },
+        { title: "Backend Specialist", subtitle: "Optimizing for performance" },
+        { title: "Scalable Apps Expert", subtitle: "Architecting high-performance apps" },
+    ]
+
+    await prisma.specialty.deleteMany()
+    for (const [i, s] of specialties.entries()) {
+        await prisma.specialty.create({ data: { ...s, order: i } })
+    }
+
+    // Seed Service Phrases (for Services section typewriter)
+    const servicePhrases = [
+        "Full Stack Development",
+        "Scalable Systems",
+        "Premium Web Apps",
+        "Systems Architecture",
+    ]
+
+    await prisma.servicePhrase.deleteMany()
+    for (const [i, text] of servicePhrases.entries()) {
+        await prisma.servicePhrase.create({ data: { text, order: i } })
+    }
 
     // Seed Skills
     const skills = [
@@ -47,18 +99,32 @@ async function main() {
     // Seed Services
     const services = [
         {
-            title: "Systems Architecture",
-            description: "Designing scalable, high-availability backend infrastructures using PostgreSQL, Redis, and modern microservices patterns.",
+            title: "Modern Web App",
+            description: "Building high-performance, responsive web applications with SvelteKit and TypeScript, optimized for speed and SEO.",
             image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800",
-            features: ["Database Optimization", "API Design", "Cloud Infrastructure", "Security Audits"],
+            features: ["SEO Optimized", "Interactive UI", "Real-time updates"],
             order: 1
         },
         {
-            title: "Full Stack Development",
-            description: "Building end-to-end web applications with SvelteKit, TypeScript, and Prisma, ensuring seamless data flow and premium UI/UX.",
+            title: "SaaS Application",
+            description: "Scalable cloud-based software solutions with robust backend architectures and seamless user onboarding.",
             image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800",
-            features: ["Interactive UIs", "Real-time Systems", "E-commerce Integration", "Performance Tuning"],
+            features: ["User Auth", "Subscription logic", "API first"],
             order: 2
+        },
+        {
+            title: "Premium Portfolio",
+            description: "Curated digital experiences for creatives and professionals, featuring high-fidelity animations and bespoke design.",
+            image: "https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&q=80&w=800",
+            features: ["Motion Design", "Custom Layouts", "Brand-Centric"],
+            order: 3
+        },
+        {
+            title: "E-Commerce",
+            description: "Modern online shopping experiences with secure payments, inventory tracking, and high-conversion checkouts.",
+            image: "https://images.unsplash.com/photo-1551288049-bbbda536339a?auto=format&fit=crop&q=80&w=800",
+            features: ["Payment Integration", "Inventory System", "Fast Checkout"],
+            order: 4
         }
     ]
 
@@ -169,6 +235,42 @@ let doubled = $derived(count * 2);</code></pre>
                 id: p.title.toLowerCase().replace(/ /g, '-'),
                 ...p
             },
+        })
+    }
+
+    // Seed Testimonials
+    const testimonials = [
+        {
+            name: "Sarah Jenkins",
+            role: "CTO @ TechFlow",
+            text: "Moueen transformed our legacy dashboard into a high-performance Svelte app. The speed improvement was incredible.",
+            image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop",
+            rating: 5,
+            order: 1
+        },
+        {
+            name: "David Chen",
+            role: "Founder @ StartupX",
+            text: "A true full-stack engineer who understands both design and database architecture. Delivered ahead of schedule.",
+            image: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=200&auto=format&fit=crop",
+            rating: 5,
+            order: 2
+        },
+        {
+            name: "Elena Rodriguez",
+            role: "Product Manager",
+            text: "The attention to detail in the UI animations made our product feel incredibly premium. Highly recommended.",
+            image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=200&auto=format&fit=crop",
+            rating: 5,
+            order: 3
+        }
+    ]
+
+    for (const t of testimonials) {
+        await prisma.testimonial.upsert({
+            where: { id: t.name.toLowerCase().replace(/ /g, '-') },
+            update: t,
+            create: { id: t.name.toLowerCase().replace(/ /g, '-'), ...t }
         })
     }
 

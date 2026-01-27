@@ -5,38 +5,7 @@
 
     const titles = ["Latest Insights", "Digital Thoughts", "Tech Architecture"];
 
-    const posts = [
-        {
-            title: "Architecting the Future of SvelteKit",
-            excerpt:
-                "Exploring the next generation of web performance and developer experience with modern primitives like runes and advanced hydration strategies.",
-            date: "Jan 15, 2026",
-            readTime: "5 min read",
-            slug: "sveltekit-future",
-            category: "Development",
-            tags: ["SvelteKit", "Performance", "Web-Standards"],
-        },
-        {
-            title: "The Human Element in AI Design",
-            excerpt:
-                "How to build intelligent interfaces that feel personal, intuitive, and truly architected for people rather than just data points.",
-            date: "Jan 10, 2026",
-            readTime: "8 min read",
-            slug: "ai-design-human",
-            category: "AI & UI",
-            tags: ["AI", "UX", "Product-Design"],
-        },
-        {
-            title: "Scaling SaaS: From Zero to One",
-            excerpt:
-                "A technical deep dive into building robust architectures that grow with your user base seamlessly across different cloud environments.",
-            date: "Jan 05, 2026",
-            readTime: "12 min read",
-            slug: "scaling-saas",
-            category: "Architecture",
-            tags: ["Backend", "Cloud", "Scale"],
-        },
-    ];
+    let { posts = [] } = $props();
 </script>
 
 <section id="blog-preview" class="py-24 px-4 max-w-7xl mx-auto overflow-hidden">

@@ -1,4 +1,4 @@
-<script context="module">
+<script module>
     import { ArrowUpRight } from "lucide-svelte";
 </script>
 
@@ -26,7 +26,7 @@
     import Typewriter from "$lib/components/Typewriter.svelte";
 
     let { data } = $props();
-    const { profile, skills } = data;
+    const { profile, skills, specialties, headlineWords } = data;
 
     // Custom Particle Transition
     function particle(node: Element, { duration = 800 }) {
@@ -45,7 +45,7 @@
     }
 
     // Mouse Spotlight Effect
-    let cards: HTMLElement[] = [];
+    let cards: HTMLElement[] = $state([]);
 
     function handleMouseMove(e: MouseEvent) {
         cards.forEach((card) => {
@@ -59,21 +59,38 @@
         });
     }
 
-    /* Roles Animation Data */
-    const roles = [
-        {
-            title: profile?.authorRole || "Full Stack Engineer",
-            subtitle: "Building scalable systems",
-        },
-        { title: "Systems Architect", subtitle: "Architecting the future" },
-        { title: "Problem Solver", subtitle: "Optimizing for performance" },
-    ];
-    let currentRoleIndex = 0;
-    let currentStackIndex = 0;
+    /* Roles Animation Data (Reactive) */
+    const roles = $derived(
+        specialties.length > 0
+            ? specialties.map((s: any) => ({
+                  title: s.title,
+                  subtitle: s.subtitle || "Building scalable systems",
+              }))
+            : [
+                  {
+                      title: profile?.authorRole || "Full Stack Engineer",
+                      subtitle: "Building scalable systems",
+                  },
+                  {
+                      title: "Systems Architect",
+                      subtitle: "Architecting the future",
+                  },
+                  {
+                      title: "Problem Solver",
+                      subtitle: "Optimizing for performance",
+                  },
+              ],
+    );
+    let currentRoleIndex = $state(0);
+    let currentStackIndex = $state(0);
 
-    /* Focus Areas Data */
-    const focusAreas = ["Architect", "Systems", "Performance", "UI/UX"];
-    let currentFocusIndex = 0;
+    /* Focus Areas Data (Derived from Skills) */
+    const focusAreas = $derived(
+        skills.length > 0
+            ? skills.slice(0, 4).map((s: any) => s.name)
+            : ["Architect", "Systems", "Performance", "UI/UX"],
+    );
+    let currentFocusIndex = $state(0);
 
     /* 3D Particle Hand Data */
     let handParticles: Array<{
@@ -82,7 +99,7 @@
         r: number;
         opacity: number;
         delay: number;
-    }> = [];
+    }> = $state([]);
 
     function generateHandParticles() {
         const particles = [];
@@ -111,6 +128,12 @@
     }
     handParticles = generateHandParticles();
 
+    /* Experience Count-up logic */
+    let displayExperience = $state(0);
+    const targetExperience = $derived(
+        parseInt(profile?.experience?.split(" ")[0] || "5"),
+    );
+
     /* Real-time Clock Data */
     let currentTime = "";
 
@@ -124,28 +147,23 @@
         }).format(new Date());
     }
 
-    /* Testimonials Data & Typewriter Logic */
-    const testimonials = [
-        { quote: "Working with him was a game changer!", name: "@pranavnb" },
-        { quote: "We Increased our conversions by 200%", name: "@vijaynb" },
-        {
-            quote: "Absolutely mind-blowing attention to detail.",
-            name: "@sarah_des",
-        },
-        {
-            quote: "Best developer I've worked with in years.",
-            name: "@mike_builds",
-        },
-        {
-            quote: "Delivered way ahead of schedule. 10/10.",
-            name: "@alex_startups",
-        },
-    ];
+    /* Testimonials Data (Dynamic) */
+    const displayTestimonials = $derived(
+        data.testimonials?.length > 0
+            ? data.testimonials
+            : [
+                  {
+                      text: "Working with him was a game changer!",
+                      name: "@client",
+                  },
+                  { text: "Exceeded all expectations.", name: "@user" },
+              ],
+    );
 
-    let displayQuote1 = "";
-    let displayAuthor1 = "";
-    let displayQuote2 = "";
-    let displayAuthor2 = "";
+    let displayQuote1 = $state("");
+    let displayAuthor1 = $state("");
+    let displayQuote2 = $state("");
+    let displayAuthor2 = $state("");
 
     // Typewriter Effect Function
     function typeWriter(
@@ -166,64 +184,92 @@
         return interval;
     }
 
-    onMount(() => {
-        updateTime(); // Initial call
+    /* Animation Management */
+    $effect(() => {
+        // Clock
+        updateTime();
         const timeInterval = setInterval(updateTime, 1000);
 
-        // Roles Animation Loop (Every 4s)
+        // Experience Count-up (Reactive to target change)
+        displayExperience = 0; // Reset on change
+        const countInterval = setInterval(() => {
+            if (displayExperience < targetExperience) {
+                displayExperience++;
+            } else {
+                clearInterval(countInterval);
+            }
+        }, 100);
+
+        // Roles Loop
         const roleInterval = setInterval(() => {
-            currentRoleIndex = (currentRoleIndex + 1) % roles.length;
+            if (roles.length > 0) {
+                currentRoleIndex = (currentRoleIndex + 1) % roles.length;
+            }
         }, 4000);
 
-        // Stack Animation Loop (Every 2.5s)
+        // Stack Loop
         const stackInterval = setInterval(() => {
-            currentStackIndex = (currentStackIndex + 1) % stack.length;
+            if (skills.length > 0) {
+                currentStackIndex = (currentStackIndex + 1) % skills.length;
+            }
         }, 2500);
 
-        // Focus Animation Loop (Every 2s)
+        // Focus Loop
         const focusInterval = setInterval(() => {
-            currentFocusIndex = (currentFocusIndex + 1) % focusAreas.length;
+            if (focusAreas.length > 0) {
+                currentFocusIndex = (currentFocusIndex + 1) % focusAreas.length;
+            }
         }, 2000);
 
+        // Testimonials Logic
         let q1Index = 0;
         let q2Index = 1;
 
-        // Initial Set
-        displayQuote1 = testimonials[q1Index].quote;
-        displayAuthor1 = testimonials[q1Index].name;
-        displayQuote2 = testimonials[q2Index].quote;
-        displayAuthor2 = testimonials[q2Index].name;
+        // Reactive Initialization
+        const getQuote = (idx: number) => {
+            const t = displayTestimonials[idx];
+            return t?.text || t?.quote || "Excellent work!";
+        };
+        const getAuthor = (idx: number) =>
+            displayTestimonials[idx]?.name || "@client";
 
-        // Cycle Logic for Card 1 (Every 6s)
+        if (displayTestimonials.length > 0) {
+            displayQuote1 = getQuote(0);
+            displayAuthor1 = getAuthor(0);
+            if (displayTestimonials.length > 1) {
+                displayQuote2 = getQuote(1);
+                displayAuthor2 = getAuthor(1);
+            }
+        } else {
+            displayQuote1 = "Excellent work!";
+            displayAuthor1 = "@client";
+            displayQuote2 = "Highly recommended.";
+            displayAuthor2 = "@user";
+        }
+
         const timer1 = setInterval(() => {
-            q1Index = (q1Index + 1) % testimonials.length;
-            if (q1Index === q2Index)
-                q1Index = (q1Index + 1) % testimonials.length; // Avoid duplicate
-
-            // Clear and Type
-            displayAuthor1 = testimonials[q1Index].name;
-            typeWriter(
-                testimonials[q1Index].quote,
-                (str) => (displayQuote1 = str),
-            );
+            if (displayTestimonials.length > 1) {
+                q1Index = (q1Index + 1) % displayTestimonials.length;
+                if (q1Index === q2Index)
+                    q1Index = (q1Index + 1) % displayTestimonials.length;
+                displayAuthor1 = getAuthor(q1Index);
+                typeWriter(getQuote(q1Index), (str) => (displayQuote1 = str));
+            }
         }, 6000);
 
-        // Cycle Logic for Card 2 (Every 7s - Offset)
         const timer2 = setInterval(() => {
-            q2Index = (q2Index + 1) % testimonials.length;
-            if (q2Index === q1Index)
-                q2Index = (q2Index + 1) % testimonials.length; // Avoid duplicate
-
-            // Clear and Type
-            displayAuthor2 = testimonials[q2Index].name;
-            typeWriter(
-                testimonials[q2Index].quote,
-                (str) => (displayQuote2 = str),
-            );
+            if (displayTestimonials.length > 1) {
+                q2Index = (q2Index + 1) % displayTestimonials.length;
+                if (q2Index === q1Index)
+                    q2Index = (q2Index + 1) % displayTestimonials.length;
+                displayAuthor2 = getAuthor(q2Index);
+                typeWriter(getQuote(q2Index), (str) => (displayQuote2 = str));
+            }
         }, 7000);
 
         return () => {
             clearInterval(timeInterval);
+            clearInterval(countInterval);
             clearInterval(roleInterval);
             clearInterval(stackInterval);
             clearInterval(focusInterval);
@@ -233,8 +279,8 @@
     });
 
     /* Copy Email Functionality */
-    let copied = false;
-    const email = profile?.email || "contact@moueen.dev";
+    let copied = $state(false);
+    const email = $derived(profile?.email || "contact@moueen.dev");
 
     function copyEmail() {
         navigator.clipboard.writeText(email);
@@ -251,8 +297,7 @@
 
 <div
     class="min-h-screen pt-32 pb-24 px-4 bg-brand-black relative overflow-hidden"
-    on:mousemove={handleMouseMove}
-    role="region"
+    onmousemove={handleMouseMove}
     aria-label="About Page"
 >
     <!-- Background Accents -->
@@ -274,11 +319,13 @@
                     class="font-serif italic font-light tracking-tight bg-gradient-to-r from-white via-gray-400 to-white bg-clip-text text-transparent pb-4 inline-block"
                 >
                     <Typewriter
-                        words={[
-                            "Digital Worlds",
-                            "Future Systems",
-                            "Premium UX",
-                        ]}
+                        words={headlineWords.length > 0
+                            ? headlineWords.map((w: any) => w.text)
+                            : [
+                                  "Digital Worlds",
+                                  "Future Systems",
+                                  "Premium UX",
+                              ]}
                     />
                 </span>
             </h1>
@@ -496,7 +543,7 @@
                     <!-- Action Buttons (Side-by-Side Grid) -->
                     <div class="grid grid-cols-2 gap-3">
                         <button
-                            on:click={copyEmail}
+                            onclick={copyEmail}
                             class="flex items-center justify-center gap-3 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-all group/btn cursor-pointer"
                         >
                             {#if copied}
@@ -571,7 +618,7 @@
                         <h2
                             class="text-[180px] leading-[0.65] font-black text-white tracking-tighter relative z-10 flex items-start select-none"
                         >
-                            {profile?.experience?.split(" ")[0] || "5"}<span
+                            {displayExperience}<span
                                 class="text-white text-[100px] leading-none mt-4 ml-0"
                                 >+</span
                             >
@@ -656,11 +703,10 @@
                 </div>
             </div>
 
-            <!-- 4. Open Source (GitHub Style Graph + Stats Sidebar) -->
             <a
                 bind:this={cards[3]}
                 use:reveal={{ delay: 250 }}
-                href="https://github.com/Moueen-Togarvi"
+                href={profile?.github || "https://github.com/Moueen-Togarvi"}
                 target="_blank"
                 class="md:col-span-4 md:row-span-2 relative rounded-[32px] bg-brand-charcoal hover:bg-white/5 border border-white/5 p-8 flex flex-col md:flex-row justify-between overflow-hidden spotlight-card group cursor-pointer gap-6 transition-colors duration-300"
             >
@@ -688,7 +734,8 @@
                         <div class="flex items-center gap-2 mt-3">
                             <span
                                 class="text-xs text-gray-400 font-medium tracking-wide"
-                                >@Moueen-Togarvi</span
+                                >@{profile?.github?.split("/").pop() ||
+                                    "Moueen-Togarvi"}</span
                             >
                             <span class="text-[10px] text-gray-600">•</span>
                             <span class="text-[10px] text-gray-500"
