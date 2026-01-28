@@ -414,16 +414,16 @@
             >
                 <!-- Info Pills (Reference Style - Minimalist - Charcoal) -->
                 <div class="grid grid-cols-2 gap-3 mb-auto">
-                    <!-- Location -->
+                    <!-- Location (Pakistan Radar) -->
                     <div
-                        class="p-4 rounded-2xl bg-brand-charcoal border border-white/5 flex flex-col justify-between hover:bg-white/5 hover:border-white/10 transition-colors"
+                        class="p-4 rounded-2xl bg-brand-charcoal border border-white/5 flex flex-col justify-between hover:bg-white/5 hover:border-white/10 transition-colors relative overflow-hidden group/map"
                     >
                         <span
-                            class="text-[10px] text-gray-500 font-medium uppercase tracking-wider"
-                            >Based In</span
+                            class="text-[10px] text-gray-500 font-medium uppercase tracking-wider relative z-10"
+                            >HQ / Based In</span
                         >
                         <div
-                            class="flex items-center gap-2 text-sm text-white font-medium mt-2 relative"
+                            class="flex items-center gap-2 text-sm text-white font-medium mt-2 relative z-10"
                         >
                             <div class="relative">
                                 <MapPin
@@ -431,29 +431,13 @@
                                     class="text-white relative z-10"
                                 />
                             </div>
-                            {profile?.location || "Global"}
-                            <!-- Mini Waving Flag -->
-                            <svg
-                                class="w-5 h-3.5 ml-1 animate-flag-wave origin-left shadow-sm rounded-sm shrink-0"
-                                viewBox="0 0 60 40"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <rect width="60" height="40" fill="#115740" />
-                                <rect width="15" height="40" fill="white" />
-                                <path
-                                    d="M42.4 20.25C42.4 24.3921 39.0421 27.75 34.9 27.75C30.7579 27.75 27.4 24.3921 27.4 20.25C27.4 16.1079 30.7579 12.75 34.9 12.75C35.808 12.75 36.6773 12.9113 37.4851 13.2091C36.7216 12.4332 35.6669 11.9565 34.509 11.9565C31.5434 11.9565 29.1394 14.3605 29.1394 17.3261C29.1394 20.2917 31.5434 22.6957 34.509 22.6957C36.8354 22.6957 38.8082 21.2155 39.59 19.1417C40.6975 19.1417 41.6702 19.5539 42.4 20.25Z"
-                                    fill="white"
-                                />
-                                <path
-                                    d="M38.7493 16.29C38.7493 17.0628 38.1228 17.6893 37.35 17.6893C36.5772 17.6893 35.9507 17.0628 35.9507 16.29C35.9507 15.5173 36.5772 14.8908 37.35 14.8908C38.1228 14.8908 38.7493 15.5173 38.7493 16.29Z"
-                                    fill="white"
-                                />
-                                <path
-                                    d="M41.5 20L40.0305 20.8452L40.3807 19.2017L39.1394 18.083L40.8197 17.9109L41.5 16.375L42.1803 17.9109L43.8606 18.083L42.6193 19.2017L42.9695 20.8452L41.5 20Z"
-                                    fill="white"
-                                />
-                            </svg>
+                            {profile?.location || "Pakistan"}
+                            <!-- Mini Flag -->
+                            <img
+                                src="https://flagcdn.com/pk.svg"
+                                alt="Pakistan"
+                                class="w-4 h-3 ml-1 rounded-sm shadow-sm"
+                            />
                         </div>
                     </div>
 
@@ -799,21 +783,28 @@
                         {#each Array(53) as _, weekIndex}
                             <div class="flex flex-col gap-[3px]">
                                 {#each Array(7) as _, dayIndex}
+                                    {@const intensity =
+                                        Math.random() > 0.3
+                                            ? Math.ceil(Math.random() * 4)
+                                            : 0}
                                     <div
-                                        class="w-[10px] h-[10px] rounded-[2px] transition-all duration-500 hover:scale-125 hover:z-20"
-                                        style={`background-color: ${
-                                            Math.random() > 0.85
-                                                ? "#161b22" /* empty/dark */
-                                                : Math.random() > 0.6
-                                                  ? "#0e4429" /* level 1 */
-                                                  : Math.random() > 0.4
-                                                    ? "#006d32" /* level 2 */
-                                                    : Math.random() > 0.2
-                                                      ? "#26a641" /* level 3 */
-                                                      : "#39d353" /* level 4 */
-                                        }`}
-                                        title={`Contribution: ${Math.floor(Math.random() * 10)} commits`}
-                                    ></div>
+                                        class="w-[10px] h-[10px] rounded-[2px] transition-all duration-300 hover:scale-125 hover:z-10 relative group/cell"
+                                        style="
+                                            background-color: {intensity === 0
+                                            ? 'rgba(255,255,255,0.05)'
+                                            : `rgba(16, 185, 129, ${0.2 + intensity * 0.2})`};
+                                        "
+                                        title={`${intensity === 0 ? "No" : intensity * 3} contributions on ${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][dayIndex]}`}
+                                    >
+                                        <!-- Tooltip (hidden by default, visible on hover) -->
+                                        <div
+                                            class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 px-2 py-1 bg-black text-white text-[10px] whitespace-nowrap rounded pointer-events-none opacity-0 group-hover/cell:opacity-100 transition-opacity z-20 font-sans border border-white/10"
+                                        >
+                                            {intensity === 0
+                                                ? "No"
+                                                : intensity * 3} contributions
+                                        </div>
+                                    </div>
                                 {/each}
                             </div>
                         {/each}
