@@ -671,7 +671,7 @@
                         <span class="animate-pulse">|</span>
                     </p>
                     <p class="text-emerald-500 text-sm text-right">
-                        {displayAuthor1}
+                        @{displayAuthor1}
                     </p>
 
                     <!-- Decorative Cursor -->
@@ -699,7 +699,7 @@
                         <span class="animate-pulse">|</span>
                     </p>
                     <p class="text-emerald-500 text-sm text-right">
-                        {displayAuthor2}
+                        @{displayAuthor2}
                     </p>
 
                     <!-- Decorative Cursor -->

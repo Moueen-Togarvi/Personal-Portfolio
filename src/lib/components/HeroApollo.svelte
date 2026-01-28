@@ -7,6 +7,45 @@
 
     let { profile = null, skills = [], heroPhrases = [] } = $props();
 
+    // Source Peek Typewriter Logic
+    const fullCode = `<script>
+  let { profile = null } = $props();
+  let sourcePeek = $state(false);
+  
+  // Kinetic Logic Initialization...
+  // 3D Matrix Rendering Buffer...
+<\/script>
+
+<section class="max-w-7xl mx-auto px-6">
+  <div class="grid grid-cols-12 gap-8">
+    <div class="col-span-8">
+      <h1 class="text-9xl font-black italic tracking-tighter">
+        CODE IS <span class="emerald">ART</span>
+      </h1>
+    </div>
+  </div>
+</section>
+
+/* CSS Post-Processing Layer */
+.emerald { color: #10b981; filter: drop-shadow(0 0 10px #10b981); }`;
+
+    let peekText = $state("");
+
+    $effect(() => {
+        if (uiState.sourcePeekActive) {
+            peekText = "";
+            let i = 0;
+            const interval = setInterval(() => {
+                peekText += fullCode.charAt(i);
+                i++;
+                if (i >= fullCode.length) clearInterval(interval);
+            }, 5); // Fast typing speed
+            return () => clearInterval(interval);
+        } else {
+            peekText = "";
+        }
+    });
+
     // Main Headline Typewriter (Spelling Animation)
     const phrases = $derived(
         heroPhrases.length > 0
@@ -116,46 +155,32 @@
     <!-- 4. Minimalist Meta-Framing -->
     <div class="absolute inset-0 pointer-events-none z-0 hidden lg:block">
         <div
-            class="absolute left-8 top-1/2 -translate-y-1/2 rotate-180 [writing-mode:vertical-lr] text-[10px] font-mono text-emerald-400/40 tracking-[0.5em] uppercase"
+            class="absolute left-8 top-1/2 -translate-y-1/2 rotate-180 [writing-mode:vertical-lr] text-[10px] font-mono text-emerald-300/20 tracking-[0.5em] uppercase"
         >
             &lt;moueen.dev /&gt;
         </div>
         <div
-            class="absolute right-8 top-1/2 -translate-y-1/2 [writing-mode:vertical-lr] text-[10px] font-mono text-emerald-400/40 tracking-[0.5em] uppercase"
+            class="absolute right-8 top-1/2 -translate-y-1/2 [writing-mode:vertical-lr] text-[10px] font-mono text-emerald-300/20 tracking-[0.5em] uppercase"
         >
             [SYS_ACTIVE: 2024]
         </div>
     </div>
 
-    <!-- 8. Source Peek Overlay (The "Code" Background) -->
+    <!-- 8. Source Peek Overlay (The "Code" Background) with Typewriter Effect -->
     {#if uiState.sourcePeekActive}
         <div
             transition:fade={{ duration: 400 }}
-            class="absolute inset-0 z-0 pointer-events-none overflow-hidden p-12 select-none opacity-20"
+            class="absolute inset-0 z-0 pointer-events-none overflow-hidden p-12 select-none opacity-40 bg-black/80 backdrop-blur-sm"
         >
-            <pre
-                class="text-[10px] md:text-sm font-mono text-emerald-500 leading-relaxed whitespace-pre-wrap">
-{`<script>
-  let { profile = null } = $props();
-  let sourcePeek = $state(false);
-  
-  // Kinetic Logic Initialization...
-  // 3D Matrix Rendering Buffer...
-</script>
-
-<section class="max-w-7xl mx-auto px-6">
-  <div class="grid grid-cols-12 gap-8">
-    <div class="col-span-8">
-      <h1 class="text-9xl font-black italic tracking-tighter">
-        CODE IS <span class="emerald">ART</span>
-      </h1>
-    </div>
-  </div>
-</section>
-
-/* CSS Post-Processing Layer */
-.emerald { color: #10b981; filter: drop-shadow(0 0 10px #10b981); }`}
-            </pre>
+            <!-- Typewriter Logic -->
+            {#key uiState.sourcePeekActive}
+                <div class="h-full w-full overflow-hidden">
+                    <pre
+                        class="text-[10px] md:text-sm font-mono text-emerald-500 leading-relaxed whitespace-pre-wrap">{peekText}<span
+                            class="animate-pulse inline-block w-2 h-4 bg-emerald-500 ml-1 align-middle"
+                        ></span></pre>
+                </div>
+            {/key}
         </div>
     {/if}
 
@@ -184,6 +209,7 @@
                         class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700 grayscale"
                     />
                 </div>
+
                 <!-- Inner Shadow/Glow -->
                 <div
                     class="absolute inset-0 rounded-full shadow-[inset_0_0_40px_rgba(0,0,0,0.8)]"
@@ -404,5 +430,16 @@
         stroke-dashoffset: 350;
         animation: sig-reveal 3s ease-in-out forwards;
         animation-delay: 1s;
+    }
+    .animate-spin-slow {
+        animation: spin 20s linear infinite;
+    }
+    @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
     }
 </style>

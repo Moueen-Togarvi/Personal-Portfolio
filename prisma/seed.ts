@@ -13,7 +13,7 @@ async function main() {
         email: "moueenuddintogarvi41@gmail.com",
         resume: "/resume.pdf",
         github: "https://github.com/Moueen-Togarvi",
-        linkedin: "www.linkedin.com/in/moueen-togarvi-1b717a37b",
+        linkedin: "https://linkedin.com/in/moueen-togarvi-1b717a37b",
         twitter: "https://x.com/Moueen_togarvi",
         location: "Pakistan",
         timezone: "Asia/Karachi"
