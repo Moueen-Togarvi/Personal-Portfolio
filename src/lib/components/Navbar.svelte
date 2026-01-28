@@ -72,10 +72,21 @@
   );
   let roleIndex = $state(0);
 
+  // Optimized scroll handler with debouncing
+  let ticking = false;
+
+  function handleScroll() {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        isScrolled = window.scrollY > 50;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+
   onMount(() => {
-    const handleScroll = () => {
-      isScrolled = window.scrollY > 20;
-    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     // Command Palette Keyboard Trigger
     const handleKeyDown = (e: KeyboardEvent) => {

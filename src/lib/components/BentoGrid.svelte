@@ -498,6 +498,7 @@
                                                     src={skills[
                                                         currentStackIndex
                                                     ].icon}
+                                                    loading="lazy"
                                                     class={`w-6 h-6 object-contain ${skills[currentStackIndex].invertIcon ? "invert brightness-0" : ""}`}
                                                     alt={skills[
                                                         currentStackIndex
@@ -734,6 +735,7 @@
                     <div class="flex items-center gap-2">
                         <img
                             src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+                            loading="lazy"
                             class="w-5 h-5 invert opacity-90"
                             alt="GitHub"
                         />

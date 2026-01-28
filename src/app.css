@@ -53,3 +53,28 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
+
+/* Performance Optimizations */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* GPU Acceleration for animations */
+@media (prefers-reduced-motion: no-preference) {
+
+  .animate-bounce,
+  .animate-pulse,
+  .animate-spin,
+  [class*="animate-"] {
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+}
+
+/* Optimize backdrop-blur for better performance */
+[class*="backdrop-blur"] {
+  will-change: backdrop-filter;
+  transform: translateZ(0);
+}

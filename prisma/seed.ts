@@ -12,9 +12,9 @@ async function main() {
         experience: "2+ Years",
         email: "moueenuddintogarvi41@gmail.com",
         resume: "/resume.pdf",
-        github: "https://github.com/moueen",
+        github: "https://github.com/Moueen-Togarvi",
         linkedin: "www.linkedin.com/in/moueen-togarvi-1b717a37b",
-        twitter: "https://x.com/moueentogarvi",
+        twitter: "https://x.com/Moueen_togarvi",
         location: "Pakistan",
         timezone: "Asia/Karachi"
     }
@@ -65,7 +65,7 @@ async function main() {
 
     // Seed Service Phrases (for Services section typewriter)
     const servicePhrases = [
-        "Full Stack Development",
+        "Full Stack Dev",
         "Scalable Systems",
         "Premium Web Apps",
         "Systems Architecture",

@@ -180,6 +180,7 @@
                     <img
                         src="/profile-bw.jpg"
                         alt={profile?.name || "Moueen Togarvi"}
+                        loading="lazy"
                         class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700 grayscale"
                     />
                 </div>
@@ -206,6 +207,7 @@
                                 <img
                                     src={tech.icon}
                                     alt={tech.name}
+                                    loading="lazy"
                                     class={`w-7 h-7 object-contain transition-opacity ${tech.invertIcon ? "invert brightness-0" : ""}`}
                                 />
                             {:else}
@@ -258,19 +260,8 @@
                 </h2>
             </div>
 
-            <!-- Handwritten Signature (Personal Touch) -->
-            <div
-                class="mt-8 mb-2 relative z-10 select-none pointer-events-none"
-            >
-                <span
-                    class="text-6xl md:text-7xl text-emerald-400 font-['Mr_De_Haviland'] drop-shadow-[0_0_15px_rgba(52,211,153,0.3)] opacity-90 block -rotate-3"
-                >
-                    Moueen
-                </span>
-            </div>
-
             <!-- Open to Work Badge (Glassy Neon Fusion) -->
-            <div class="relative group cursor-default z-10">
+            <div class="mt-12 relative group cursor-default z-10">
                 <!-- Neon Glow Background/Ring Effect -->
                 <div
                     class="absolute -inset-[1px] rounded-full bg-green-500/30 blur-md group-hover:bg-green-500/50 transition-all duration-500"
