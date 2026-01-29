@@ -44,6 +44,7 @@
         { name: "Custom Code", icon: Code },
         { name: "SEO", icon: Search },
     ];
+    let hoveredIndex = $state(null);
 </script>
 
 <!-- Svelte 5 Snippets for dynamic icons -->
@@ -119,11 +120,14 @@
     <!-- Main Bento Grid -->
     <div
         class="grid grid-cols-1 md:grid-cols-12 gap-3 auto-rows-[340px] grid-flow-dense"
+        onmouseleave={() => (hoveredIndex = null)}
     >
         {#each services as service, i}
             {@const isShort = i % 4 === 1 || i % 4 === 2}
+            <!-- svelte-ignore a11y_no_static_element_interactions -->
             <div
                 use:reveal={{ delay: i * 100 }}
+                onmouseenter={() => (hoveredIndex = i)}
                 class={`${
                     i % 4 === 0
                         ? "md:col-span-7 md:row-span-2"
@@ -132,10 +136,29 @@
                           : i % 4 === 2
                             ? "md:col-span-7 md:row-span-1"
                             : "md:col-span-5 md:row-span-2"
-                } relative rounded-[32px] bg-brand-charcoal border border-white/5 p-6 flex flex-col group overflow-hidden spotlight-card`}
+                } relative rounded-[32px] bg-brand-charcoal overflow-hidden group spotlight-card transition-all duration-700 ease-out border border-white/5
+                ${
+                    hoveredIndex !== null && hoveredIndex !== i
+                        ? "opacity-30 scale-[0.98] blur-[2px] grayscale-[0.8]"
+                        : "opacity-100 scale-100 hover:border-emerald-500/50 hover:shadow-2xl hover:shadow-emerald-900/20"
+                }`}
             >
-                <div class="spotlight-overlay"></div>
-                <div class="relative z-10 mb-4">
+                <!-- Holographic Border Effect -->
+                <div
+                    class="absolute inset-0 opacity-100 transition-opacity duration-500 pointer-events-none z-0"
+                >
+                    <div
+                        class="absolute inset-[-100%] bg-[conic-gradient(from_90deg_at_50%_50%,#00000000_50%,#34d399_100%)] animate-spin-slow"
+                    ></div>
+                </div>
+                <!-- Inner Mask to create border width -->
+                <div
+                    class="absolute inset-[1px] rounded-[31px] bg-brand-charcoal z-0"
+                ></div>
+
+                <div class="spotlight-overlay z-10"></div>
+
+                <div class="relative z-10 mb-4 p-6">
                     <div class="flex items-center gap-3 mb-2">
                         {@render DynamicIcon(service.title)}
                         <h3 class="text-xl font-bold text-white tracking-tight">
@@ -151,8 +174,8 @@
                     {/if}
 
                     {#if service.features?.length}
-                        <ul class="mt-3 flex flex-wrap gap-1.5">
-                            {#each service.features.slice(0, isShort ? 2 : 4) as feature}
+                        <ul class="mt-3 flex flex-wrap gap-1.5 overflow-hidden">
+                            {#each service.features.slice(0, isShort ? 2 : 4) as feature, j}
                                 <li
                                     class="text-[9px] uppercase tracking-widest text-emerald-500/80 border border-emerald-500/20 px-2 py-0.5 rounded-full bg-emerald-500/5"
                                 >
@@ -165,7 +188,7 @@
 
                 <!-- Expanded Preview Window -->
                 <div
-                    class="flex-grow relative rounded-[24px] border border-white/5 overflow-hidden bg-black/40 mt-auto min-h-[140px]"
+                    class="flex-grow relative rounded-b-[24px] border-t border-white/5 overflow-hidden bg-black/40 mt-auto min-h-[140px] z-10 mx-[1px] mb-[1px]"
                 >
                     <div
                         class={`${i % 2 === 0 ? "animate-marquee-vertical" : "animate-marquee-vertical-reverse"} flex flex-col gap-0 h-[200%] w-full`}
@@ -188,7 +211,7 @@
 
                 <!-- Decorative Arrow (Matching User Photo) -->
                 <div
-                    class="absolute bottom-8 left-8 w-10 h-10 rounded-full border border-white/10 bg-black/40 backdrop-blur-md flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all z-20 shadow-xl"
+                    class="absolute bottom-8 left-8 w-10 h-10 rounded-full border border-white/10 bg-black/40 backdrop-blur-md flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-black transition-all duration-300 z-20 shadow-xl"
                 >
                     <ArrowUpRight size={18} />
                 </div>
@@ -217,10 +240,17 @@
             >
                 {#each [...footerServices, ...footerServices] as service}
                     <div
-                        class="px-6 py-3.5 rounded-full bg-[#1c1c1c] border border-white/10 text-xs text-white font-bold flex items-center gap-3 hover:bg-[#252525] transition-all cursor-default shadow-lg shadow-black/20"
+                        class="group/pill px-6 py-3.5 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 text-xs font-bold flex items-center gap-3 hover:bg-white/10 hover:border-emerald-500/30 hover:scale-105 hover:shadow-[0_0_15px_rgba(16,185,129,0.2)] transition-all duration-300 cursor-default"
                     >
-                        {@render MarqueeIcon(service.icon)}
-                        {service.name}
+                        <div
+                            class="text-gray-400 group-hover/pill:text-emerald-400 transition-colors"
+                        >
+                            {@render MarqueeIcon(service.icon)}
+                        </div>
+                        <span
+                            class="text-gray-300 group-hover/pill:text-white transition-colors tracking-wide"
+                            >{service.name}</span
+                        >
                     </div>
                 {/each}
             </div>
@@ -233,10 +263,17 @@
             >
                 {#each [...footerServices.reverse(), ...footerServices] as service}
                     <div
-                        class="px-6 py-3.5 rounded-full bg-[#1c1c1c] border border-white/10 text-xs text-white font-bold flex items-center gap-3 hover:bg-[#252525] transition-all cursor-default shadow-lg shadow-black/20"
+                        class="group/pill px-6 py-3.5 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 text-xs font-bold flex items-center gap-3 hover:bg-white/10 hover:border-emerald-500/30 hover:scale-105 hover:shadow-[0_0_15px_rgba(16,185,129,0.2)] transition-all duration-300 cursor-default"
                     >
-                        {@render MarqueeIcon(service.icon)}
-                        {service.name}
+                        <div
+                            class="text-gray-400 group-hover/pill:text-emerald-400 transition-colors"
+                        >
+                            {@render MarqueeIcon(service.icon)}
+                        </div>
+                        <span
+                            class="text-gray-300 group-hover/pill:text-white transition-colors tracking-wide"
+                            >{service.name}</span
+                        >
                     </div>
                 {/each}
             </div>

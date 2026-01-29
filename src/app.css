@@ -181,3 +181,7 @@ body {
 .animate-flag-wave {
   animation: flag-wave 3s ease-in-out infinite;
 }
+
+.animate-spin-slow {
+  animation: spin 4s linear infinite;
+}
