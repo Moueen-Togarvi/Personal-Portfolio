@@ -1,28 +1,21 @@
 <script lang="ts">
-    import {
-        Terminal,
-        CornerDownLeft,
-        Maximize2,
-        Minimize2,
-    } from "lucide-svelte";
-    import { onMount, tick } from "svelte";
+    import { Activity, HelpCircle, Keyboard } from "lucide-svelte";
+    import { tick } from "svelte";
 
     let { experiences = [] } = $props();
 
     let command = $state("");
     let inputElement: HTMLInputElement;
     let history = $state([
-        { type: "output", content: "Welcome to CV_OS v2.0" },
+        { type: "output", content: "CV_OS BOOT SEQUENCE COMPLETE..." },
         {
             type: "output",
-            content: "Type 'help' for commands or 'ls' to see roles.",
+            content: "Welcome, user. Type 'help' to begin.",
         },
     ]);
-    let isMaximized = $state(false);
-
-    // Auto-scroll to bottom of logs
     let logsContainer: HTMLElement;
     let isTyping = $state(false);
+    let isInputFocused = $state(false);
 
     $effect(() => {
         if (history && logsContainer) {
@@ -47,7 +40,6 @@
         let currentText = "";
         const lines = text.split("\n");
 
-        // Add an empty output entry that we'll update
         const entryIndex = history.length;
         history = [...history, { type: "output", content: "" }];
 
@@ -55,7 +47,7 @@
             for (let i = 0; i < line.length; i++) {
                 currentText += line[i];
                 history[entryIndex].content = currentText;
-                await new Promise((r) => setTimeout(r, 2)); // Very fast typing
+                await new Promise((r) => setTimeout(r, 2));
             }
             currentText += "\n";
             history[entryIndex].content = currentText;
@@ -81,18 +73,18 @@
         switch (mainCmd) {
             case "help":
                 response =
-                    "Available commands:\n  ls        - List experience files\n  cat [id]  - Read experience details\n  whoami    - Display current user\n  clear     - Clear terminal\n  contact   - Get contact info\n  exit      - Close terminal";
+                    "SYSTEM_COMMANDS:\n  ls        - Directory of experience\n  cat [id]  - Read file data\n  whoami    - Access profile\n  clear     - Wipe console\n  contact   - Signal comms\n  exit      - Terminate session";
                 break;
             case "ls":
                 if (experiences && experiences.length > 0) {
                     response = experiences
                         .map(
                             (e, i) =>
-                                `[FILE]  exp_${i + 1}.md   - ${e.company}`,
+                                `[0${i + 1}]  EXP_${i + 1}.LOG --- ${e.company}`,
                         )
                         .join("\n");
                 } else {
-                    response = "No experience files found on this system.";
+                    response = "No data logs found.";
                 }
                 break;
             case "clear":
@@ -100,173 +92,280 @@
                 command = "";
                 return;
             case "whoami":
-                response = "guest@moueen.dev - Full Stack Explorer";
+                response = "M_TOGARVI // AUTH_LEVEL: MASTER_ARCHITECT";
                 break;
             case "contact":
                 response =
-                    "Email: contact@moueen.dev\nGitHub: github.com/Moueen-Togarvi\nLinkedIn: linkedin.com/in/moueentogarvi";
+                    "DISPATCHING COMMS:\nEmail: contact@moueen.dev\nGitHub: /Moueen-Togarvi\nLinkedIn: /in/moueentogarvi";
                 break;
             case "cat":
                 if (args[1]) {
-                    const id = parseInt(args[1].replace("exp_", "")) - 1;
+                    const id =
+                        parseInt(
+                            args[1].replace("exp_", "").replace("EXP_", ""),
+                        ) - 1;
                     const exp = experiences[id];
                     if (exp) {
                         const skills = exp.skills || exp.tech || [];
                         response = `
-# ${exp.role} @ ${exp.company}
-PERIOD: ${exp.period}
-TECH:   ${skills.join(", ")}
-----------------------------------------
-${exp.description || "No description loaded."}`;
+>> DATA_LOAD [${exp.company}]
+>> ROLE: ${exp.role}
+>> PERIOD: ${exp.period}
+>> TOOLS: ${skills.join(", ")}
+>> -------------------------------------
+${exp.description || "NO_DESC_AVAIL"}`;
                     } else {
-                        response = `Error: Experience '${args[1]}' not found. Try 'ls'.`;
+                        response = `FAIL: Log '${args[1]}' restricted or not found.`;
                     }
                 } else {
-                    response = "Usage: cat exp_[number]  (e.g., cat exp_1)";
+                    response = "Usage: cat EXP_[NUMBER]";
                 }
                 break;
-            case "exit":
-                response = "Connection closed. (Not really, just reload!)";
-                break;
             default:
-                response = `Command not found: ${mainCmd}. Type 'help' for assistance.`;
+                response = `ERROR: '${mainCmd}' NOT_RECOGNIZED.`;
         }
 
         command = "";
         try {
             if (response) {
                 await typeOutput(response);
-            } else if (mainCmd !== "clear") {
-                await typeOutput(
-                    `Command '${mainCmd}' completed with no output.`,
-                );
             }
         } catch (err) {
-            console.error("Terminal Error:", err);
             isTyping = false;
         }
     }
 
     function focusInput() {
         inputElement?.focus();
+        isInputFocused = true;
     }
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events -->
-<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
-    class="w-full h-full bg-[#050505] flex flex-col overflow-hidden font-mono text-[11px] md:text-xs relative group selection:bg-emerald-500/30 selection:text-white"
-    class:rounded-[24px]={!isMaximized}
-    class:fixed={isMaximized}
-    class:inset-0={isMaximized}
-    class:z-50={isMaximized}
-    onclick={focusInput}
+    class="flex flex-col gap-6 h-full font-mono text-xs overflow-visible pt-10"
 >
-    <!-- Header -->
-    <div
-        class="flex items-center justify-between px-4 py-2 bg-[#0a0a0a] border-b border-white/5 select-none"
-    >
-        <div class="flex items-center gap-3">
-            <div class="flex gap-1.5">
-                <div
-                    class="w-2.5 h-2.5 rounded-full bg-red-500/40 border border-red-500/20"
-                ></div>
-                <div
-                    class="w-2.5 h-2.5 rounded-full bg-yellow-500/40 border border-yellow-500/20"
-                ></div>
-                <div
-                    class="w-2.5 h-2.5 rounded-full bg-green-500/40 border border-green-500/20"
-                ></div>
-            </div>
+    <!-- 1. Minimalistic Input Card with Hint -->
+    <div class="relative group">
+        {#if !isInputFocused && !command}
             <div
-                class="flex items-center gap-2 text-[10px] text-gray-500 font-bold tracking-tight"
+                class="absolute -top-12 left-1/2 -translate-x-1/2 z-50 pointer-events-none animate-[float_3s_infinite_ease-in-out]"
             >
-                <Terminal size={12} class="text-emerald-500/50" />
-                <span>TERMINAL_OS_v2.0</span>
-            </div>
-        </div>
-        <div class="flex items-center gap-4">
-            <span
-                class="text-[10px] text-emerald-500/30 animate-pulse font-bold"
-                >● SYSTEM_LIVE</span
-            >
-            <button
-                class="text-gray-500 hover:text-white transition-colors p-1"
-                onclick={(e) => {
-                    e.stopPropagation();
-                    isMaximized = !isMaximized;
-                }}
-            >
-                {#if isMaximized}
-                    <Minimize2 size={14} />
-                {:else}
-                    <Maximize2 size={14} />
-                {/if}
-            </button>
-        </div>
-    </div>
-
-    <!-- Terminal Content -->
-    <div
-        bind:this={logsContainer}
-        class="flex-1 p-5 overflow-y-auto space-y-3 scrollbar-hide text-gray-300"
-    >
-        {#each history as log}
-            {#if log.type === "input"}
-                <div class="flex gap-2 items-start">
-                    <span class="text-emerald-500 font-bold"
-                        >guest@portfolio:~$</span
-                    >
-                    <span class="text-white break-all">{log.content}</span>
-                </div>
-            {:else}
                 <div
-                    class="whitespace-pre-wrap text-emerald-400/90 leading-relaxed pl-2 border-l border-emerald-500/10"
+                    class="bg-emerald-500/10 backdrop-blur-md border border-emerald-500/30 rounded-full px-4 py-1.5 text-[10px] text-emerald-500 font-black tracking-widest whitespace-nowrap shadow-[0_0_20px_rgba(16,185,129,0.2)]"
                 >
-                    {log.content}
-                </div>
-            {/if}
-        {/each}
-
-        <!-- Active Input Line -->
-        {#if !isTyping}
-            <div class="flex gap-2 items-center">
-                <span class="text-emerald-500 font-bold"
-                    >guest@portfolio:~$</span
-                >
-                <div class="relative flex-1">
-                    <input
-                        bind:this={inputElement}
-                        bind:value={command}
-                        onkeydown={handleKeyDown}
-                        type="text"
-                        class="w-full bg-transparent border-none outline-none text-white placeholder-emerald-900/50 p-0 focus:ring-0"
-                        autocomplete="off"
-                        spellcheck="false"
-                        placeholder="..."
-                    />
+                    REVEAL_MY_JOURNEY_>>
+                    <div
+                        class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#0a0a0a] border-r border-b border-emerald-500/30 rotate-45"
+                    ></div>
                 </div>
             </div>
         {/if}
+
+        <!-- svelte-ignore a11y_click_events_have_key_events -->
+        <!-- svelte-ignore a11y_no_static_element_interactions -->
+        <div
+            class="bg-[#0a0a0a] border border-white/5 rounded-2xl p-4 flex items-center gap-4 transition-all duration-300 hover:border-emerald-500/20 shadow-xl cursor-text relative overflow-hidden"
+            onclick={focusInput}
+        >
+            <div
+                class="flex items-center gap-2 px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/20 text-[10px] text-emerald-500 font-bold tracking-tighter uppercase relative z-10"
+            >
+                <Keyboard size={12} class="animate-pulse" />
+                <span>COMMAND_INPUT</span>
+            </div>
+
+            <div class="flex-1 flex items-center gap-2 relative">
+                <span class="text-emerald-500 font-bold">$</span>
+                <input
+                    bind:this={inputElement}
+                    bind:value={command}
+                    onkeydown={handleKeyDown}
+                    onfocus={() => (isInputFocused = true)}
+                    onblur={() => (isInputFocused = false)}
+                    type="text"
+                    class="w-full bg-transparent border-none outline-none text-white placeholder-emerald-900/30 p-0 focus:ring-0 relative z-10"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="CLICK_TO_INTERACT..."
+                />
+
+                {#if !isInputFocused && !command}
+                    <!-- Animated Connection Line for Input Hint -->
+                    <svg
+                        class="absolute -top-10 left-10 w-20 h-10 pointer-events-none overflow-visible"
+                    >
+                        <path
+                            d="M 40 0 L 10 30"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            class="text-emerald-500/40 animate-[draw_2s_infinite]"
+                            stroke-dasharray="4 4"
+                        />
+                    </svg>
+                {/if}
+            </div>
+
+            <div
+                class="hidden md:flex items-center gap-3 text-[10px] text-gray-600 font-bold relative z-10"
+            >
+                <span class="animate-pulse flex items-center gap-1">
+                    <Activity size={10} /> LIVE_SYNC
+                </span>
+                <span class="text-emerald-500/40">●</span>
+            </div>
+
+            <div
+                class="absolute inset-0 bg-emerald-500/5 opacity-0 group-focus-within:opacity-100 transition-opacity duration-500 pointer-events-none"
+            ></div>
+        </div>
     </div>
 
-    <!-- Scanline Overlay -->
+    <!-- 2. Detailed Output Card with Help Hint -->
     <div
-        class="absolute inset-0 pointer-events-none z-20 opacity-[0.03] overflow-hidden"
+        class="flex-1 bg-[#050505] border border-white/5 rounded-[32px] overflow-hidden relative flex flex-col shadow-2xl group/output"
     >
+        <!-- Decoration -->
         <div
-            class="w-full h-full bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_2px,3px_100%]"
+            class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent"
+        ></div>
+
+        <div
+            class="flex items-center justify-between px-6 py-3 bg-[#080808] border-b border-white/5"
+        >
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]"
+                ></div>
+                <span
+                    class="text-[10px] text-gray-500 font-black uppercase tracking-widest"
+                    >Console_Output</span
+                >
+            </div>
+            <div
+                class="flex gap-1.5 opacity-30 group-hover/output:opacity-100 transition-opacity"
+            >
+                <div class="w-1.5 h-1.5 rounded-full bg-white/10"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-white/10"></div>
+            </div>
+        </div>
+
+        <div
+            bind:this={logsContainer}
+            class="flex-1 p-6 overflow-y-auto space-y-4 scrollbar-hide relative"
+        >
+            {#each history as log}
+                {#if log.type === "input"}
+                    <div class="flex gap-3 items-start opacity-50">
+                        <span class="text-emerald-500 font-bold">»</span>
+                        <span class="text-gray-400 break-all"
+                            >{log.content}</span
+                        >
+                    </div>
+                {:else}
+                    <div
+                        class="whitespace-pre-wrap text-emerald-400/90 leading-relaxed pl-4 border-l-2 border-emerald-500/20"
+                    >
+                        {log.content}
+                    </div>
+                {/if}
+            {/each}
+
+            {#if isTyping}
+                <div class="w-2 h-4 bg-emerald-500 animate-pulse ml-4"></div>
+            {/if}
+
+            <!-- Persistent Help Guide Overlay with Hint -->
+            <div
+                class="sticky bottom-0 right-0 pointer-events-none mt-8 flex flex-col items-end gap-3 pr-2 pb-2"
+            >
+                {#if !isInputFocused && !command && history.length < 5}
+                    <div class="relative">
+                        <!-- Animated Connection Line for Help Hint -->
+                        <svg
+                            class="absolute -top-6 right-10 w-10 h-10 pointer-events-none overflow-visible"
+                        >
+                            <path
+                                d="M 0 0 Q 20 10 20 30"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                class="text-emerald-500/40 animate-[draw_2s_infinite]"
+                                stroke-dasharray="4 4"
+                            />
+                        </svg>
+
+                        <div class="animate-[float_2.5s_infinite_ease-in-out]">
+                            <div
+                                class="bg-emerald-500/10 backdrop-blur-md border border-emerald-500/30 rounded-lg px-3 py-1 text-[9px] text-emerald-500/80 font-bold shadow-xl border-dashed"
+                            >
+                                SYSTEM_GUIDE_>>
+                            </div>
+                        </div>
+                    </div>
+                {/if}
+
+                <div
+                    class="bg-black/95 backdrop-blur-md border border-emerald-500/30 rounded-lg p-3 text-[9px] text-emerald-500/70 uppercase tracking-widest flex flex-col gap-2 shadow-[0_0_20px_rgba(16,185,129,0.15)] relative overflow-hidden group/guide"
+                >
+                    <div
+                        class="absolute inset-0 bg-emerald-500/5 animate-[pulse-glow_4s_infinite] pointer-events-none"
+                    ></div>
+
+                    <div
+                        class="flex items-center gap-2 border-b border-emerald-500/10 pb-1.5 mb-0.5 relative z-10"
+                    >
+                        <div class="relative">
+                            <HelpCircle
+                                size={12}
+                                class="text-emerald-500 animate-[bounce-subtle_2s_infinite]"
+                            />
+                            <div
+                                class="absolute inset-x-0 bottom-0 h-[2px] bg-emerald-500/30 blur-[2px]"
+                            ></div>
+                        </div>
+                        <span
+                            class="font-black text-emerald-500/90 tracking-tighter"
+                            >Command_Index</span
+                        >
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-x-4 gap-y-1 relative z-10">
+                        <div class="flex justify-between gap-1.5">
+                            <span class="text-emerald-400 font-bold">ls</span>
+                            <span class="text-gray-600">list</span>
+                        </div>
+                        <div class="flex justify-between gap-1.5">
+                            <span class="text-emerald-400 font-bold">cat</span>
+                            <span class="text-gray-600">view</span>
+                        </div>
+                        <div class="flex justify-between gap-1.5">
+                            <span class="text-emerald-400 font-bold">clear</span
+                            >
+                            <span class="text-gray-600">reset</span>
+                        </div>
+                        <div class="flex justify-between gap-1.5">
+                            <span class="text-emerald-400 font-bold"
+                                >whoami</span
+                            >
+                            <span class="text-gray-600">user</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scanline & CRT Effect -->
+        <div
+            class="absolute inset-0 pointer-events-none z-10 opacity-[0.05] bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_2px,3px_100%]"
+        ></div>
+        <div
+            class="absolute inset-0 pointer-events-none z-10 bg-emerald-500/5 animate-terminal-flicker"
         ></div>
     </div>
-
-    <!-- CRT Flicker -->
-    <div
-        class="absolute inset-0 pointer-events-none z-20 bg-emerald-500/5 animate-terminal-flicker pointer-events-none"
-    ></div>
 </div>
 
 <style>
-    /* Hide scrollbar */
     .scrollbar-hide::-webkit-scrollbar {
         display: none;
     }
@@ -282,9 +381,6 @@ ${exp.description || "No description loaded."}`;
         5% {
             opacity: 0.02;
         }
-        10% {
-            opacity: 0.01;
-        }
         15% {
             opacity: 0.03;
         }
@@ -299,6 +395,65 @@ ${exp.description || "No description loaded."}`;
         animation: terminal-flicker 0.15s infinite;
     }
 
+    @keyframes bounce-subtle {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-3px);
+        }
+    }
+    .animate-bounce-subtle {
+        animation: bounce-subtle 2s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%,
+        100% {
+            transform: translate(-50%, 0);
+        }
+        50% {
+            transform: translate(-50%, -5px);
+        }
+    }
+
+    @keyframes blink {
+        0%,
+        100% {
+            opacity: 0;
+        }
+        50% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pulse-glow {
+        0%,
+        100% {
+            opacity: 0.05;
+        }
+        50% {
+            opacity: 0.2;
+        }
+    }
+
+    @keyframes draw {
+        0% {
+            stroke-dashoffset: 100;
+            opacity: 0;
+        }
+        50% {
+            stroke-dashoffset: 0;
+            opacity: 1;
+        }
+        100% {
+            stroke-dashoffset: -100;
+            opacity: 0;
+        }
+    }
+
+    /* For Chrome selection sync */
     input::selection {
         background: #10b981;
         color: white;

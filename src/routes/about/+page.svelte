@@ -474,12 +474,9 @@
                             <span
                                 class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] text-emerald-500 font-bold font-mono"
                             >
-                                PK / LHR
+                                Bhawalnagar, Punjab, Pakistan
                             </span>
-                            <span
-                                class="text-[10px] text-gray-400 font-semibold font-mono pl-1"
-                                >{currentTime}</span
-                            >
+                         
                         </div>
                     </div>
                 </div>
@@ -751,7 +748,7 @@
                             <span class="animate-pulse">|</span>
                         </p>
                         <p class="text-emerald-500 text-sm text-right">
-                            {displayAuthor1}
+                            @{displayAuthor1}
                         </p>
 
                         <!-- Decorative Cursor -->
@@ -779,7 +776,7 @@
                             <span class="animate-pulse">|</span>
                         </p>
                         <p class="text-emerald-500 text-sm text-right">
-                            {displayAuthor2}
+                            @{displayAuthor2}
                         </p>
 
                         <!-- Decorative Cursor -->
@@ -999,9 +996,7 @@
                 Professional Experience
             </h2>
             <!-- Cyberdeck Terminal Placement -->
-            <div
-                class="rounded-[32px] overflow-hidden border border-white/5 bg-[#0a0a0a] shadow-2xl h-[500px]"
-            >
+            <div class="h-[400px] max-w-4xl mx-auto">
                 <ExperienceTerminal experiences={experienceLog} />
             </div>
         </div>
