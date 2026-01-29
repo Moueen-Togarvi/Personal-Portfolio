@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { ExternalLink, Github } from "lucide-svelte";
+    import { ExternalLink, Github, ArrowUpRight } from "lucide-svelte";
 
     export let title: string;
     export let description: string;
@@ -7,186 +7,99 @@
     export let image: string = "";
     export let demoUrl: string = "#";
     export let repoUrl: string = "#";
-    export let type: string = "Web App"; // Default type
+    export let type: string = "Web App";
+    export let glassBottom: string = "8px";
+    export let glassSide: string = "12px";
 </script>
 
-<div class="group relative pt-16 px-4 pb-4 overflow-visible">
-    <!-- Floating Mockup Area -->
+<!-- Ultra Minimal + Glass Sheet Design (Hanging Layout) -->
+<div class="group relative aspect-[4/3] w-full z-0">
+    <!-- 1. Main Image Container (Clipped & Rounded) -->
     <div
-        class="relative z-10 mb-[-40px] px-6 transition-transform duration-700 ease-out group-hover:-translate-y-4"
+        class="absolute inset-0 rounded-[32px] overflow-hidden bg-brand-charcoal border border-white/5 shadow-2xl transition-all duration-500 group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] z-0"
     >
-        <div
-            class="aspect-[3/2.2] rounded-2xl bg-brand-black border border-white/10 overflow-hidden shadow-[0_15px_40px_rgba(0,0,0,0.5)] relative"
-        >
-            {#if image}
-                <img
-                    src={image}
-                    alt={title}
-                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-            {:else}
-                <div
-                    class="w-full h-full flex items-center justify-center bg-gradient-to-br from-brand-charcoal to-brand-black"
-                >
-                    <div class="flex flex-col items-center gap-2 opacity-10">
-                        <div
-                            class="w-8 h-8 rounded-xl border border-dashed border-white"
-                        ></div>
-                        <span
-                            class="text-[8px] font-mono tracking-widest uppercase"
-                            >No Preview</span
-                        >
-                    </div>
-                </div>
-            {/if}
-
-            <!-- Type Badge (Bright Green Pill) -->
+        <!-- Background Image -->
+        {#if image}
+            <img
+                src={image}
+                alt={title}
+                class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+        {:else}
             <div
-                class="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-brand-accent/15 backdrop-blur-xl border border-brand-accent/30 text-[10px] font-black text-brand-accent uppercase tracking-widest z-20"
+                class="absolute inset-0 bg-gradient-to-br from-brand-charcoal to-[#0d0d0d] flex items-center justify-center opacity-50"
+            >
+                <span
+                    class="text-xs font-mono uppercase tracking-widest text-white/20"
+                    >No Preview</span
+                >
+            </div>
+        {/if}
+
+        <!-- Gradient Overlay -->
+        <div
+            class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-80"
+        ></div>
+
+        <!-- Top Badges -->
+        <div
+            class="absolute top-5 left-5 right-5 flex justify-between items-start z-10"
+        >
+            <div
+                class="px-3 py-1.5 rounded-full bg-black/20 backdrop-blur-md border border-white/10 text-[10px] font-bold uppercase tracking-widest text-white/80"
             >
                 {type}
             </div>
         </div>
     </div>
 
+    <!-- 2. Glass Sheet Overlay (Hanging Outside) -->
+    <!-- Positioned relative to outer container, with negative bottom to hang out -->
     <div
-        class="top-4 relative bg-brand-charcoal border border-white/5 rounded-[32px] px-7 pb-5 pt-9 transition-all duration-500 group-hover:border-brand-accent/20 spotlight-card shadow-2xl"
+        style="bottom: -48px; left: {glassSide}; right: {glassSide};"
+        class="absolute rounded-[24px] bg-brand-charcoal/80 backdrop-blur-xl border border-white/10 p-4 flex flex-col justify-end transition-all duration-300 group-hover:bg-brand-charcoal/95 group-hover:border-emerald-500/20 shadow-xl z-20"
     >
-        <div class="spotlight-overlay"></div>
-        <!-- Header: Title & Action Icons -->
-        <div
-            class="flex items-center justify-between gap-4 mb-3 overflow-hidden"
-        >
-            <div class="flex-grow overflow-hidden">
-                <h3
-                    class="text-lg md:text-xl font-bold text-white tracking-tighter truncate group-hover:text-brand-accent transition-colors duration-300"
-                >
-                    {title}
-                </h3>
-            </div>
-
-            <div class="flex gap-2 shrink-0">
+        <!-- Title & Actions Row -->
+        <div class="flex items-start justify-between gap-4 mb-1.5">
+            <h3
+                class="text-base font-bold text-white tracking-tight leading-tight"
+            >
+                {title}
+            </h3>
+            <div class="flex gap-1.5 shrink-0">
                 <a
                     href={demoUrl}
                     target="_blank"
-                    class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:bg-white hover:text-black transition-all duration-300"
-                    title="Live Demo"
+                    class="w-7 h-7 rounded-full bg-white/10 hover:bg-emerald-500 text-white hover:text-black flex items-center justify-center transition-all"
+                    title="Demo"
                 >
-                    <ExternalLink size={16} strokeWidth={2.5} />
+                    <ExternalLink size={12} />
                 </a>
                 <a
                     href={repoUrl}
                     target="_blank"
-                    class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:bg-white hover:text-black transition-all duration-300 shadow-xl"
-                    title="GitHub"
+                    class="w-7 h-7 rounded-full bg-white/5 border border-white/10 hover:bg-white hover:text-black text-gray-300 flex items-center justify-center transition-all"
+                    title="Code"
                 >
-                    <Github size={16} strokeWidth={2.5} />
+                    <Github size={12} />
                 </a>
             </div>
         </div>
 
-        <!-- Hashtags (Conditional Marquee) -->
-        <div class="overflow-hidden mb-4 relative tags-container">
-            <div class="marquee-content-wrapper">
-                <div class="flex gap-2 whitespace-nowrap items-center tag-list">
-                    {#each tags as tag}
-                        <span
-                            class="text-[9px] font-black text-brand-accent bg-brand-accent/5 border border-brand-accent/10 px-2 py-0.5 rounded-full font-mono uppercase tracking-wider shrink-0"
-                        >
-                            #{tag.replace(/\s+/g, "")}
-                        </span>
-                    {/each}
-                    <!-- Duplicated for Marquee Effect -->
-                    {#each tags as tag}
-                        <span
-                            class="text-[9px] font-black text-brand-accent bg-brand-accent/5 border border-brand-accent/10 px-2 py-0.5 rounded-full font-mono uppercase tracking-wider shrink-0 opacity-0 marquee-only"
-                        >
-                            #{tag.replace(/\s+/g, "")}
-                        </span>
-                    {/each}
-                </div>
-            </div>
-        </div>
+        <!-- Description -->
+        <p class="text-[10px] text-gray-400 leading-relaxed line-clamp-2 mb-2">
+            {description}
+        </p>
 
-        <!-- Description (Strict 2 Lines with Ellipsis) -->
-        <div class="relative overflow-hidden">
-            <p
-                class="text-white/70 text-[11px] font-bold leading-relaxed line-clamp-2 overflow-hidden h-[2.8em]"
-            >
-                {description}
-            </p>
+        <!-- Tags -->
+        <div class="flex flex-wrap gap-1.5">
+            {#each tags.slice(0, 3) as tag}
+                <span
+                    class="text-[9px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/10 px-2 py-0.5 rounded-md"
+                >
+                    #{tag}
+                </span>
+            {/each}
         </div>
     </div>
 </div>
-
-<style>
-    .marquee-content-wrapper {
-        display: flex;
-        width: 100%;
-    }
-
-    /* Only animate if it overflows - simplified approach */
-    .group:hover .tag-list {
-        animation: marquee-tags 10s linear infinite;
-        width: max-content;
-    }
-
-    .group:hover .marquee-only {
-        opacity: 1;
-    }
-
-    @keyframes marquee-tags {
-        0% {
-            transform: translateX(0);
-        }
-        100% {
-            transform: translateX(-50%);
-        }
-    }
-
-    @keyframes marquee-h {
-        0% {
-            transform: translateX(0);
-        }
-        100% {
-            transform: translateX(-50%);
-        }
-    }
-
-    /* Edge masking for tags */
-    .tags-container::after {
-        content: "";
-        position: absolute;
-        inset-y: 0;
-        right: 0;
-        width: 2rem;
-        background: linear-gradient(
-            to left,
-            var(--color-brand-charcoal),
-            transparent
-        );
-        pointer-events: none;
-        z-index: 10;
-    }
-
-    .spotlight-card {
-        position: relative;
-    }
-    .spotlight-overlay {
-        position: absolute;
-        inset: -1px;
-        background: radial-gradient(
-            600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
-            rgba(16, 185, 129, 0.08),
-            transparent 40%
-        );
-        opacity: 0;
-        transition: opacity 0.5s;
-        border-radius: inherit;
-        pointer-events: none;
-        z-index: 1;
-    }
-    .group:hover .spotlight-overlay {
-        opacity: 1;
-    }
-</style>

@@ -27,6 +27,7 @@
     import Counter from "$lib/components/Counter.svelte";
     import Typewriter from "$lib/components/Typewriter.svelte";
     import Separator from "$lib/components/Separator.svelte";
+    import ExperienceTerminal from "$lib/components/ExperienceTerminal.svelte";
 
     let { data } = $props();
 
@@ -997,51 +998,11 @@
                 <Briefcase class="text-emerald-500" />
                 Professional Experience
             </h2>
-            <div class="space-y-6">
-                {#each experienceLog as exp, i}
-                    <div
-                        use:reveal={{ delay: i * 100 }}
-                        class="group relative p-8 rounded-[32px] bg-[#0a0a0a] hover:bg-[#111] border border-white/5 transition-all duration-300"
-                    >
-                        <div
-                            class="relative z-10 flex flex-col md:flex-row md:items-start justify-between gap-6"
-                        >
-                            <div class="flex-1 space-y-2">
-                                <div class="flex items-center gap-3">
-                                    <h3
-                                        class="text-xl font-bold text-white tracking-tight"
-                                    >
-                                        {exp.role}
-                                    </h3>
-                                    <span
-                                        class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/10 text-[10px] text-emerald-500 font-bold uppercase tracking-widest"
-                                        >{exp.period}</span
-                                    >
-                                </div>
-                                <p class="text-base text-gray-400 font-medium">
-                                    {exp.company}
-                                </p>
-                                <p
-                                    class="text-sm text-gray-500 leading-relaxed max-w-2xl pt-2"
-                                >
-                                    {exp.description}
-                                </p>
-                            </div>
-
-                            <!-- Right Side Tech Pills -->
-                            <div
-                                class="flex flex-wrap gap-2 md:justify-end content-start md:max-w-xs"
-                            >
-                                {#each exp.tech as tech}
-                                    <span
-                                        class="px-3 py-1.5 rounded-full bg-[#1a1a1a] border border-white/5 text-[10px] text-gray-400 font-medium hover:text-white hover:border-white/10 transition-colors"
-                                        >{tech}</span
-                                    >
-                                {/each}
-                            </div>
-                        </div>
-                    </div>
-                {/each}
+            <!-- Cyberdeck Terminal Placement -->
+            <div
+                class="rounded-[32px] overflow-hidden border border-white/5 bg-[#0a0a0a] shadow-2xl h-[500px]"
+            >
+                <ExperienceTerminal experiences={experienceLog} />
             </div>
         </div>
 

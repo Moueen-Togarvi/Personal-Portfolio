@@ -25,6 +25,7 @@
     import { quintOut } from "svelte/easing";
     import { scaleFade, slideFade, flip3D } from "$lib/utils/transitions";
     import Counter from "$lib/components/Counter.svelte";
+    import ExperienceTerminal from "$lib/components/ExperienceTerminal.svelte";
 
     let {
         profile = null,
@@ -107,12 +108,11 @@
     function generateHandParticles() {
         const particles = [];
         const areas = [
-            { x: 30, y: 50, w: 40, h: 40, count: 60 }, // Palm
-            { x: 20, y: 25, w: 10, h: 30, count: 20 }, // Pinky
-            { x: 35, y: 15, w: 12, h: 40, count: 25 }, // Ring
-            { x: 55, y: 10, w: 12, h: 45, count: 25 }, // Middle
-            { x: 75, y: 15, w: 12, h: 40, count: 25 }, // Index
-            { x: 90, y: 50, w: 20, h: 15, count: 20 }, // Thumb Base
+            { x: 20, y: 25, w: 10, h: 30, count: 8 }, // Pinky
+            { x: 35, y: 15, w: 12, h: 40, count: 10 }, // Ring
+            { x: 55, y: 10, w: 12, h: 45, count: 10 }, // Middle
+            { x: 75, y: 15, w: 12, h: 40, count: 10 }, // Index
+            { x: 90, y: 50, w: 20, h: 15, count: 8 }, // Thumb Base
         ];
 
         for (const area of areas) {
@@ -214,71 +214,52 @@
             }
         }, 100);
 
-        // Roles Loop
-        const roleInterval = setInterval(() => {
-            if (roles.length > 0) {
-                currentRoleIndex = (currentRoleIndex + 1) % roles.length;
-            }
-        }, 4000);
-
-        // Stats Loop - Make it look alive
-        const statsInterval = setInterval(() => {
-            currentStatIndex = (currentStatIndex + 1) % 3;
-
-            // LOC Update (Frequent)
-            if (Math.random() > 0.3) {
-                stats.loc += Math.floor(Math.random() * 12);
-                statUpdates.loc = true;
-                setTimeout(() => (statUpdates.loc = false), 300);
-            }
-
-            // Coffee Update (Occasional)
-            if (Math.random() > 0.5) {
-                stats.coffee += 1;
-                statUpdates.coffee = true;
-                setTimeout(() => (statUpdates.coffee = false), 500);
-            }
-
-            // Bugs Update (Rare & Fluctuation)
-            if (Math.random() > 0.7) {
-                stats.bugs = Math.max(
-                    0,
-                    stats.bugs + (Math.random() > 0.5 ? -1 : 1),
-                );
-                statUpdates.bugs = true;
-                setTimeout(() => (statUpdates.bugs = false), 500);
-            }
-        }, 1500);
-
-        // Commit Feed Loop - Faster updates
-        const commitInterval = setInterval(() => {
+        // Consolidated Ticker (2s)
+        const mainTicker = setInterval(() => {
+            // Commit Feed
             activeCommitIndex = (activeCommitIndex + 1) % commits.length;
-        }, 2000);
 
-        // Stack Loop
-        const stackInterval = setInterval(() => {
-            if (skills.length > 0) {
+            // Stack Loop (every 2.5s ish, alternate)
+            if (skills.length > 0 && Math.random() > 0.5) {
                 currentStackIndex = (currentStackIndex + 1) % skills.length;
-            } else {
-                currentStackIndex = 0;
             }
-        }, 2500);
 
-        // Focus Loop
-        const focusInterval = setInterval(() => {
+            // Focus Loop
             if (focusAreas.length > 0) {
                 currentFocusIndex = (currentFocusIndex + 1) % focusAreas.length;
             }
         }, 2000);
 
+        // Stats Ticker (1.5s)
+        const statsInterval = setInterval(() => {
+            currentStatIndex = (currentStatIndex + 1) % 3;
+            // LOC
+            if (Math.random() > 0.3) {
+                stats.loc += Math.floor(Math.random() * 12);
+                statUpdates.loc = true;
+                setTimeout(() => (statUpdates.loc = false), 300);
+            }
+            // Coffee/Bugs
+            if (Math.random() > 0.6) {
+                stats.coffee += 1;
+                statUpdates.coffee = true;
+                setTimeout(() => (statUpdates.coffee = false), 500);
+            }
+        }, 1500);
+
+        // Slow Roles Loop (6s)
+        const roleInterval = setInterval(() => {
+            if (roles.length > 0) {
+                currentRoleIndex = (currentRoleIndex + 1) % roles.length;
+            }
+        }, 6000);
+
         return () => {
             clearInterval(timeInterval);
             clearInterval(countInterval);
             clearInterval(roleInterval);
-            clearInterval(stackInterval);
-            clearInterval(focusInterval);
+            clearInterval(mainTicker);
             clearInterval(statsInterval);
-            clearInterval(commitInterval);
         };
     });
 </script>
@@ -716,23 +697,17 @@
                     class="py-3 flex flex-col items-center justify-center border-r border-white/5 group/stat hover:bg-white/[0.02] transition-colors"
                 >
                     <div
-                        class="flex items-center gap-1.5 mb-0.5 transition-all duration-300 {statUpdates.coffee
-                            ? 'text-amber-400 scale-110'
-                            : 'text-gray-500 group-hover/stat:text-emerald-500'}"
+                        class="flex items-center gap-1.5 mb-0.5 text-amber-500"
                     >
-                        <Coffee
-                            size={12}
-                            class={statUpdates.coffee ? "animate-bounce" : ""}
-                        />
+                        <Coffee size={14} class="animate-bounce fill-current" />
                         <span
                             class="text-[9px] font-bold uppercase tracking-wider"
                             >Tea</span
                         >
                     </div>
                     <span
-                        class="text-sm font-bold text-white font-mono tracking-tight transition-all duration-300 {statUpdates.coffee
-                            ? 'text-amber-400'
-                            : ''}">{stats.coffee.toLocaleString()}</span
+                        class="text-sm font-bold text-white font-mono tracking-tight text-amber-500"
+                        >{stats.coffee.toLocaleString()}</span
                     >
                 </div>
                 <!-- Bugs -->

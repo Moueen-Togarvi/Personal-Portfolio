@@ -223,8 +223,8 @@
         >
             <!-- Scrolling Wrapper -->
             <div class="flex gap-4 w-max animate-marquee hover:pause">
-                <!-- Duplicate list for seamless infinite scroll -->
-                {#each [...displaySkills, ...displaySkills, ...displaySkills] as tech}
+                <!-- Duplicate list twice for infinite scroll (instead of thrice) -->
+                {#each [...displaySkills, ...displaySkills] as tech}
                     <div
                         class="w-12 h-12 flex-shrink-0 rounded-[14px] flex items-center justify-center bg-white/5 hover:scale-110 transition-transform cursor-default group/icon relative shadow-lg border border-white/10"
                     >

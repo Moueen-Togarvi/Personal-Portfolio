@@ -43,7 +43,9 @@
         </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-20"
+    >
         {#each projects as project, i}
             <div use:reveal={{ delay: i * 120 }}>
                 <ProjectCard

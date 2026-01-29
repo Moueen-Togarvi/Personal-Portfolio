@@ -9,6 +9,7 @@
         Copy,
         Check,
         Zap,
+        ArrowUpRight,
     } from "lucide-svelte";
 
     let { profile = null } = $props();
@@ -22,167 +23,191 @@
         copied = true;
         setTimeout(() => (copied = false), 2000);
     }
+
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 </script>
 
 <footer
-    class="w-full pt-24 pb-8 mt-20 border-t border-white/5 bg-[#050505] text-gray-400 font-sans"
+    class="relative w-full pt-20 pb-10 mt-20 bg-[#050505] text-gray-400 font-sans overflow-hidden border-t border-white/5"
 >
+    <!-- 1. Large Watermark (Centered) -->
     <div
-        class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 mb-24"
+        class="absolute -bottom-10 left-1/2 -translate-x-1/2 text-[15rem] md:text-[20rem] font-black text-white/[0.02] select-none pointer-events-none leading-none z-0 whitespace-nowrap"
     >
-        <!-- Col 1: Brand & Socials -->
-        <div class="space-y-8">
-            <div class="space-y-4">
-                <h2 class="text-5xl font-black text-white tracking-tighter">
-                    {profile?.name?.split(" ")[0] || "Moueen"}
-                </h2>
-                <p
-                    class="text-base leading-relaxed max-w-md text-gray-500 font-medium"
-                >
-                    Engineering solutions, sculpting ideas. Building digital
-                    products with a focus on experience and performance.
-                </p>
-            </div>
-
-            <!-- Animated Created With Section -->
-            <div
-                class="flex flex-wrap items-center gap-2 text-sm font-medium text-gray-500 bg-white/5 px-4 py-2 rounded-full w-fit border border-white/5"
-            >
-                <span>Created with</span>
-
-                <!-- SvelteKit -->
-                <span class="flex items-center gap-1.5 text-[#ff3e00]">
-                    <Zap size={14} class="fill-current animate-pulse" />
-                    SvelteKit
-                </span>
-                <span class="text-gray-700">|</span>
-
-                <!-- Tea -->
-                <span class="flex items-center gap-1.5 text-amber-600">
-                    <Coffee size={14} class="animate-bounce" />
-                    Tea
-                </span>
-                <span class="text-gray-700">|</span>
-
-                <!-- Love -->
-                <span class="flex items-center gap-1.5 text-rose-500">
-                    <Heart size={14} class="fill-current animate-ping" />
-                    Love
-                </span>
-            </div>
-
-            <div class="flex gap-4">
-                {#if profile?.github}
-                    <a
-                        href={profile.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="p-2 rounded-full bg-white/5 border border-white/5 text-gray-400 hover:text-white hover:bg-white/10 hover:border-white/10 transition-all"
-                        aria-label="GitHub"
-                    >
-                        <Github size={20} />
-                    </a>
-                {/if}
-                {#if profile?.linkedin}
-                    <a
-                        href={profile.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="p-2 rounded-full bg-white/5 border border-white/5 text-gray-400 hover:text-white hover:bg-white/10 hover:border-white/10 transition-all"
-                        aria-label="LinkedIn"
-                    >
-                        <Linkedin size={20} />
-                    </a>
-                {/if}
-                <a
-                    href="#"
-                    class="p-2 rounded-full bg-white/5 border border-white/5 text-gray-400 hover:text-white hover:bg-white/10 hover:border-white/10 transition-all"
-                    aria-label="Twitter"
-                >
-                    <Twitter size={20} />
-                </a>
-            </div>
-        </div>
-
-        <!-- Col 2: Contact (Green Pill) -->
-        <div class="flex flex-col md:items-end md:justify-center space-y-6">
-            <div class="text-right hidden md:block">
-                <h3 class="text-white font-bold text-lg mb-1">Contact</h3>
-                <p class="text-gray-500 text-sm">
-                    Have an idea? Let's build it.
-                </p>
-            </div>
-
-            <button
-                onclick={copyToClipboard}
-                class="group relative overflow-hidden flex items-center gap-4 pl-2 pr-6 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all cursor-pointer w-full md:w-auto max-w-md"
-            >
-                <!-- Icon Circle -->
-                <div
-                    class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-500 group-hover:scale-110 transition-transform"
-                >
-                    <Send size={18} />
-                </div>
-
-                <!-- Text Content -->
-                <div class="flex-1 text-left flex flex-col justify-center">
-                    <span
-                        class="text-[10px] text-emerald-500 font-black uppercase tracking-widest leading-none mb-1"
-                        >Email Me</span
-                    >
-                    <span
-                        class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors truncate"
-                    >
-                        {email}
-                    </span>
-                </div>
-
-                <!-- Copy Action -->
-                <div
-                    class="w-8 h-8 rounded-full flex items-center justify-center text-emerald-500/50 group-hover:text-emerald-500 group-hover:bg-emerald-500/10 transition-all"
-                >
-                    {#if copied}
-                        <Check size={16} />
-                    {:else}
-                        <Copy size={16} />
-                    {/if}
-                </div>
-
-                {#if copied}
-                    <span
-                        class="absolute top-[-20px] right-4 text-[10px] text-emerald-500 font-bold bg-black px-2 py-0.5 rounded border border-emerald-500 animate-bounce"
-                    >
-                        Copied!
-                    </span>
-                {/if}
-            </button>
-        </div>
+        MT
     </div>
 
-    <!-- Bottom Bar -->
-    <div class="border-t border-white/5 pt-8">
+    <!-- 2. Bottom Glow (Emerald) -->
+    <div
+        class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-emerald-900/10 to-transparent pointer-events-none z-0"
+    ></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 z-10">
+        <!-- Main Layout: Flex (Left vs Right) -->
         <div
-            class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-600 font-medium"
+            class="flex flex-col md:flex-row justify-between items-start md:items-center gap-12 md:gap-4 mb-20"
+        >
+            <!-- LEFT SIDE: Brand & Made With -->
+            <div class="space-y-6">
+                <!-- Brand -->
+                <div>
+                    <h2
+                        class="text-3xl font-black text-white tracking-tighter mb-2"
+                    >
+                        {profile?.name || "Moueen Togarvi"}
+                    </h2>
+                    <p class="text-sm leading-relaxed text-gray-500 max-w-xs">
+                        Engineering solutions, sculpting ideas.
+                    </p>
+                </div>
+
+                <!-- "Made With" (Animated, Colored Words + Icons) -->
+                <div
+                    class="flex items-center gap-3 text-sm font-medium bg-white/5 border border-white/5 rounded-full px-5 py-2 w-fit backdrop-blur-sm"
+                >
+                    <span class="text-gray-500">Made with</span>
+
+                    <!-- SvelteKit -->
+                    <span class="flex items-center gap-1.5 text-[#ff3e00]">
+                        <Zap size={14} class="fill-current animate-pulse" />
+                        SvelteKit
+                    </span>
+
+                    <!-- Tea -->
+                    <span class="flex items-center gap-1.5 text-amber-500">
+                        <Coffee size={14} class="animate-bounce" />
+                        Tea
+                    </span>
+
+                    <!-- Love -->
+                    <span class="flex items-center gap-1.5 text-rose-500">
+                        <Heart size={14} class="fill-current animate-ping" />
+                        Love
+                    </span>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: Contact & Socials -->
+            <div class="flex flex-col items-start md:items-end gap-6">
+                <!-- CTA Text -->
+                <div class="text-left md:text-right">
+                    <h3 class="text-white font-bold text-lg">
+                        Have a project in mind?
+                    </h3>
+                    <p class="text-gray-500 text-sm mt-1">
+                        Let's create something extraordinary.
+                    </p>
+                </div>
+
+                <!-- 1. Email Pill (Copy Action) -->
+                <!-- 1. Email Pill (Copy Action) -->
+                <button
+                    onclick={copyToClipboard}
+                    class="group relative overflow-hidden flex items-center gap-3 pl-1 pr-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 transition-all cursor-pointer w-fit"
+                >
+                    <div
+                        class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-500 group-hover:scale-110 transition-transform"
+                    >
+                        <Send size={14} />
+                    </div>
+                    <div class="text-left">
+                        <span
+                            class="block text-[9px] text-emerald-500 font-black uppercase tracking-widest leading-none mb-0.5"
+                            >Email Me</span
+                        >
+                        <span
+                            class="block text-xs font-bold text-white group-hover:text-emerald-400 transition-colors"
+                            >{email.split("@")[0]}</span
+                        >
+                    </div>
+
+                    <div
+                        class="ml-2 text-emerald-500/50 group-hover:text-emerald-500 transition-colors"
+                    >
+                        <Copy size={14} />
+                    </div>
+
+                    {#if copied}
+                        <span
+                            class="absolute inset-0 flex items-center justify-center bg-emerald-500 text-black text-xs font-bold animate-in fade-in zoom-in"
+                            >Copied!</span
+                        >
+                    {/if}
+                </button>
+
+                <!-- 2. Social Icons & Scroll Top -->
+                <div class="flex items-center gap-4">
+                    {#if profile?.github}
+                        <a
+                            href={profile.github}
+                            target="_blank"
+                            class="group p-2 rounded-full bg-white/5 text-gray-400 border border-white/5 transition-all hover:-translate-y-1 hover:shadow-lg hover:bg-[#333] hover:text-white"
+                            aria-label="Github"
+                        >
+                            <Github
+                                size={18}
+                                class="transition-transform duration-300 group-hover:scale-125 group-hover:rotate-6 group-hover:fill-current"
+                            />
+                        </a>
+                    {/if}
+                    {#if profile?.linkedin}
+                        <a
+                            href={profile.linkedin}
+                            target="_blank"
+                            class="group p-2 rounded-full bg-white/5 text-gray-400 border border-white/5 transition-all hover:-translate-y-1 hover:shadow-lg hover:bg-[#0077b5] hover:text-white hover:border-[#0077b5]"
+                            aria-label="LinkedIn"
+                        >
+                            <Linkedin
+                                size={18}
+                                class="transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-6 group-hover:fill-current"
+                            />
+                        </a>
+                    {/if}
+                    <!-- X / Twitter -->
+                    <a
+                        href="#"
+                        class="group p-2 rounded-full bg-white/5 text-gray-400 border border-white/5 transition-all hover:-translate-y-1 hover:shadow-lg hover:bg-black hover:text-white hover:border-white"
+                        aria-label="Twitter"
+                    >
+                        <Twitter
+                            size={18}
+                            class="transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12 group-hover:fill-current"
+                        />
+                    </a>
+
+                    <!-- Vertical Separator -->
+                    <div class="w-px h-6 bg-white/10 mx-2"></div>
+
+                    <!-- Scroll To Top Button -->
+                    <button
+                        onclick={scrollToTop}
+                        class="p-2 rounded-full bg-emerald-500 text-black hover:bg-emerald-400 hover:scale-110 transition-all shadow-lg shadow-emerald-500/20 animate-bounce"
+                        title="Back to Top"
+                    >
+                        <ArrowUpRight size={18} class="-rotate-45" />
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Bottom Bar -->
+        <div
+            class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-600 font-medium"
         >
             <div>
                 &copy; {currentYear}
-                {profile?.name || "Moueen Togarvi"}. All rights reserved.
+                {profile?.name || "Moueen"}. All rights reserved.
             </div>
-
-            <!-- Terminal Pulse (Global Metadata) -->
-            <div
-                class="flex items-center gap-6 text-[9px] font-mono text-emerald-400/30 uppercase tracking-[0.2em] select-none"
-            >
-                <div class="flex items-center gap-2">
-                    <span
-                        class="w-1 h-1 rounded-full bg-emerald-500 animate-pulse"
-                    ></span>
-                    <span>Status: Ready_to_deploy</span>
-                </div>
-                <div class="hidden sm:block">
-                    Uptime: {Math.floor((Date.now() / 1000) % 86400)}s
-                </div>
-                <div class="hidden sm:block">Enc: UTF-8_PROTO</div>
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"
+                ></div>
+                <span
+                    class="uppercase tracking-widest text-[9px] text-emerald-500/50"
+                    >System Operational</span
+                >
             </div>
         </div>
     </div>
