@@ -6,7 +6,6 @@
         Calendar,
         Clock,
         Share2,
-        Twitter,
         Linkedin,
         Link as LinkIcon,
         ChevronRight,
@@ -136,11 +135,24 @@
 
                     <!-- Share -->
                     <div class="ml-auto flex items-center gap-3">
-                        <button
+                        <a
+                            href="https://twitter.com/intent/tweet?text={encodeURIComponent(
+                                post.title,
+                            )}&url={encodeURIComponent($page.url.href)}"
+                            target="_blank"
                             class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:border-white/20 transition-all"
+                            aria-label="Share on X"
                         >
-                            <Twitter size={18} />
-                        </button>
+                            <svg
+                                viewBox="0 0 24 24"
+                                class="w-[18px] h-[18px]"
+                                fill="currentColor"
+                            >
+                                <path
+                                    d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"
+                                />
+                            </svg>
+                        </a>
                         <button
                             class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:border-white/20 transition-all"
                         >

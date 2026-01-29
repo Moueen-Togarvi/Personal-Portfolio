@@ -91,9 +91,8 @@
                 optimization.
             </p>
 
-            <!-- Search & Filter Controls -->
             <div
-                class="flex flex-col gap-8 max-w-3xl mx-auto"
+                class="flex flex-col gap-6 max-w-xl mx-auto"
                 use:reveal={{ delay: 100 }}
             >
                 <!-- Search Bar -->
@@ -101,20 +100,20 @@
                     <div
                         class="absolute inset-y-0 left-6 flex items-center pointer-events-none transition-colors group-focus-within/search:text-emerald-500"
                     >
-                        <Search size={18} class="text-gray-500" />
+                        <Search size={16} class="text-gray-500" />
                     </div>
                     <input
                         type="text"
                         bind:value={searchQuery}
-                        placeholder="Search projects by title, tech stack, or description..."
-                        class="w-full bg-brand-charcoal border border-white/10 rounded-full py-4 pl-14 pr-14 text-white placeholder:text-gray-600 focus:outline-none focus:border-brand-accent/40 transition-all shadow-2xl"
+                        placeholder="Search projects..."
+                        class="w-full bg-brand-charcoal border border-white/10 rounded-full py-2.5 pl-12 pr-12 text-white text-xs placeholder:text-gray-600 focus:outline-none focus:border-brand-accent/40 transition-all shadow-2xl"
                     />
                     {#if searchQuery}
                         <button
                             onclick={() => (searchQuery = "")}
                             class="absolute inset-y-0 right-6 flex items-center text-gray-500 hover:text-white transition-colors"
                         >
-                            <X size={18} />
+                            <X size={16} />
                         </button>
                     {/if}
                 </div>

@@ -1,7 +1,7 @@
 <script lang="ts">
     import { reveal } from "$lib/actions/reveal";
     import Typewriter from "$lib/components/Typewriter.svelte";
-    import { ArrowRight, Calendar, Clock, Search, Tag, X } from "lucide-svelte";
+    import { ArrowRight, Calendar, Search, Tag, X } from "lucide-svelte";
     import type { PageData } from "./$types";
 
     let { data } = $props();
@@ -112,25 +112,25 @@
         </div>
 
         <!-- Search & Filter Bar -->
-        <div use:reveal class="mb-16 flex flex-col gap-8 max-w-2xl mx-auto">
+        <div use:reveal class="mb-16 flex flex-col gap-6 max-w-xl mx-auto">
             <div class="relative group/search">
                 <div
                     class="absolute inset-y-0 left-6 flex items-center pointer-events-none transition-colors group-focus-within/search:text-emerald-500"
                 >
-                    <Search size={18} class="text-gray-500" />
+                    <Search size={16} class="text-gray-500" />
                 </div>
                 <input
                     type="text"
                     bind:value={searchQuery}
-                    placeholder="Search articles, tags, or categories..."
-                    class="w-full bg-brand-charcoal border border-white/10 rounded-full py-4 pl-14 pr-14 text-white placeholder:text-gray-600 focus:outline-none focus:border-brand-accent/40 transition-all shadow-2xl"
+                    placeholder="Search articles..."
+                    class="w-full bg-brand-charcoal border border-white/10 rounded-full py-2.5 pl-12 pr-12 text-white text-xs placeholder:text-gray-600 focus:outline-none focus:border-brand-accent/40 transition-all shadow-2xl"
                 />
                 {#if searchQuery}
                     <button
                         onclick={() => (searchQuery = "")}
                         class="absolute inset-y-0 right-6 flex items-center text-gray-500 hover:text-white transition-colors"
                     >
-                        <X size={18} />
+                        <X size={16} />
                     </button>
                 {/if}
             </div>
@@ -175,9 +175,6 @@
                             >
                                 <span class="flex items-center gap-1"
                                     ><Calendar size={12} /> {post.date}</span
-                                >
-                                <span class="flex items-center gap-1"
-                                    ><Clock size={12} /> {post.readTime}</span
                                 >
                             </div>
                         </div>

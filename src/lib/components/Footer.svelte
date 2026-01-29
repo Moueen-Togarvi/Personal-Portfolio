@@ -2,7 +2,6 @@
     import {
         Github,
         Linkedin,
-        Twitter,
         Send,
         Heart,
         Coffee,
@@ -165,16 +164,21 @@
                             />
                         </a>
                     {/if}
-                    <!-- X / Twitter -->
                     <a
-                        href="#"
-                        class="group p-2 rounded-full bg-white/5 text-gray-400 border border-white/5 transition-all hover:-translate-y-1 hover:shadow-lg hover:bg-black hover:text-white hover:border-white"
-                        aria-label="Twitter"
+                        href={profile?.twitter || "#"}
+                        target="_blank"
+                        class="group p-2 rounded-full bg-white/5 text-gray-400 border border-white/5 transition-all hover:-translate-y-1 hover:shadow-lg hover:bg-white hover:text-black hover:border-white"
+                        aria-label="X (formerly Twitter)"
                     >
-                        <Twitter
-                            size={18}
-                            class="transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12 group-hover:fill-current"
-                        />
+                        <svg
+                            viewBox="0 0 24 24"
+                            class="w-[18px] h-[18px] transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12 group-hover:fill-current"
+                            fill="currentColor"
+                        >
+                            <path
+                                d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"
+                            />
+                        </svg>
                     </a>
 
                     <!-- Vertical Separator -->

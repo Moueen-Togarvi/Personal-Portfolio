@@ -52,20 +52,8 @@
         };
     }
 
-    // Mouse Spotlight Effect
+    // Mouse Spotlight Effect removal requested - keeping cards array for other refs if needed
     let cards: HTMLElement[] = $state([]);
-
-    function handleMouseMove(e: MouseEvent) {
-        cards.forEach((card) => {
-            if (!card) return;
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            card.style.setProperty("--mouse-x", `${x}px`);
-            card.style.setProperty("--mouse-y", `${y}px`);
-        });
-    }
 
     /* Roles Animation Data (Reactive) */
     const roles = $derived(
@@ -104,6 +92,7 @@
         opacity: number;
         delay: number;
     }> = $state([]);
+    let experienceHovered = $state(false);
 
     function generateHandParticles() {
         const particles = [];
@@ -548,7 +537,9 @@
         <div
             bind:this={cards[1]}
             use:reveal={{ delay: 100 }}
-            class="md:col-span-2 md:row-span-2 relative p-0 flex items-center justify-center overflow-visible spotlight-card group"
+            onmouseenter={() => (experienceHovered = true)}
+            onmouseleave={() => (experienceHovered = false)}
+            class="md:col-span-2 md:row-span-2 relative p-0 flex items-center justify-center overflow-visible rounded-3xl bg-brand-charcoal border border-white/5 hover:border-emerald-500/50 hover:shadow-[0_0_30px_rgba(16,185,129,0.15)] transition-all duration-700 group"
         >
             <!-- Massive Number Container (Centered & Full Height) -->
             <div
@@ -560,13 +551,15 @@
                 >
                     {#each handParticles as p}
                         <div
-                            class="absolute rounded-full bg-brand-accent animate-pulse"
+                            class="absolute rounded-full bg-brand-accent animate-pulse transition-all duration-700 group-hover:bg-emerald-300 group-hover:shadow-[0_0_10px_#10b981]"
                             style="
                                 left: {p.x}%; 
                                 top: {p.y}%; 
                                 width: {p.r}px; 
                                 height: {p.r}px; 
-                                opacity: {p.opacity};
+                                opacity: {experienceHovered
+                                ? p.opacity * 1.5
+                                : p.opacity};
                                 animation-delay: {p.delay}ms;
                             "
                         ></div>
@@ -936,21 +929,11 @@
 
 <style>
     .spotlight-card {
-        --mouse-x: 0px;
-        --mouse-y: 0px;
+        transition: all 0.5s ease;
     }
-
-    .spotlight-overlay {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        background: radial-gradient(
-            600px circle at var(--mouse-x) var(--mouse-y),
-            rgba(255, 255, 255, 0.04),
-            transparent 40%
-        );
-        z-index: 2;
-        transition: opacity 0.5s;
+    .spotlight-card:hover {
+        border-color: rgba(16, 185, 129, 0.4);
+        box-shadow: 0 0 30px rgba(16, 185, 129, 0.1);
     }
 
     @keyframes gradient-slow {

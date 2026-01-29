@@ -144,6 +144,28 @@
         magneticX = 0;
         magneticY = 0;
     }
+
+    // Floating Particles for Avatar Bottom
+    let avatarParticles = $state<
+        { x: number; y: number; r: number; opacity: number; delay: number }[]
+    >([]);
+    function generateAvatarParticles() {
+        const particles = [];
+        for (let i = 0; i < 30; i++) {
+            particles.push({
+                x: (Math.random() - 0.5) * 100, // Percentage offset
+                y: Math.random() * 40, // Only bottom half
+                r: 1 + Math.random() * 2,
+                opacity: 0.2 + Math.random() * 0.4,
+                delay: Math.random() * 2000,
+            });
+        }
+        avatarParticles = particles;
+    }
+
+    $effect(() => {
+        generateAvatarParticles();
+    });
 </script>
 
 <section
@@ -197,8 +219,27 @@
 
             <!-- Avatar Circle -->
             <div
-                class="relative w-48 h-48 md:w-64 md:h-64 mb-10 rounded-full bg-gradient-to-b from-brand-charcoal to-brand-black p-1 shadow-2xl shadow-brand-accent/10 group z-10"
+                class="relative w-48 h-48 md:w-64 md:h-64 mb-10 rounded-full bg-gradient-to-b from-brand-charcoal to-brand-black p-1 shadow-2xl transition-all duration-700 group-hover:shadow-emerald-500/40 group z-10"
             >
+                <!-- Particles (Bottom) -->
+                <div
+                    class="absolute inset-0 pointer-events-none overflow-hidden rounded-full z-20"
+                >
+                    {#each avatarParticles as p}
+                        <div
+                            class="absolute bg-emerald-400 rounded-full animate-pulse transition-all duration-700 group-hover:bg-emerald-300 group-hover:shadow-[0_0_10px_#10b981]"
+                            style="
+                                left: {50 + p.x}%; 
+                                top: {60 + p.y}%; 
+                                width: {p.r}px; 
+                                height: {p.r}px; 
+                                opacity: {p.opacity};
+                                animation-delay: {p.delay}ms;
+                            "
+                        ></div>
+                    {/each}
+                </div>
+
                 <div
                     class="absolute inset-0 rounded-full bg-black/50 overflow-hidden"
                 >
@@ -206,7 +247,7 @@
                         src="/profile-bw.jpg"
                         alt={profile?.name || "Moueen Togarvi"}
                         loading="lazy"
-                        class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700 grayscale"
+                        class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700 grayscale"
                     />
                 </div>
 

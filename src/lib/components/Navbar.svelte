@@ -1,14 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { fade, fly } from "svelte/transition";
-  import {
-    Github,
-    Linkedin,
-    Twitter,
-    Search,
-    ArrowRight,
-    Command,
-  } from "lucide-svelte";
+  import { Github, Linkedin, Search, ArrowRight, Command } from "lucide-svelte";
   import { uiState } from "$lib/state.svelte";
 
   let { profile = null, specialties = [] } = $props();
@@ -45,10 +38,10 @@
       external: true,
     },
     {
-      title: "Twitter",
-      href: profile?.twitter || "https://twitter.com",
-      icon: "🕊️",
-      keys: "t",
+      title: "X (Twitter)",
+      href: profile?.twitter || "https://x.com",
+      icon: "𝕏",
+      keys: "x",
       external: true,
     },
   ]);
@@ -130,7 +123,7 @@
         {#key roleIndex}
           <p
             in:fade={{ duration: 300 }}
-            class="text-gray-500 text-[13px] tracking-widest absolute top-1/2 -translate-y-1/2 left-0 text-sm whitespace-nowrap uppercase font-medium leading-none"
+            class="text-gray-500 text-[12px] font-bold tracking-widest absolute top-1/2 -translate-y-1/2 left-0 text-sm whitespace-nowrap uppercase font-medium leading-none"
           >
             {roles[roleIndex]}
           </p>
@@ -158,10 +151,16 @@
         <div
           class="hidden md:flex items-center gap-4 text-[9px] font-bold text-gray-400 uppercase tracking-[0.12em]"
         >
-          <a href="/" class="hover:text-white transition-colors">Home</a>
-          <a href="/about" class="hover:text-white transition-colors">About</a>
-          <a href="/work" class="hover:text-white transition-colors">Work</a>
-          <a href="/blog" class="hover:text-white transition-colors">Blog</a>
+          <a href="/" class="hover:text-emerald-400 transition-colors">Home</a>
+          <a href="/about" class="hover:text-emerald-400 transition-colors"
+            >About</a
+          >
+          <a href="/work" class="hover:text-emerald-400 transition-colors"
+            >Work</a
+          >
+          <a href="/blog" class="hover:text-emerald-400 transition-colors"
+            >Blog</a
+          >
         </div>
 
         <!-- Right: Socials & Location -->
@@ -195,9 +194,18 @@
                 href={profile.twitter}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-gray-400 hover:text-[#1da1f2] transition-all"
+                class="text-gray-400 hover:text-white transition-all"
+                aria-label="X (formerly Twitter)"
               >
-                <Twitter class="w-3.5 h-3.5" />
+                <svg
+                  viewBox="0 0 24 24"
+                  class="w-3.5 h-3.5"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"
+                  />
+                </svg>
               </a>
             {/if}
           </div>
