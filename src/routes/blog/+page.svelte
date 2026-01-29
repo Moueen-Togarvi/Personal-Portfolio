@@ -1,11 +1,11 @@
 <script lang="ts">
     import { reveal } from "$lib/actions/reveal";
     import Typewriter from "$lib/components/Typewriter.svelte";
-    import { ArrowRight, Calendar, Clock, Search, Tag } from "lucide-svelte";
+    import { ArrowRight, Calendar, Clock, Search, Tag, X } from "lucide-svelte";
     import type { PageData } from "./$types";
 
-    export let data: PageData;
-    $: posts = data.posts;
+    let { data } = $props();
+    const posts = $derived(data.posts);
 
     const titles = [
         "Insights & Thoughts",
@@ -13,14 +13,31 @@
         "Digital Architecture",
     ];
 
-    let searchQuery = "";
-    $: filteredPosts = posts.filter(
-        (post) =>
-            post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            post.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            post.tags.some((t) =>
-                t.toLowerCase().includes(searchQuery.toLowerCase()),
-            ),
+    let searchQuery = $state("");
+    let selectedTag = $state("all");
+
+    // Extract unique tags from all posts
+    const allTags = $derived([
+        "all",
+        ...new Set(posts.flatMap((p) => p.tags || [])),
+    ]);
+
+    const filteredPosts = $derived(
+        posts.filter((post) => {
+            const matchesSearch =
+                post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                post.category
+                    .toLowerCase()
+                    .includes(searchQuery.toLowerCase()) ||
+                post.tags.some((t) =>
+                    t.toLowerCase().includes(searchQuery.toLowerCase()),
+                );
+
+            const matchesTag =
+                selectedTag === "all" || post.tags.includes(selectedTag);
+
+            return matchesSearch && matchesTag;
+        }),
     );
 
     // Mouse Spotlight Effect (re-integrating for consistency)
@@ -47,7 +64,7 @@
 
 <div
     class="min-h-screen pt-40 pb-24 px-4 bg-brand-black relative overflow-hidden"
-    on:mousemove={handleMouseMove}
+    onmousemove={handleMouseMove}
     role="region"
     aria-label="Blog Page"
 >
@@ -95,18 +112,43 @@
         </div>
 
         <!-- Search & Filter Bar -->
-        <div use:reveal class="mb-16 relative max-w-2xl mx-auto">
-            <div
-                class="absolute inset-y-0 left-6 flex items-center pointer-events-none"
-            >
-                <Search size={18} class="text-gray-500" />
+        <div use:reveal class="mb-16 flex flex-col gap-8 max-w-2xl mx-auto">
+            <div class="relative group/search">
+                <div
+                    class="absolute inset-y-0 left-6 flex items-center pointer-events-none transition-colors group-focus-within/search:text-emerald-500"
+                >
+                    <Search size={18} class="text-gray-500" />
+                </div>
+                <input
+                    type="text"
+                    bind:value={searchQuery}
+                    placeholder="Search articles, tags, or categories..."
+                    class="w-full bg-brand-charcoal border border-white/10 rounded-full py-4 pl-14 pr-14 text-white placeholder:text-gray-600 focus:outline-none focus:border-brand-accent/40 transition-all shadow-2xl"
+                />
+                {#if searchQuery}
+                    <button
+                        onclick={() => (searchQuery = "")}
+                        class="absolute inset-y-0 right-6 flex items-center text-gray-500 hover:text-white transition-colors"
+                    >
+                        <X size={18} />
+                    </button>
+                {/if}
             </div>
-            <input
-                type="text"
-                bind:value={searchQuery}
-                placeholder="Search articles, tags, or categories..."
-                class="w-full bg-brand-charcoal border border-white/10 rounded-full py-4 pl-14 pr-8 text-white placeholder:text-gray-600 focus:outline-none focus:border-brand-accent/40 transition-all shadow-2xl"
-            />
+
+            <!-- Tag Cloud -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                {#each allTags as tag}
+                    <button
+                        onclick={() => (selectedTag = tag)}
+                        class="px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 border
+                            {selectedTag === tag
+                            ? 'bg-brand-accent/20 border-brand-accent/50 text-brand-accent shadow-[0_0_15px_rgba(16,185,129,0.2)]'
+                            : 'bg-white/[0.03] border-white/5 text-gray-500 hover:bg-white/[0.05] hover:border-white/10 hover:text-gray-300'}"
+                    >
+                        {tag}
+                    </button>
+                {/each}
+            </div>
         </div>
 
         <!-- Blog Grid -->
@@ -180,7 +222,7 @@
             {#if filteredPosts.length === 0}
                 <div class="col-span-full py-20 text-center" use:reveal>
                     <p class="text-gray-500 text-lg">
-                        No articles found matching your search.
+                        No articles found matching "{searchQuery}" or tag "{selectedTag}".
                     </p>
                 </div>
             {/if}

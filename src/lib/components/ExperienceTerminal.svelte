@@ -2,11 +2,17 @@
     import { Activity, HelpCircle, Keyboard } from "lucide-svelte";
     import { tick } from "svelte";
 
-    let { experiences = [] } = $props();
+    let { experiences = [], skills = [] } = $props();
 
     let command = $state("");
     let inputElement: HTMLInputElement;
-    let history = $state([
+    type HistoryEntry = {
+        type: "input" | "output" | "tech";
+        content?: string;
+        skills?: any[];
+    };
+
+    let history = $state<HistoryEntry[]>([
         { type: "output", content: "CV_OS BOOT SEQUENCE COMPLETE..." },
         {
             type: "output",
@@ -73,7 +79,7 @@
         switch (mainCmd) {
             case "help":
                 response =
-                    "SYSTEM_COMMANDS:\n  ls        - Directory of experience\n  cat [id]  - Read file data\n  whoami    - Access profile\n  clear     - Wipe console\n  contact   - Signal comms\n  exit      - Terminate session";
+                    "moueen togarvi // bwn, pk\n-------------------------------------\nsystem_commands:\n  ls    - experience\n  cat   - view log\n  who   - identity\n  tech  - stack\n  mail  - contact\n  clear - reset";
                 break;
             case "ls":
                 if (experiences && experiences.length > 0) {
@@ -91,12 +97,17 @@
                 history = [];
                 command = "";
                 return;
-            case "whoami":
-                response = "M_TOGARVI // AUTH_LEVEL: MASTER_ARCHITECT";
+            case "tech":
+            case "stack":
+                response = "ACCESSING_TECH_VAULT...";
                 break;
-            case "contact":
+            case "who":
                 response =
-                    "DISPATCHING COMMS:\nEmail: contact@moueen.dev\nGitHub: /Moueen-Togarvi\nLinkedIn: /in/moueentogarvi";
+                    "name: Moueen Togarvi // address: Bahawalnagar,Punjab, Pakistan // rank: Web Developer";
+                break;
+            case "mail":
+                response =
+                    "DISPATCHING COMMS:\nEmail: moueenuddintogarvi41@gmail.com\nGitHub: /Moueen-Togarvi\nLinkedIn: /in/moueentogarvi";
                 break;
             case "cat":
                 if (args[1]) {
@@ -127,6 +138,14 @@ ${exp.description || "NO_DESC_AVAIL"}`;
 
         command = "";
         try {
+            if (response === "ACCESSING_TECH_VAULT...") {
+                history = [
+                    ...history,
+                    { type: "output", content: response },
+                    { type: "tech", skills: skills },
+                ];
+                return;
+            }
             if (response) {
                 await typeOutput(response);
             }
@@ -139,6 +158,43 @@ ${exp.description || "NO_DESC_AVAIL"}`;
         inputElement?.focus();
         isInputFocused = true;
     }
+
+    /* Ghost Command Typewriter Logic */
+    const suggestedCommands = ["ls", "who", "tech", "mail", "clear"];
+    let ghostText = $state("");
+    let currentGhostIndex = 0;
+    let isDeleting = false;
+    let typeSpeed = 150;
+
+    $effect(() => {
+        let timer: any;
+        const tick = () => {
+            const currentFullText = suggestedCommands[currentGhostIndex];
+
+            if (isDeleting) {
+                ghostText = currentFullText.substring(0, ghostText.length - 1);
+                typeSpeed = 100;
+            } else {
+                ghostText = currentFullText.substring(0, ghostText.length + 1);
+                typeSpeed = 200;
+            }
+
+            if (!isDeleting && ghostText === currentFullText) {
+                isDeleting = true;
+                typeSpeed = 2000; // Pause at end
+            } else if (isDeleting && ghostText === "") {
+                isDeleting = false;
+                currentGhostIndex =
+                    (currentGhostIndex + 1) % suggestedCommands.length;
+                typeSpeed = 500; // Pause before next
+            }
+
+            timer = setTimeout(tick, typeSpeed);
+        };
+
+        timer = setTimeout(tick, typeSpeed);
+        return () => clearTimeout(timer);
+    });
 </script>
 
 <div
@@ -183,24 +239,56 @@ ${exp.description || "NO_DESC_AVAIL"}`;
                     onfocus={() => (isInputFocused = true)}
                     onblur={() => (isInputFocused = false)}
                     type="text"
-                    class="w-full bg-transparent border-none outline-none text-white placeholder-emerald-900/30 p-0 focus:ring-0 relative z-10"
+                    class="w-full bg-transparent border-none outline-none text-white p-0 focus:ring-0 relative z-10"
                     autocomplete="off"
                     spellcheck="false"
-                    placeholder="CLICK_TO_INTERACT..."
                 />
+
+                {#if !isInputFocused && !command}
+                    <div
+                        class="absolute left-[13px] pointer-events-none text-emerald-500/30 flex items-center"
+                    >
+                        {ghostText}
+                        <div
+                            class="w-2 h-4 bg-emerald-500/40 ml-0.5 animate-pulse"
+                        ></div>
+                    </div>
+                {/if}
 
                 {#if !isInputFocused && !command}
                     <!-- Animated Connection Line for Input Hint -->
                     <svg
-                        class="absolute -top-10 left-10 w-20 h-10 pointer-events-none overflow-visible"
+                        class="absolute -top-12 left-1/2 -translate-x-1/2 w-[150px] h-[50px] pointer-events-none overflow-visible z-0"
                     >
+                        <!-- Main Path (Permanent Soft Pulse) -->
                         <path
-                            d="M 40 0 L 10 30"
+                            d="M 75 -2 C 75 15, 20 15, 10 42"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1"
+                            class="text-emerald-500/10"
+                            stroke-dasharray="2 2"
+                        />
+                        <!-- Animated Draw Path -->
+                        <path
+                            d="M 75 -2 C 75 15, 20 15, 10 42"
                             fill="none"
                             stroke="currentColor"
                             stroke-width="1.5"
-                            class="text-emerald-500/40 animate-[draw_2s_infinite]"
+                            class="text-emerald-500/40 animate-[draw_4s_infinite]"
                             stroke-dasharray="4 4"
+                        />
+                        <circle
+                            cx="75"
+                            cy="-2"
+                            r="3"
+                            class="fill-emerald-500/40 animate-pulse"
+                        />
+                        <circle
+                            cx="75"
+                            cy="-2"
+                            r="6"
+                            class="stroke-emerald-500/20 fill-none animate-ping"
                         />
                     </svg>
                 {/if}
@@ -262,6 +350,28 @@ ${exp.description || "NO_DESC_AVAIL"}`;
                             >{log.content}</span
                         >
                     </div>
+                {:else if log.type === "tech"}
+                    <div
+                        class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-4 px-4 border-l-2 border-emerald-500/10 bg-emerald-500/[0.02] rounded-r-xl"
+                    >
+                        {#each log.skills as skill}
+                            <div class="flex items-center gap-2 group/skill">
+                                <div
+                                    class="w-6 h-6 rounded bg-black border border-white/5 flex items-center justify-center group-hover/skill:border-emerald-500/30 transition-colors"
+                                >
+                                    <img
+                                        src={skill.icon}
+                                        alt={skill.name}
+                                        class="w-4 h-4 object-contain"
+                                    />
+                                </div>
+                                <span
+                                    class="text-[9px] text-gray-400 group-hover/skill:text-emerald-400 transition-colors"
+                                    >{skill.name}</span
+                                >
+                            </div>
+                        {/each}
+                    </div>
                 {:else}
                     <div
                         class="whitespace-pre-wrap text-emerald-400/90 leading-relaxed pl-4 border-l-2 border-emerald-500/20"
@@ -283,14 +393,14 @@ ${exp.description || "NO_DESC_AVAIL"}`;
                     <div class="relative">
                         <!-- Animated Connection Line for Help Hint -->
                         <svg
-                            class="absolute -top-6 right-10 w-10 h-10 pointer-events-none overflow-visible"
+                            class="absolute -top-10 right-4 w-10 h-10 pointer-events-none overflow-visible"
                         >
                             <path
-                                d="M 0 0 Q 20 10 20 30"
+                                d="M 0 0 C 20 5, 10 25, 0 35"
                                 fill="none"
                                 stroke="currentColor"
                                 stroke-width="1.5"
-                                class="text-emerald-500/40 animate-[draw_2s_infinite]"
+                                class="text-emerald-500/20 animate-[draw_2s_infinite]"
                                 stroke-dasharray="4 4"
                             />
                         </svg>
@@ -306,7 +416,7 @@ ${exp.description || "NO_DESC_AVAIL"}`;
                 {/if}
 
                 <div
-                    class="bg-black/95 backdrop-blur-md border border-emerald-500/30 rounded-lg p-3 text-[9px] text-emerald-500/70 uppercase tracking-widest flex flex-col gap-2 shadow-[0_0_20px_rgba(16,185,129,0.15)] relative overflow-hidden group/guide"
+                    class="bg-black/95 backdrop-blur-md border border-emerald-500/30 rounded-lg p-3 text-[9px] text-emerald-500/70 uppercase tracking-widest flex flex-col gap-2 shadow-[0_0_20px_rgba(16,185,129,0.15)] relative overflow-hidden group/guide animate-[reveal-hardware_0.5s_ease-out]"
                 >
                     <div
                         class="absolute inset-0 bg-emerald-500/5 animate-[pulse-glow_4s_infinite] pointer-events-none"
@@ -318,7 +428,7 @@ ${exp.description || "NO_DESC_AVAIL"}`;
                         <div class="relative">
                             <HelpCircle
                                 size={12}
-                                class="text-emerald-500 animate-[bounce-subtle_2s_infinite]"
+                                class="text-emerald-500 animate-bounce-subtle"
                             />
                             <div
                                 class="absolute inset-x-0 bottom-0 h-[2px] bg-emerald-500/30 blur-[2px]"
@@ -330,26 +440,34 @@ ${exp.description || "NO_DESC_AVAIL"}`;
                         >
                     </div>
 
-                    <div class="grid grid-cols-2 gap-x-4 gap-y-1 relative z-10">
-                        <div class="flex justify-between gap-1.5">
-                            <span class="text-emerald-400 font-bold">ls</span>
-                            <span class="text-gray-600">list</span>
-                        </div>
-                        <div class="flex justify-between gap-1.5">
-                            <span class="text-emerald-400 font-bold">cat</span>
-                            <span class="text-gray-600">view</span>
-                        </div>
-                        <div class="flex justify-between gap-1.5">
-                            <span class="text-emerald-400 font-bold">clear</span
-                            >
-                            <span class="text-gray-600">reset</span>
-                        </div>
-                        <div class="flex justify-between gap-1.5">
-                            <span class="text-emerald-400 font-bold"
-                                >whoami</span
-                            >
-                            <span class="text-gray-600">user</span>
-                        </div>
+                    <div
+                        class="grid grid-cols-3 gap-x-2 gap-y-1 relative z-10 opacity-80"
+                    >
+                        <span class="text-emerald-400 font-bold lowercase"
+                            >ls</span
+                        >
+                        <span class="text-emerald-400 font-bold lowercase"
+                            >who</span
+                        >
+                        <span class="text-emerald-400 font-bold lowercase"
+                            >tech</span
+                        >
+                        <span class="text-emerald-400 font-bold lowercase"
+                            >mail</span
+                        >
+                        <span class="text-emerald-400 font-bold lowercase"
+                            >cat</span
+                        >
+                        <span class="text-emerald-400 font-bold lowercase"
+                            >clear</span
+                        >
+                    </div>
+
+                    <!-- Personal Branding in Help Section -->
+                    <div
+                        class="mt-1 pt-1.5 border-t border-emerald-500/10 text-[7px] text-emerald-500/40 font-mono relative z-10 uppercase"
+                    >
+                        owner: moueen_t // loc: karachi_pk
                     </div>
                 </div>
             </div>
@@ -375,20 +493,25 @@ ${exp.description || "NO_DESC_AVAIL"}`;
     }
 
     @keyframes terminal-flicker {
-        0% {
-            opacity: 0.01;
-        }
-        5% {
-            opacity: 0.02;
-        }
-        15% {
-            opacity: 0.03;
-        }
-        30% {
-            opacity: 0.01;
-        }
+        0%,
         100% {
             opacity: 0.02;
+        }
+        50% {
+            opacity: 0.04;
+        }
+    }
+
+    @keyframes reveal-hardware {
+        0% {
+            transform: scale(0.95) translateY(10px);
+            opacity: 0;
+            filter: blur(10px);
+        }
+        100% {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            filter: blur(0);
         }
     }
     .animate-terminal-flicker {

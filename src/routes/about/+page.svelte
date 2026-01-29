@@ -238,7 +238,7 @@
         // Reactive Initialization
         const getQuote = (idx: number) => {
             const t = displayTestimonials[idx];
-            return t?.text || t?.quote || "Excellent work!";
+            return t?.text || "Excellent work!";
         };
         const getAuthor = (idx: number) =>
             displayTestimonials[idx]?.name || "@client";
@@ -476,7 +476,6 @@
                             >
                                 Bhawalnagar, Punjab, Pakistan
                             </span>
-                         
                         </div>
                     </div>
                 </div>
@@ -997,60 +996,7 @@
             </h2>
             <!-- Cyberdeck Terminal Placement -->
             <div class="h-[400px] max-w-4xl mx-auto">
-                <ExperienceTerminal experiences={experienceLog} />
-            </div>
-        </div>
-
-        <!-- Section Separator with Continuous Light Animation -->
-        <div class="relative h-[2px] w-full overflow-hidden my-24 group/sep">
-            <div
-                class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"
-            ></div>
-            <div
-                class="absolute inset-0 bg-gradient-to-r from-transparent via-brand-accent/40 via-white/20 via-brand-accent/40 to-transparent animate-shimmer-fast opacity-50 group-hover/sep:opacity-100 transition-opacity duration-500"
-            ></div>
-        </div>
-
-        <!-- NEW: Tech Stack & Tools (Categorized) -->
-        <div class="mt-32">
-            <h2
-                class="text-3xl font-black text-white mb-12 flex items-center gap-4"
-            >
-                <Zap class="text-brand-accent" />
-                Tech Stack & Tools
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {#each categories as category, i}
-                    <div
-                        use:reveal={{ delay: i * 150 }}
-                        class="p-8 rounded-[32px] bg-brand-charcoal border border-white/5 space-y-6"
-                    >
-                        <h3
-                            class="text-xs font-black text-gray-500 uppercase tracking-[0.2em]"
-                        >
-                            {category}
-                        </h3>
-                        <div class="grid grid-cols-2 gap-4">
-                            {#each getSkillsByCategory(category) as skill}
-                                <div
-                                    class="group flex flex-col items-center gap-3 p-4 rounded-2xl bg-white/2 hover:bg-white/5 border border-white/5 transition-all text-center"
-                                >
-                                    {#if skill.icon}
-                                        <img
-                                            src={skill.icon}
-                                            alt={skill.name}
-                                            class={`w-8 h-8 object-contain ${skill.invertIcon ? "invert brightness-0" : ""}`}
-                                        />
-                                    {/if}
-                                    <span
-                                        class="text-xs font-bold text-white tracking-wide"
-                                        >{skill.name}</span
-                                    >
-                                </div>
-                            {/each}
-                        </div>
-                    </div>
-                {/each}
+                <ExperienceTerminal experiences={experienceLog} {skills} />
             </div>
         </div>
 
