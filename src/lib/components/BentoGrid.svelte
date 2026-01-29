@@ -16,6 +16,8 @@
         Download,
         Copy,
         Check,
+        Coffee,
+        Bug,
     } from "lucide-svelte";
     import { onMount } from "svelte";
     import { reveal } from "$lib/actions/reveal";
@@ -148,30 +150,52 @@
         }).format(new Date());
     }
 
-    /* Testimonials Typewriter Logic */
+    // --- Stats Command Data ---
+    let stats = $state({
+        loc: 1450231,
+        coffee: 4021,
+        bugs: 99,
+    });
+    // Track update state for animations
+    let statUpdates = $state({
+        loc: false,
+        coffee: false,
+        bugs: false,
+    });
+    let currentStatIndex = $state(0);
+    let batteryLevel = $state(85);
 
-    let displayQuote1 = $state("");
-    let displayAuthor1 = $state("");
-    let displayQuote2 = $state("");
-    let displayAuthor2 = $state("");
+    // --- Live Commit Feed Data ---
+    const commits = [
+        "Updated Navbar.svelte",
+        "Fixed API latency check",
+        "Refactored Hero Component",
+        "Optimized database queries",
+        "Added dark mode support",
+        "Merged pull request #42",
+        "Updated dependencies",
+        "Fixed mobile responsiveness",
+        "Deploying to production...",
+        "Running integration tests",
+        "Patching security vulnerability",
+        "Compiling assets...",
+        "Garbage collection triggered",
+        "Resolving merge conflicts",
+        "Updating server config",
+        "Fetching remote upstream",
+    ];
+    let activeCommitIndex = $state(0);
 
-    // Typewriter Effect Function
-    function typeWriter(
-        text: string,
-        callback: (str: string) => void,
-        speed = 30,
-    ) {
-        let i = 0;
-        callback(""); // Clear first
-        const interval = setInterval(() => {
-            if (i < text.length) {
-                callback(text.substring(0, i + 1));
-                i++;
-            } else {
-                clearInterval(interval);
-            }
-        }, speed);
-        return interval;
+    /* Copy Email Functionality */
+    let copied = $state(false);
+    const email = $derived(profile?.email || "contact@moueen.dev");
+
+    function copyEmail() {
+        navigator.clipboard.writeText(email);
+        copied = true;
+        setTimeout(() => {
+            copied = false;
+        }, 2000);
     }
 
     /* Animation Management */
@@ -197,6 +221,40 @@
             }
         }, 4000);
 
+        // Stats Loop - Make it look alive
+        const statsInterval = setInterval(() => {
+            currentStatIndex = (currentStatIndex + 1) % 3;
+
+            // LOC Update (Frequent)
+            if (Math.random() > 0.3) {
+                stats.loc += Math.floor(Math.random() * 12);
+                statUpdates.loc = true;
+                setTimeout(() => (statUpdates.loc = false), 300);
+            }
+
+            // Coffee Update (Occasional)
+            if (Math.random() > 0.5) {
+                stats.coffee += 1;
+                statUpdates.coffee = true;
+                setTimeout(() => (statUpdates.coffee = false), 500);
+            }
+
+            // Bugs Update (Rare & Fluctuation)
+            if (Math.random() > 0.7) {
+                stats.bugs = Math.max(
+                    0,
+                    stats.bugs + (Math.random() > 0.5 ? -1 : 1),
+                );
+                statUpdates.bugs = true;
+                setTimeout(() => (statUpdates.bugs = false), 500);
+            }
+        }, 1500);
+
+        // Commit Feed Loop - Faster updates
+        const commitInterval = setInterval(() => {
+            activeCommitIndex = (activeCommitIndex + 1) % commits.length;
+        }, 2000);
+
         // Stack Loop
         const stackInterval = setInterval(() => {
             if (skills.length > 0) {
@@ -213,79 +271,16 @@
             }
         }, 2000);
 
-        // Testimonials Logic
-        let q1Index = 0;
-        let q2Index = 1;
-
-        // Reactive Initialization
-        const getQuote = (idx: number) => {
-            const t = testimonials[idx];
-            return t?.text || t?.quote || "Excellent work!";
-        };
-        const getAuthor = (idx: number) => testimonials[idx]?.name || "@client";
-
-        // Initialize with data or fallbacks immediately
-        if (testimonials.length > 0) {
-            displayQuote1 = getQuote(0);
-            displayAuthor1 = getAuthor(0);
-            if (testimonials.length > 1) {
-                displayQuote2 = getQuote(1);
-                displayAuthor2 = getAuthor(1);
-            } else {
-                // If only 1 testimonial, duplicate it for the second card or use fallback
-                displayQuote2 = "Highly recommended.";
-                displayAuthor2 = "@user";
-            }
-        } else {
-            // Hard fallback if no data
-            displayQuote1 = "Excellent work!";
-            displayAuthor1 = "@client";
-            displayQuote2 = "Highly recommended.";
-            displayAuthor2 = "@user";
-        }
-
-        const timer1 = setInterval(() => {
-            if (testimonials.length > 1) {
-                q1Index = (q1Index + 1) % testimonials.length;
-                if (q1Index === q2Index)
-                    q1Index = (q1Index + 1) % testimonials.length;
-                displayAuthor1 = getAuthor(q1Index);
-                typeWriter(getQuote(q1Index), (str) => (displayQuote1 = str));
-            }
-        }, 6000);
-
-        const timer2 = setInterval(() => {
-            if (testimonials.length > 1) {
-                q2Index = (q2Index + 1) % testimonials.length;
-                if (q2Index === q1Index)
-                    q2Index = (q2Index + 1) % testimonials.length;
-                displayAuthor2 = getAuthor(q2Index);
-                typeWriter(getQuote(q2Index), (str) => (displayQuote2 = str));
-            }
-        }, 7000);
-
         return () => {
             clearInterval(timeInterval);
-            clearInterval(countInterval); // Added cleanup!
+            clearInterval(countInterval);
             clearInterval(roleInterval);
             clearInterval(stackInterval);
             clearInterval(focusInterval);
-            clearInterval(timer1);
-            clearInterval(timer2);
+            clearInterval(statsInterval);
+            clearInterval(commitInterval);
         };
     });
-
-    /* Copy Email Functionality */
-    let copied = $state(false);
-    const email = $derived(profile?.email || "contact@moueen.dev");
-
-    function copyEmail() {
-        navigator.clipboard.writeText(email);
-        copied = true;
-        setTimeout(() => {
-            copied = false;
-        }, 2000);
-    }
 </script>
 
 <section
@@ -340,38 +335,40 @@
 
             <!-- LEFT SIDE: Identity & Status (40%) -->
             <div
-                class="relative z-10 w-full md:w-[40%] p-8 flex flex-col justify-between border-b md:border-b-0 md:border-r border-white/5 bg-brand-charcoal"
+                class="relative z-10 w-full md:w-[40%] px-8 pt-8 pb-5 flex flex-col justify-end gap-4 border-b md:border-b-0 md:border-r border-white/5 bg-brand-charcoal"
             >
-                <!-- Status -->
-                <div class="flex items-center gap-2 mb-2">
-                    <span class="relative flex h-2.5 w-2.5">
-                        <span
-                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"
-                        ></span>
-                        <span
-                            class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"
-                        ></span>
-                    </span>
-                    <span
-                        class="text-xs font-bold text-gray-400 uppercase tracking-widest"
-                        >Available</span
-                    >
-                </div>
-
-                <!-- Identity -->
+                <!-- Status & Identity Grouped at Bottom -->
                 <div>
+                    <!-- Status moved here to stack with name -->
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"
+                            ></span>
+                            <span
+                                class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"
+                            ></span>
+                        </span>
+                        <span
+                            class="text-xs font-bold text-gray-400 uppercase tracking-widest"
+                            >Available</span
+                        >
+                    </div>
+
                     <h1
-                        class="text-5xl md:text-6xl font-black text-white leading-[0.9] tracking-tighter mb-2"
+                        class="text-5xl md:text-6xl font-black text-white leading-[0.9] tracking-tighter mb-4"
                     >
                         {profile?.name?.split(" ")[0] || "MOUEEN"}<br /><span
                             class="text-gray-500"
                             >{profile?.name?.split(" ")[1] || "TOGARVI"}</span
                         >
                     </h1>
-                    <div class="h-1 w-12 bg-white mb-2 animate-bounce-x"></div>
+                    <div
+                        class="h-1 w-12 bg-white mb-2 top-10 animate-bounce-x"
+                    ></div>
 
                     <!-- Animated Roles (Hide & Seek / Lazy Loop) -->
-                    <div class="relative h-12 overflow-hidden mb-2">
+                    <div class="relative h-12 overflow-hidden top-3">
                         {#key currentRoleIndex}
                             <div
                                 in:fly={{ y: 20, duration: 800, delay: 200 }}
@@ -390,20 +387,6 @@
                                 </p>
                             </div>
                         {/key}
-                    </div>
-
-                    <!-- Decorative Detail (Real-time Clock) - Now Grouped Here -->
-                    <div class="hidden md:flex flex-col items-start gap-1">
-                        <span
-                            class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] text-emerald-500 font-bold font-mono"
-                        >
-                            BAHAWALNGAR, PUNJAB, PAKISTAN
-                        </span>
-                        <span
-                            class="text-[10px] text-gray-400 font-semibold font-mono pl-1"
-                        >
-                            {currentTime}
-                        </span>
                     </div>
                 </div>
             </div>
@@ -634,66 +617,146 @@
             </div>
         </div>
 
-        <!-- 3. Testimonials (Quote Cards with Cursors - Reference Style) -->
+        <!-- 3. Live Activity & Stats Command (Merged) -->
         <div
             bind:this={cards[2]}
             use:reveal={{ delay: 200 }}
-            class="md:col-span-2 md:row-span-1 relative h-64 w-full overflow-visible group"
+            class="md:col-span-2 md:row-span-1 relative h-64 w-full bg-brand-charcoal rounded-3xl border border-white/10 p-0 flex flex-col overflow-hidden group spotlight-card"
         >
-            <!-- Animated Floating Cards -->
-            <div
-                class="relative top-5 w-full h-full flex items-center justify-center pointer-events-none"
-            >
-                <!-- Quote 1 (Top Left - Tilted Left) -->
-                <div
-                    class="absolute top-5 left-0 md:left-6 bg-brand-charcoal hover:bg-white/10 border border-white/10 p-6 rounded-2xl shadow-2xl transform -rotate-1 transition-all hover:scale-105 hover:-rotate-6 hover:z-20 w-64 animate-float-slow pointer-events-auto group/card1"
-                >
-                    <p
-                        class="text-white text-lg font-medium leading-relaxed mb-4 min-h-[84px]"
-                    >
-                        "{displayQuote1}"
-                        <span class="animate-pulse">|</span>
-                    </p>
-                    <p class="text-emerald-500 text-sm text-right">
-                        @{displayAuthor1}
-                    </p>
+            <div class="spotlight-overlay"></div>
 
-                    <!-- Decorative Cursor -->
-                    <svg
-                        class="absolute -bottom-6 -right-6 w-8 h-8 text-white drop-shadow-lg transform rotate-180"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        ><path
-                            d="M12 2L1 21h22L12 2zm0 4.5l6 14H6l6-14z"
-                            opacity="0"
-                        /><path
-                            d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87a.45.45 0 0 0 .35-.73l-13.28-12.2a.5.5 0 0 0-.85.35z"
-                        /></svg
+            <!-- Top Half: Live Feed -->
+            <div
+                class="flex-1 p-6 pb-2 overflow-hidden flex flex-col justify-center relative z-10"
+            >
+                <!-- Header -->
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2 text-gray-400">
+                        <Terminal size={14} class="text-emerald-500" />
+                        <span
+                            class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-500"
+                            >Live Activity</span
+                        >
+                    </div>
+                    <div
+                        class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20"
                     >
+                        <span class="relative flex h-1.5 w-1.5">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+                            ></span>
+                            <span
+                                class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"
+                            ></span>
+                        </span>
+                        <span
+                            class="text-[9px] font-bold text-emerald-500 uppercase"
+                            >Updating</span
+                        >
+                    </div>
                 </div>
 
-                <!-- Quote 2 (Bottom Right - Tilted Right) -->
-                <div
-                    class="absolute bottom-0 right-0 md:right-6 bg-brand-charcoal hover:bg-white/10 border border-white/10 p-6 rounded-2xl shadow-2xl transform rotate-6 transition-all hover:scale-105 hover:rotate-3 hover:z-20 w-64 animate-float-delayed pointer-events-auto group/card2"
-                >
-                    <p
-                        class="text-white text-lg font-medium leading-relaxed mb-4 min-h-[84px]"
-                    >
-                        "{displayQuote2}"
-                        <span class="animate-pulse">|</span>
-                    </p>
-                    <p class="text-emerald-500 text-sm text-right">
-                        @{displayAuthor2}
-                    </p>
+                <!-- Feed List -->
+                <div class="space-y-3 flex-1">
+                    {#each commits as commit, i}
+                        <!-- Only show top 2 or 3 to fit -->
+                        {#if i < 3}
+                            <div
+                                class="transition-all duration-500 flex items-center gap-3 {i ===
+                                activeCommitIndex
+                                    ? 'opacity-100 translate-x-0'
+                                    : 'opacity-40 translate-x-0'}"
+                            >
+                                <span
+                                    class="w-1.5 h-1.5 rounded-full shrink-0 {i ===
+                                    activeCommitIndex
+                                        ? 'bg-emerald-500 animate-pulse'
+                                        : 'bg-gray-700'}"
+                                ></span>
+                                <span
+                                    class="text-xs md:text-sm font-mono text-gray-300 truncate"
+                                    >{commit}</span
+                                >
+                            </div>
+                        {/if}
+                    {/each}
+                </div>
+            </div>
 
-                    <!-- Decorative Cursor -->
-                    <svg
-                        class="absolute -top-6 -left-6 w-2 h-2 text-white drop-shadow-lg transform -rotate-12"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        ><path
-                            d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87a.45.45 0 0 0 .35-.73l-13.28-12.2a.5.5 0 0 0-.85.35z"
-                        /></svg
+            <!-- Bottom Half: System Status Footer (Unified Design) -->
+            <div
+                class="relative z-10 grid grid-cols-3 bg-black/40 backdrop-blur-md border-t border-white/5"
+            >
+                <!-- LOC -->
+                <div
+                    class="py-3 flex flex-col items-center justify-center border-r border-white/5 group/stat hover:bg-white/[0.02] transition-colors"
+                >
+                    <div
+                        class="flex items-center gap-1.5 mb-0.5 transition-all duration-300 {statUpdates.loc
+                            ? 'text-emerald-400 scale-110'
+                            : 'text-gray-500 group-hover/stat:text-emerald-500'}"
+                    >
+                        <Code2
+                            size={12}
+                            class={statUpdates.loc ? "animate-pulse" : ""}
+                        />
+                        <span
+                            class="text-[9px] font-bold uppercase tracking-wider"
+                            >Code</span
+                        >
+                    </div>
+                    <span
+                        class="text-sm font-bold text-white font-mono tracking-tight transition-all duration-300 {statUpdates.loc
+                            ? 'text-emerald-400'
+                            : ''}">{(stats.loc / 1000).toFixed(1)}k</span
+                    >
+                </div>
+                <!-- Tea -->
+                <div
+                    class="py-3 flex flex-col items-center justify-center border-r border-white/5 group/stat hover:bg-white/[0.02] transition-colors"
+                >
+                    <div
+                        class="flex items-center gap-1.5 mb-0.5 transition-all duration-300 {statUpdates.coffee
+                            ? 'text-amber-400 scale-110'
+                            : 'text-gray-500 group-hover/stat:text-emerald-500'}"
+                    >
+                        <Coffee
+                            size={12}
+                            class={statUpdates.coffee ? "animate-bounce" : ""}
+                        />
+                        <span
+                            class="text-[9px] font-bold uppercase tracking-wider"
+                            >Tea</span
+                        >
+                    </div>
+                    <span
+                        class="text-sm font-bold text-white font-mono tracking-tight transition-all duration-300 {statUpdates.coffee
+                            ? 'text-amber-400'
+                            : ''}">{stats.coffee.toLocaleString()}</span
+                    >
+                </div>
+                <!-- Bugs -->
+                <div
+                    class="py-3 flex flex-col items-center justify-center group/stat hover:bg-white/[0.02] transition-colors"
+                >
+                    <div
+                        class="flex items-center gap-1.5 mb-0.5 transition-all duration-300 {statUpdates.bugs
+                            ? 'text-red-400 scale-110'
+                            : 'text-gray-500 group-hover/stat:text-emerald-500'}"
+                    >
+                        <Bug
+                            size={12}
+                            class={statUpdates.bugs ? "animate-pulse" : ""}
+                        />
+                        <span
+                            class="text-[9px] font-bold uppercase tracking-wider"
+                            >Bugs</span
+                        >
+                    </div>
+                    <span
+                        class="text-sm font-bold text-white font-mono tracking-tight transition-all duration-300 {statUpdates.bugs
+                            ? 'text-red-400'
+                            : ''}">∞</span
                     >
                 </div>
             </div>
@@ -705,7 +768,7 @@
             use:reveal={{ delay: 250 }}
             href="https://github.com/Moueen-Togarvi"
             target="_blank"
-            class="md:col-span-4 md:row-span-2 relative rounded-[32px] bg-brand-charcoal hover:bg-white/5 border border-white/5 p-8 flex flex-col md:flex-row justify-between overflow-hidden spotlight-card group cursor-pointer gap-6 transition-colors duration-300"
+            class="md:col-span-4 md:row-span-1 relative h-64 rounded-[32px] bg-brand-charcoal hover:bg-white/5 border border-white/5 p-6 flex flex-col md:flex-row justify-between overflow-hidden spotlight-card group cursor-pointer gap-6 transition-colors duration-300"
         >
             <div class="spotlight-overlay"></div>
 

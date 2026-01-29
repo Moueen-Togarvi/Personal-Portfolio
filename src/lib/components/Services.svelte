@@ -82,7 +82,7 @@
                         class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"
                     ></span>
                 </span>
-                Full Stack Developer
+                Our Services
             </div>
             <h2
                 class="text-5xl md:text-7xl font-black tracking-tighter min-h-[1.2em] flex items-center text-white"
