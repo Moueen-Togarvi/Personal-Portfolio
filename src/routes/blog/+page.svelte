@@ -63,7 +63,7 @@
 </svelte:head>
 
 <div
-    class="min-h-screen pt-40 pb-24 px-4 bg-brand-black relative overflow-hidden"
+    class="min-h-screen pt-32 sm:pt-40 pb-24 px-4 bg-brand-black relative overflow-hidden"
     onmousemove={handleMouseMove}
     role="region"
     aria-label="Blog Page"
@@ -95,7 +95,7 @@
                 </span>
             </div>
             <h1
-                class="text-5xl md:text-7xl font-black mb-6 tracking-tighter leading-[0.9] text-white"
+                class="text-4xl sm:text-5xl md:text-7xl font-black mb-6 tracking-tighter leading-[0.9] text-white"
             >
                 <span
                     class="font-serif italic font-light tracking-tight bg-gradient-to-r from-white via-gray-400 to-white bg-clip-text text-transparent pb-4 inline-block"

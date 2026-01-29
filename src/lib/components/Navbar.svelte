@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { page } from "$app/stores";
   import { fade, fly } from "svelte/transition";
   import { Github, Linkedin, Search, ArrowRight, Command } from "lucide-svelte";
   import { uiState } from "$lib/state.svelte";
@@ -9,6 +10,7 @@
   let isScrolled = $state(false);
   let showPalette = $state(false);
   let searchQuery = $state("");
+  let showMobileMenu = $state(false);
 
   // Search Options
   const navigationOptions = $derived([
@@ -110,7 +112,7 @@
 <nav class="group z-50">
   <!-- 1. Integrated Navigation Header (Identity + Pill + Utilities) -->
   <div
-    class="fixed top-6 left-0 w-full px-10 flex items-center z-50 pointer-events-none h-12"
+    class="fixed top-6 left-0 w-full px-4 md:px-10 flex items-center z-50 pointer-events-none h-12"
   >
     <!-- LEFT: Author Identity (Perfectly Centered on H-Axis) -->
     <div
@@ -137,7 +139,8 @@
       class:scale-95={isScrolled}
     >
       <div
-        class="backdrop-blur-xl bg-black/20 border border-white/10 rounded-full px-4 py-2 flex items-center justify-between shadow-2xl shadow-black/40 w-full max-w-xl h-11"
+        class="backdrop-blur-xl bg-black/20 border border-white/10 rounded-full px-4 py-2 flex items-center justify-between shadow-2xl shadow-black/40 w-full max-w-xl h-11 transition-all"
+        class:rounded-b-none={showMobileMenu}
       >
         <!-- Left: Logo -->
         <a
@@ -147,21 +150,63 @@
           MT<span class="text-brand-accent">_</span>
         </a>
 
-        <!-- Center: Links -->
         <div
-          class="hidden md:flex items-center gap-4 text-[9px] font-bold text-gray-400 uppercase tracking-[0.12em]"
+          class="hidden md:flex items-center gap-5 text-[11px] font-bold text-gray-400 uppercase tracking-[0.15em]"
         >
-          <a href="/" class="hover:text-emerald-400 transition-colors">Home</a>
-          <a href="/about" class="hover:text-emerald-400 transition-colors"
-            >About</a
+          <a
+            href="/"
+            class="transition-all hover:text-emerald-400 {$page.url.pathname ===
+            '/'
+              ? 'text-white'
+              : ''}">Home</a
           >
-          <a href="/work" class="hover:text-emerald-400 transition-colors"
-            >Work</a
+          <a
+            href="/about"
+            class="transition-all hover:text-emerald-400 {$page.url.pathname ===
+            '/about'
+              ? 'text-white'
+              : ''}">About</a
           >
-          <a href="/blog" class="hover:text-emerald-400 transition-colors"
-            >Blog</a
+          <a
+            href="/work"
+            class="transition-all hover:text-emerald-400 {$page.url.pathname.startsWith(
+              '/work',
+            )
+              ? 'text-white'
+              : ''}">Work</a
+          >
+          <a
+            href="/blog"
+            class="transition-all hover:text-emerald-400 {$page.url.pathname.startsWith(
+              '/blog',
+            )
+              ? 'text-white'
+              : ''}">Blog</a
           >
         </div>
+
+        <!-- Mobile Trigger -->
+        <button
+          onclick={() => (showMobileMenu = !showMobileMenu)}
+          class="md:hidden flex items-center gap-2 px-2 h-8 rounded-full bg-white/5 border border-white/10 pointer-events-auto"
+        >
+          <span
+            class="text-[9px] font-black text-gray-400 uppercase tracking-widest"
+            >{showMobileMenu ? "CLOSE" : "MENU"}</span
+          >
+          <div class="flex flex-col gap-1 w-4 h-4 justify-center items-center">
+            <div
+              class="w-full h-[1.5px] bg-white transition-all duration-300 {showMobileMenu
+                ? 'translate-y-[2.5px] rotate-45'
+                : ''}"
+            ></div>
+            <div
+              class="w-full h-[1.5px] bg-white transition-all duration-300 {showMobileMenu
+                ? '-translate-y-[2.5px] -rotate-45'
+                : ''}"
+            ></div>
+          </div>
+        </button>
 
         <!-- Right: Socials & Location -->
         <div class="flex items-center gap-2.5">
@@ -233,139 +278,167 @@
             </span>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- RIGHT: PEEK Toggle (Perfectly Centered on H-Axis) -->
-    <div
-      class="hidden lg:flex items-center justify-end w-80 shrink-0 pointer-events-auto h-full"
-    >
-      <button
-        onclick={() => (uiState.sourcePeekActive = !uiState.sourcePeekActive)}
-        class="flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/5 backdrop-blur-sm transition-all hover:bg-emerald-500/10 active:scale-95 h-10 shadow-lg shadow-emerald-500/5 group"
-      >
-        <span class="relative flex h-1.5 w-1.5">
-          <span
-            class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 {uiState.sourcePeekActive
-              ? 'animate-ping'
-              : ''}"
-          ></span>
-          <span
-            class="relative inline-flex rounded-full h-1.5 w-1.5 {uiState.sourcePeekActive
-              ? 'bg-emerald-500'
-              : 'bg-emerald-500/30'}"
-          ></span>
-        </span>
-        <span
-          class="text-[8px] font-mono text-emerald-400/60 uppercase tracking-widest group-hover:text-emerald-400 transition-colors"
-        >
-          PEEK: {uiState.sourcePeekActive ? "ON" : "OFF"}
-        </span>
-      </button>
-    </div>
-  </div>
-
-  <!-- 4. Command Palette Overlay -->
-  {#if showPalette}
-    <!-- svelte-ignore a11y_click_events_have_key_events -->
-    <!-- svelte-ignore a11y_no_static_element_interactions -->
-    <div
-      class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-start justify-center pt-[15vh] p-4"
-      onclick={() => (showPalette = false)}
-      transition:fade={{ duration: 200 }}
-    >
-      <div
-        class="w-full max-w-xl bg-[#121212] border border-white/10 rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.5)] overflow-hidden"
-        onclick={(e) => e.stopPropagation()}
-        transition:fly={{ y: -20, duration: 300 }}
-      >
-        <!-- Search Input -->
-        <div class="p-4 border-b border-white/5 flex items-center gap-4">
-          <Search class="w-5 h-5 text-emerald-500" />
-          <input
-            type="text"
-            bind:value={searchQuery}
-            placeholder="Search for pages..."
-            class="w-full bg-transparent border-none outline-none text-lg text-white placeholder-gray-600 focus:ring-0"
-            autofocus
-          />
+        <!-- 1.1 Mobile Menu Overlay -->
+        {#if showMobileMenu}
           <div
-            class="px-2 py-1 rounded bg-white/5 border border-white/10 text-[10px] text-gray-500 font-mono"
+            transition:fly={{ y: -10, duration: 400 }}
+            class="absolute top-11 left-0 right-0 mx-auto max-w-xl bg-black/40 backdrop-blur-2xl border-x border-b border-white/10 rounded-b-[24px] overflow-hidden pointer-events-auto md:hidden"
           >
-            ESC
-          </div>
-        </div>
-
-        <!-- Results -->
-        <div class="max-h-[60vh] overflow-y-auto p-2 custom-scrollbar">
-          {#if filteredOptions.length > 0}
-            <div
-              class="px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest"
-            >
-              Navigation
-            </div>
-            {#each filteredOptions as option}
-              <a
-                href={option.href}
-                target={option.external ? "_blank" : "_self"}
-                onclick={() => (showPalette = false)}
-                class="group w-full flex items-center justify-between p-3 rounded-xl hover:bg-white/5 transition-all text-left"
-              >
-                <div class="flex items-center gap-3">
-                  <span
-                    class="text-xl grayscale group-hover:grayscale-0 transition-all"
-                    >{option.icon}</span
-                  >
-                  <span
-                    class="text-sm font-medium text-gray-300 group-hover:text-white"
-                    >{option.title}</span
-                  >
-                </div>
-                <div
-                  class="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity"
+            <div class="flex flex-col p-4 gap-1">
+              {#each navigationOptions.slice(0, 4) as opt}
+                <a
+                  href={opt.href}
+                  onclick={() => (showMobileMenu = false)}
+                  class="flex items-center gap-4 p-3 rounded-xl hover:bg-white/5 transition-colors group"
                 >
-                  <span class="text-[10px] font-mono text-gray-600">GOTO</span>
-                  <ArrowRight class="w-3.5 h-3.5 text-emerald-500" />
-                </div>
-              </a>
-            {/each}
-          {:else}
-            <div class="p-8 text-center flex flex-col items-center gap-3">
-              <span class="text-3xl">🏜️</span>
-              <p class="text-sm text-gray-500">
-                No results found for "{searchQuery}"
-              </p>
-            </div>
-          {/if}
-        </div>
-
-        <!-- Footer -->
-        <div
-          class="p-4 bg-black/20 border-t border-white/5 flex items-center justify-between"
-        >
-          <div class="flex gap-4">
-            <div class="flex items-center gap-1.5 text-[10px] text-gray-500">
-              <kbd
-                class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-mono"
-                >↑↓</kbd
-              >
-              <span>Navigate</span>
-            </div>
-            <div class="flex items-center gap-1.5 text-[10px] text-gray-500">
-              <kbd
-                class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-mono"
-                >ENTER</kbd
-              >
-              <span>Select</span>
+                  <span
+                    class="text-lg opacity-60 group-hover:opacity-100 transition-opacity"
+                    >{opt.icon}</span
+                  >
+                  <span
+                    class="text-xs font-bold text-gray-400 uppercase tracking-widest group-hover:text-white transition-colors"
+                    >{opt.title}</span
+                  >
+                </a>
+              {/each}
             </div>
           </div>
-          <div class="text-[10px] text-emerald-500/50 font-mono italic">
-            Moueen OS v1.0
+        {/if}
+      </div>
+
+      <!-- RIGHT: PEEK Toggle (Perfectly Centered on H-Axis) -->
+      <div
+        class="hidden lg:flex items-center justify-end w-80 shrink-0 pointer-events-auto h-full"
+      >
+        <button
+          onclick={() => (uiState.sourcePeekActive = !uiState.sourcePeekActive)}
+          class="flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/5 backdrop-blur-sm transition-all hover:bg-emerald-500/10 active:scale-95 h-10 shadow-lg shadow-emerald-500/5 group"
+        >
+          <span class="relative flex h-1.5 w-1.5">
+            <span
+              class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 {uiState.sourcePeekActive
+                ? 'animate-ping'
+                : ''}"
+            ></span>
+            <span
+              class="relative inline-flex rounded-full h-1.5 w-1.5 {uiState.sourcePeekActive
+                ? 'bg-emerald-500'
+                : 'bg-emerald-500/30'}"
+            ></span>
+          </span>
+          <span
+            class="text-[8px] font-mono text-emerald-400/60 uppercase tracking-widest group-hover:text-emerald-400 transition-colors"
+          >
+            PEEK: {uiState.sourcePeekActive ? "ON" : "OFF"}
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4. Command Palette Overlay -->
+    {#if showPalette}
+      <!-- svelte-ignore a11y_click_events_have_key_events -->
+      <!-- svelte-ignore a11y_no_static_element_interactions -->
+      <div
+        class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-start justify-center pt-[15vh] p-4"
+        onclick={() => (showPalette = false)}
+        transition:fade={{ duration: 200 }}
+      >
+        <div
+          class="w-full max-w-xl bg-[#121212] border border-white/10 rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.5)] overflow-hidden"
+          onclick={(e) => e.stopPropagation()}
+          transition:fly={{ y: -20, duration: 300 }}
+        >
+          <!-- Search Input -->
+          <div class="p-4 border-b border-white/5 flex items-center gap-4">
+            <Search class="w-5 h-5 text-emerald-500" />
+            <input
+              type="text"
+              bind:value={searchQuery}
+              placeholder="Search for pages..."
+              class="w-full bg-transparent border-none outline-none text-lg text-white placeholder-gray-600 focus:ring-0"
+              autofocus
+            />
+            <div
+              class="px-2 py-1 rounded bg-white/5 border border-white/10 text-[10px] text-gray-500 font-mono"
+            >
+              ESC
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div class="max-h-[60vh] overflow-y-auto p-2 custom-scrollbar">
+            {#if filteredOptions.length > 0}
+              <div
+                class="px-3 py-2 text-[10px] font-bold text-gray-500 uppercase tracking-widest"
+              >
+                Navigation
+              </div>
+              {#each filteredOptions as option}
+                <a
+                  href={option.href}
+                  target={option.external ? "_blank" : "_self"}
+                  onclick={() => (showPalette = false)}
+                  class="group w-full flex items-center justify-between p-3 rounded-xl hover:bg-white/5 transition-all text-left"
+                >
+                  <div class="flex items-center gap-3">
+                    <span
+                      class="text-xl grayscale group-hover:grayscale-0 transition-all"
+                      >{option.icon}</span
+                    >
+                    <span
+                      class="text-sm font-medium text-gray-300 group-hover:text-white"
+                      >{option.title}</span
+                    >
+                  </div>
+                  <div
+                    class="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
+                    <span class="text-[10px] font-mono text-gray-600">GOTO</span
+                    >
+                    <ArrowRight class="w-3.5 h-3.5 text-emerald-500" />
+                  </div>
+                </a>
+              {/each}
+            {:else}
+              <div class="p-8 text-center flex flex-col items-center gap-3">
+                <span class="text-3xl">🏜️</span>
+                <p class="text-sm text-gray-500">
+                  No results found for "{searchQuery}"
+                </p>
+              </div>
+            {/if}
+          </div>
+
+          <!-- Footer -->
+          <div
+            class="p-4 bg-black/20 border-t border-white/5 flex items-center justify-between"
+          >
+            <div class="flex gap-4">
+              <div class="flex items-center gap-1.5 text-[10px] text-gray-500">
+                <kbd
+                  class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-mono"
+                  >↑↓</kbd
+                >
+                <span>Navigate</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-[10px] text-gray-500">
+                <kbd
+                  class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-mono"
+                  >ENTER</kbd
+                >
+                <span>Select</span>
+              </div>
+            </div>
+            <div class="text-[10px] text-emerald-500/50 font-mono italic">
+              Moueen OS v1.0
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  {/if}
+    {/if}
+  </div>
 </nav>
 
 <style>

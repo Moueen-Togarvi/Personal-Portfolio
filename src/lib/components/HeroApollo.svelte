@@ -219,7 +219,7 @@
 
             <!-- Avatar Circle -->
             <div
-                class="relative w-48 h-48 md:w-64 md:h-64 mb-10 rounded-full bg-gradient-to-b from-brand-charcoal to-brand-black p-1 shadow-2xl transition-all duration-700 group-hover:shadow-emerald-500/40 group z-10"
+                class="relative w-40 h-40 sm:w-48 sm:h-48 md:w-64 md:h-64 mb-10 rounded-full bg-gradient-to-b from-brand-charcoal to-brand-black p-1 shadow-2xl transition-all duration-700 group-hover:shadow-emerald-500/40 group z-10"
             >
                 <!-- Particles (Bottom) -->
                 <div
@@ -260,7 +260,7 @@
 
         <!-- Tech Stack Row (Floating below avatar) -->
         <div
-            class="mb-8 -mt-16 mt-1/3 relative z-20 w-full max-w-lg overflow-hidden mask-gradient"
+            class="mb-8 -mt-16 mt-1/3 relative z-20 w-full max-w-[90vw] sm:max-w-lg overflow-hidden mask-gradient"
         >
             <!-- Scrolling Wrapper -->
             <div class="flex gap-4 w-max animate-marquee hover:pause">
@@ -296,7 +296,7 @@
         <!-- Main Typography -->
         <div class="flex flex-col items-center gap-2 relative z-10">
             <h2
-                class="text-4xl md:text-5xl font-medium tracking-tight flex items-center gap-4"
+                class="text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight flex flex-wrap justify-center items-center gap-2 md:gap-4"
             >
                 <span class="text-white">Hi, I'm</span>
                 <span
@@ -308,18 +308,20 @@
                 >
                     {profile?.name?.split(" ")[0] || "Moueen"}
                 </span>
-                <span class="inline-block animate-wave text-4xl">👋</span>
+                <span class="inline-block animate-wave text-3xl sm:text-4xl"
+                    >👋</span
+                >
                 <span
-                    class="text-emerald-500/80 font-code text-3xl tracking-tighter"
+                    class="text-emerald-500/80 font-code text-xl sm:text-3xl tracking-tighter"
                     >I develop</span
                 >
             </h2>
 
             <div
-                class="h-20 md:h-32 flex items-center justify-center overflow-hidden w-full relative"
+                class="h-24 sm:h-20 md:h-32 flex items-center justify-center overflow-hidden w-full relative"
             >
                 <h2
-                    class="text-5xl md:text-7xl font-serif italic font-light tracking-tight mt-4 bg-gradient-to-r from-white via-gray-400 to-white bg-clip-text text-transparent pb-4 inline-block"
+                    class="text-3xl sm:text-5xl md:text-7xl font-serif italic font-light tracking-tight mt-4 bg-gradient-to-r from-white via-gray-400 to-white bg-clip-text text-transparent pb-4 inline-block"
                 >
                     {displayedText}<span class="animate-pulse text-brand-accent"
                         >|</span

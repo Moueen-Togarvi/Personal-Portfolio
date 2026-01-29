@@ -57,7 +57,7 @@
         ></div>
     </div>
 
-    <div class="min-h-screen pt-40 pb-32 px-4 bg-brand-black relative">
+    <div class="min-h-screen pt-32 sm:pt-40 pb-32 px-4 bg-brand-black relative">
         <!-- Background Accents -->
         <div
             class="absolute top-0 right-1/4 w-[500px] h-[500px] bg-brand-accent/5 blur-[120px] rounded-full -z-10"
@@ -90,7 +90,7 @@
                 </div>
 
                 <h1
-                    class="text-5xl md:text-7xl font-black text-white tracking-tighter leading-[0.9] mb-8"
+                    class="text-4xl sm:text-5xl md:text-7xl font-black text-white tracking-tighter leading-[0.9] mb-8"
                 >
                     {post.title}
                 </h1>
@@ -171,10 +171,10 @@
             <!-- Main Content -->
             <div
                 class="prose prose-invert prose-emerald max-w-none
-                prose-h2:text-4xl prose-h2:font-black prose-h2:tracking-tighter prose-h2:text-white prose-h2:mb-8 prose-h2:mt-16
-                prose-p:text-xl prose-p:leading-relaxed prose-p:text-gray-400 prose-p:mb-8
-                prose-blockquote:border-l-4 prose-blockquote:border-brand-accent prose-blockquote:bg-brand-accent/5 prose-blockquote:p-8 prose-blockquote:rounded-r-2xl prose-blockquote:italic prose-blockquote:text-white prose-blockquote:text-2xl
-                prose-pre:bg-brand-charcoal prose-pre:border prose-pre:border-white/5 prose-pre:rounded-3xl prose-pre:p-8
+                prose-h2:text-3xl sm:prose-h2:text-4xl prose-h2:font-black prose-h2:tracking-tighter prose-h2:text-white prose-h2:mb-8 prose-h2:mt-16
+                prose-p:text-lg sm:prose-p:text-xl prose-p:leading-relaxed prose-p:text-gray-400 prose-p:mb-8
+                prose-blockquote:border-l-4 prose-blockquote:border-brand-accent prose-blockquote:bg-brand-accent/5 prose-blockquote:p-6 sm:prose-blockquote:p-8 prose-blockquote:rounded-r-2xl prose-blockquote:italic prose-blockquote:text-white prose-blockquote:text-xl sm:prose-blockquote:text-2xl
+                prose-pre:bg-brand-charcoal prose-pre:border prose-pre:border-white/5 prose-pre:rounded-2xl sm:prose-pre:rounded-3xl prose-pre:p-6 sm:prose-pre:p-8
                 "
             >
                 {@html post.content}
@@ -194,7 +194,7 @@
 
                 {#if data.nextPost}
                     <div
-                        class="mt-24 p-12 rounded-[40px] bg-brand-charcoal border border-white/5 relative overflow-hidden group"
+                        class="mt-24 p-8 sm:p-12 rounded-[32px] sm:rounded-[40px] bg-brand-charcoal border border-white/5 relative overflow-hidden group"
                     >
                         <div class="relative z-10">
                             <p

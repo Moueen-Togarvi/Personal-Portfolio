@@ -253,11 +253,7 @@
     });
 </script>
 
-<section
-    class="py-24 px-4 max-w-7xl mx-auto"
-    onmousemove={handleMouseMove}
-    aria-label="Bento Grid"
->
+<section class="py-24 px-4 max-w-7xl mx-auto" aria-label="Bento Grid">
     <!-- About Header & Pill (New) -->
     <div class="flex flex-col items-start gap-4 mb-10 px-2 md:px-6" use:reveal>
         <!-- About Pill -->
@@ -326,7 +322,7 @@
                     </div>
 
                     <h1
-                        class="text-5xl md:text-6xl font-black text-white leading-[0.9] tracking-tighter mb-4"
+                        class="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-[0.9] tracking-tighter mb-4"
                     >
                         {profile?.name?.split(" ")[0] || "MOUEEN"}<br /><span
                             class="text-gray-500"
@@ -491,10 +487,10 @@
                 <div class="h-6"></div>
 
                 <!-- Action Buttons (Weighted Flex for long email) -->
-                <div class="flex gap-3">
+                <div class="flex flex-col sm:flex-row gap-3">
                     <button
                         onclick={copyEmail}
-                        class="flex-[2] flex items-center justify-center gap-3 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-all group/btn cursor-pointer whitespace-nowrap overflow-hidden"
+                        class="flex-[2] flex items-center justify-center gap-3 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-all group/btn cursor-pointer whitespace-nowrap overflow-hidden min-h-[52px]"
                     >
                         {#if copied}
                             <div
@@ -505,13 +501,15 @@
                                 <span class="text-sm">Copied!</span>
                             </div>
                         {:else}
-                            <div class="flex items-center gap-2 px-2">
+                            <div
+                                class="flex items-center gap-2 px-2 w-full justify-center"
+                            >
                                 <Copy
                                     size={16}
                                     class="text-gray-400 group-hover/btn:text-white transition-colors shrink-0"
                                 />
                                 <span
-                                    class="text-[11px] md:text-sm font-mono tracking-tight truncate"
+                                    class="text-[10px] sm:text-xs md:text-sm font-mono tracking-tight truncate max-w-[150px] sm:max-w-none"
                                     >{email}</span
                                 >
                             </div>
@@ -521,7 +519,7 @@
                     <a
                         href={profile?.resume || "/resume.pdf"}
                         target="_blank"
-                        class="flex-[1] flex items-center justify-center gap-2 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-colors group/cv"
+                        class="flex-[1] flex items-center justify-center gap-2 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-colors group/cv min-h-[52px]"
                     >
                         <span class="text-sm">Resume</span>
                         <Download
@@ -539,6 +537,8 @@
             use:reveal={{ delay: 100 }}
             onmouseenter={() => (experienceHovered = true)}
             onmouseleave={() => (experienceHovered = false)}
+            role="region"
+            aria-label="Experience Statistics"
             class="md:col-span-2 md:row-span-2 relative p-0 flex items-center justify-center overflow-visible rounded-3xl bg-brand-charcoal border border-white/5 hover:border-emerald-500/50 hover:shadow-[0_0_30px_rgba(16,185,129,0.15)] transition-all duration-700 group"
         >
             <!-- Massive Number Container (Centered & Full Height) -->
@@ -569,10 +569,10 @@
                 <!-- Wrapper for Dot Positioning -->
                 <div class="relative flex items-center justify-center">
                     <h2
-                        class="text-[180px] leading-[0.65] font-black text-white tracking-tighter relative z-10 flex items-start select-none"
+                        class="text-[100px] sm:text-[150px] md:text-[180px] leading-[0.65] font-black text-white tracking-tighter relative z-10 flex items-start select-none"
                     >
                         {displayExperience}<span
-                            class="text-white text-[100px] leading-none mt-4 ml-0"
+                            class="text-white text-[60px] sm:text-[80px] md:text-[100px] leading-none mt-4 ml-0"
                             >+</span
                         >
                     </h2>

@@ -373,7 +373,7 @@
                 </span>
             </div>
             <h1
-                class="text-5xl md:text-7xl font-black mb-6 tracking-tighter leading-[0.9] text-white"
+                class="text-4xl sm:text-5xl md:text-7xl font-black mb-6 tracking-tighter leading-[0.9] text-white"
             >
                 <span
                     class="font-serif italic font-light tracking-tight bg-gradient-to-r from-white via-gray-400 to-white bg-clip-text text-transparent pb-4 inline-block"
@@ -431,7 +431,7 @@
                     <!-- Identity -->
                     <div>
                         <h1
-                            class="text-5xl md:text-6xl font-black text-white leading-[0.9] tracking-tighter mb-2"
+                            class="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-[0.9] tracking-tighter mb-2"
                         >
                             {profile?.name?.split(" ")[0] || "MOUEEN"}<br
                             /><span class="text-gray-500"
@@ -548,9 +548,8 @@
                             </div>
                         </div>
 
-                        <!-- Merged Stack Experience Card -->
                         <div
-                            class="col-span-2 p-5 rounded-2xl bg-brand-charcoal border border-white/5 flex items-center justify-between relative overflow-hidden group h-[88px] hover:bg-white/5 transition-colors"
+                            class="col-span-2 p-5 rounded-2xl bg-brand-charcoal border border-white/5 flex items-center justify-between relative overflow-hidden group min-h-[88px] hover:bg-white/5 transition-colors"
                         >
                             <span
                                 class="absolute top-2 left-4 text-[9px] text-gray-600 font-bold uppercase tracking-widest z-10"
@@ -629,11 +628,10 @@
                     <!-- Spacer -->
                     <div class="h-6"></div>
 
-                    <!-- Action Buttons (Weighted Flex for long email) -->
-                    <div class="flex gap-3">
+                    <div class="flex flex-col sm:flex-row gap-3">
                         <button
                             onclick={copyEmail}
-                            class="flex-[2] flex items-center justify-center gap-3 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-all group/btn cursor-pointer whitespace-nowrap overflow-hidden"
+                            class="flex-[2] flex items-center justify-center gap-3 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-all group/btn cursor-pointer whitespace-nowrap overflow-hidden min-h-[52px]"
                         >
                             {#if copied}
                                 <div
@@ -650,7 +648,7 @@
                                         class="text-gray-400 group-hover/btn:text-white transition-colors shrink-0"
                                     />
                                     <span
-                                        class="text-[11px] md:text-sm font-mono tracking-tight truncate"
+                                        class="text-[10px] sm:text-xs md:text-sm font-mono tracking-tight truncate max-w-[150px] sm:max-w-none"
                                         >{email}</span
                                     >
                                 </div>
@@ -660,7 +658,7 @@
                         <a
                             href={profile?.resume || "/resume.pdf"}
                             target="_blank"
-                            class="flex-[1] flex items-center justify-center gap-2 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-colors group/cv"
+                            class="flex-[1] flex items-center justify-center gap-2 py-3 rounded-xl bg-[#062016] border border-emerald-500/20 text-white font-bold hover:bg-[#082a1d] transition-colors group/cv min-h-[52px]"
                         >
                             <span class="text-sm">Resume</span>
                             <Download
@@ -704,10 +702,10 @@
                     <!-- Wrapper for Dot Positioning -->
                     <div class="relative flex items-center justify-center">
                         <h2
-                            class="text-[180px] leading-[0.65] font-black text-white tracking-tighter relative z-10 flex items-start select-none"
+                            class="text-7xl sm:text-[120px] md:text-[180px] leading-[0.65] font-black text-white tracking-tighter relative z-10 flex items-start select-none"
                         >
                             {displayExperience}<span
-                                class="text-white text-[100px] leading-none mt-4 ml-0"
+                                class="text-white text-5xl sm:text-[80px] md:text-[100px] leading-none mt-2 sm:mt-4 ml-0"
                                 >+</span
                             >
                         </h2>
@@ -716,7 +714,7 @@
 
                 <!-- Vertical Label (Right Side - Reading Up) -->
                 <div
-                    class="absolute right-15 top-25 -translate-y-1/2 rotate-180 text-right h-full flex items-center pointer-events-none"
+                    class="hidden sm:flex absolute right-6 md:right-15 top-25 -translate-y-1/2 rotate-180 text-right h-full items-center pointer-events-none"
                     style="writing-mode: vertical-rl;"
                 >
                     <span
@@ -730,7 +728,7 @@
             <div
                 bind:this={cards[2]}
                 use:reveal={{ delay: 200 }}
-                class="md:col-span-2 md:row-span-1 relative h-64 w-full overflow-visible group"
+                class="md:col-span-2 md:row-span-1 relative min-h-64 w-full overflow-visible group"
             >
                 <!-- Animated Floating Cards -->
                 <div
@@ -738,7 +736,7 @@
                 >
                     <!-- Quote 1 (Top Left - Tilted Left) -->
                     <div
-                        class="absolute top-10 left-0 md:left-6 bg-brand-charcoal hover:bg-white/10 border border-white/10 p-6 rounded-2xl shadow-2xl transform -rotate-12 transition-all hover:scale-105 hover:-rotate-6 hover:z-20 w-64 animate-float-slow pointer-events-auto group/card1"
+                        class="absolute top-10 left-0 md:left-6 bg-brand-charcoal hover:bg-white/10 border border-white/10 p-6 rounded-2xl shadow-2xl transform -rotate-6 md:-rotate-12 transition-all hover:scale-105 hover:-rotate-6 hover:z-20 w-56 sm:w-64 animate-float-slow pointer-events-auto group/card1"
                     >
                         <p
                             class="text-white text-lg font-medium leading-relaxed mb-4 min-h-[84px]"
@@ -766,7 +764,7 @@
 
                     <!-- Quote 2 (Bottom Right - Tilted Right) -->
                     <div
-                        class="absolute bottom-0 right-0 md:right-6 bg-brand-charcoal hover:bg-white/10 border border-white/10 p-6 rounded-2xl shadow-2xl transform rotate-6 transition-all hover:scale-105 hover:rotate-3 hover:z-20 w-64 animate-float-delayed pointer-events-auto group/card2"
+                        class="absolute bottom-0 right-0 md:right-6 bg-brand-charcoal hover:bg-white/10 border border-white/10 p-6 rounded-2xl shadow-2xl transform rotate-3 md:rotate-6 transition-all hover:scale-105 hover:rotate-3 hover:z-20 w-56 sm:w-64 animate-float-delayed pointer-events-auto group/card2"
                     >
                         <p
                             class="text-white text-lg font-medium leading-relaxed mb-4 min-h-[84px]"
@@ -796,7 +794,7 @@
                 use:reveal={{ delay: 250 }}
                 href={profile?.github || "https://github.com/Moueen-Togarvi"}
                 target="_blank"
-                class="md:col-span-4 md:row-span-2 relative rounded-[32px] bg-brand-charcoal hover:bg-white/5 border border-white/5 p-8 flex flex-col md:flex-row justify-between overflow-hidden spotlight-card group cursor-pointer gap-6 transition-colors duration-300"
+                class="md:col-span-4 md:row-span-2 relative rounded-[32px] bg-brand-charcoal hover:bg-white/5 border border-white/5 p-6 md:p-8 flex flex-col md:flex-row justify-between overflow-hidden spotlight-card group cursor-pointer gap-6 transition-colors duration-300"
             >
                 <div class="spotlight-overlay"></div>
 
@@ -832,62 +830,68 @@
                         </div>
                     </div>
 
-                    <!-- Month Labels -->
+                    <!-- Scrollable Container for Graph + Labels -->
                     <div
-                        class="relative z-10 grid grid-cols-[repeat(12,1fr)] w-full mb-1 pl-4 mt-2"
+                        class="relative z-10 flex-1 flex flex-col min-w-0 overflow-x-auto pb-4 scrollbar-hide"
                     >
-                        {#each ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as month}
-                            <span class="text-[9px] text-gray-500 font-medium"
-                                >{month}</span
-                            >
-                        {/each}
-                    </div>
-
-                    <!-- The Graph -->
-                    <div
-                        class="relative z-10 flex gap-1 items-start w-full h-full"
-                    >
-                        <!-- Day Labels (Aligned to Rows: Mon=Row 2, Wed=Row 4, Fri=Row 6) -->
-                        <div class="flex flex-col gap-[3px] mt-[13px] mr-1">
-                            <span
-                                class="text-[9px] text-gray-600 h-[10px] leading-[10px] flex items-center"
-                                >Mon</span
-                            >
-                            <span class="text-[9px] h-[10px]"></span>
-                            <span
-                                class="text-[9px] text-gray-600 h-[10px] leading-[10px] flex items-center"
-                                >Wed</span
-                            >
-                            <span class="text-[9px] h-[10px]"></span>
-                            <span
-                                class="text-[9px] text-gray-600 h-[10px] leading-[10px] flex items-center"
-                                >Fri</span
-                            >
+                        <!-- Month Labels -->
+                        <div
+                            class="grid grid-cols-[repeat(12,1fr)] w-[700px] mb-2 pl-8"
+                        >
+                            {#each ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as month}
+                                <span
+                                    class="text-[9px] text-gray-500 font-medium"
+                                    >{month}</span
+                                >
+                            {/each}
                         </div>
 
-                        <!-- Grid of Contribution Squares -->
-                        <div class="flex-1 flex gap-[3px] overflow-hidden">
-                            {#each Array(53) as _, weekIndex}
-                                <div class="flex flex-col gap-[3px]">
-                                    {#each Array(7) as _, dayIndex}
-                                        <div
-                                            class="w-[10px] h-[10px] rounded-[2px] transition-all duration-500 hover:scale-125 hover:z-20"
-                                            style={`background-color: ${
-                                                Math.random() > 0.85
-                                                    ? "#161b22" /* empty/dark */
-                                                    : Math.random() > 0.6
-                                                      ? "#0e4429" /* level 1 */
-                                                      : Math.random() > 0.4
-                                                        ? "#006d32" /* level 2 */
-                                                        : Math.random() > 0.2
-                                                          ? "#26a641" /* level 3 */
-                                                          : "#39d353" /* level 4 */
-                                            }`}
-                                            title={`Contribution: ${Math.floor(Math.random() * 10)} commits`}
-                                        ></div>
-                                    {/each}
-                                </div>
-                            {/each}
+                        <!-- The Graph Content -->
+                        <div class="flex gap-1 items-start w-[700px]">
+                            <!-- Day Labels -->
+                            <div
+                                class="flex flex-col gap-[3px] mt-[1px] mr-2 shrink-0"
+                            >
+                                <span
+                                    class="text-[9px] text-gray-600 h-[10px] leading-[10px] flex items-center"
+                                    >Mon</span
+                                >
+                                <span class="text-[9px] h-[10px]"></span>
+                                <span
+                                    class="text-[9px] text-gray-600 h-[10px] leading-[10px] flex items-center"
+                                    >Wed</span
+                                >
+                                <span class="text-[9px] h-[10px]"></span>
+                                <span
+                                    class="text-[9px] text-gray-600 h-[10px] leading-[10px] flex items-center"
+                                    >Fri</span
+                                >
+                            </div>
+
+                            <!-- Grid of Contribution Squares -->
+                            <div class="flex gap-[3px]">
+                                {#each Array(53) as _, weekIndex}
+                                    <div class="flex flex-col gap-[3px]">
+                                        {#each Array(7) as _, dayIndex}
+                                            <div
+                                                class="w-[10px] h-[10px] rounded-[2px] transition-all duration-500 hover:scale-125 hover:z-20"
+                                                style={`background-color: ${
+                                                    Math.random() > 0.85
+                                                        ? "#161b22"
+                                                        : Math.random() > 0.6
+                                                          ? "#0e4429"
+                                                          : Math.random() > 0.4
+                                                            ? "#006d32"
+                                                            : Math.random() >
+                                                                0.2
+                                                              ? "#26a641"
+                                                              : "#39d353"
+                                                }`}
+                                            ></div>
+                                        {/each}
+                                    </div>
+                                {/each}
+                            </div>
                         </div>
                     </div>
 
@@ -918,9 +922,11 @@
                 </div>
 
                 <!-- Right Side: Stats Sidebar -->
-                <div class="w-20 flex flex-col gap-4 shrink-0 h-full">
+                <div
+                    class="w-full md:w-20 grid grid-cols-2 md:flex md:flex-col gap-4 shrink-0 h-auto md:h-full"
+                >
                     <div
-                        class="flex-1 bg-brand-charcoal border border-white/10 rounded-2xl p-2 flex flex-col items-center justify-center gap-2 group/stat1 hover:bg-white/5 transition-colors"
+                        class="bg-brand-charcoal border border-white/10 rounded-2xl p-4 md:p-2 flex flex-col items-center justify-center gap-2 group/stat1 hover:bg-white/5 transition-colors"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -936,7 +942,9 @@
                                 d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
                             ></path></svg
                         >
-                        <span class="text-3xl font-bold text-white">42</span>
+                        <span class="text-2xl md:text-3xl font-bold text-white"
+                            >42</span
+                        >
                         <span
                             class="text-[10px] text-emerald-500 uppercase tracking-wider font-semibold"
                             >Repos</span
@@ -944,7 +952,7 @@
                     </div>
 
                     <div
-                        class="flex-1 bg-brand-charcoal border border-white/10 rounded-2xl p-2 flex flex-col items-center justify-center gap-1 group/stat2 hover:bg-white/5 transition-colors"
+                        class="bg-brand-charcoal border border-white/10 rounded-2xl p-4 md:p-2 flex flex-col items-center justify-center gap-1 group/stat2 hover:bg-white/5 transition-colors"
                     >
                         <div class="flex items-center gap-2">
                             <svg
@@ -963,11 +971,13 @@
                                 ></circle><path d="M6 21V9a9 9 0 0 0 9 9"
                                 ></path></svg
                             >
-                            <span class="text-xl font-bold text-white">128</span
+                            <span
+                                class="text-lg md:text-xl font-bold text-white"
+                                >128</span
                             >
                         </div>
                         <span
-                            class="text-[10px] text-emerald-500 uppercase tracking-wider font-semibold"
+                            class="text-[9px] md:text-[10px] text-emerald-500 uppercase tracking-wider font-semibold"
                             >Merged</span
                         >
                     </div>

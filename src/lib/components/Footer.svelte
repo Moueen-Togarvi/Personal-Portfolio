@@ -33,7 +33,7 @@
 >
     <!-- 1. Large Watermark (Centered) -->
     <div
-        class="absolute -bottom-10 left-1/2 -translate-x-1/2 text-[15rem] md:text-[20rem] font-black text-white/[0.02] select-none pointer-events-none leading-none z-0 whitespace-nowrap"
+        class="absolute -bottom-10 left-1/2 -translate-x-1/2 text-[10rem] sm:text-[15rem] md:text-[20rem] font-black text-white/[0.02] select-none pointer-events-none leading-none z-0 whitespace-nowrap"
     >
         MT
     </div>
@@ -64,7 +64,7 @@
 
                 <!-- "Made With" (Animated, Colored Words + Icons) -->
                 <div
-                    class="flex items-center gap-3 text-sm font-medium bg-white/5 border border-white/5 rounded-full px-5 py-2 w-fit backdrop-blur-sm"
+                    class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-medium bg-white/5 border border-white/5 rounded-2xl sm:rounded-full px-5 py-2 sm:py-2 w-fit backdrop-blur-sm"
                 >
                     <span class="text-gray-500">Made with</span>
 

@@ -75,7 +75,7 @@
                 Portfolio
             </div>
             <h1
-                class="text-5xl md:text-7xl font-black mb-6 tracking-tighter leading-[0.9] text-white"
+                class="text-4xl sm:text-5xl md:text-7xl font-black mb-6 tracking-tighter leading-[0.9] text-white"
             >
                 <span
                     class="font-serif italic font-light tracking-tight bg-gradient-to-r from-white via-gray-400 to-white bg-clip-text text-transparent pb-4 inline-block"
@@ -158,10 +158,9 @@
             {/if}
         </div>
 
-        <!-- CTA Section -->
         <div class="mt-24 text-center">
             <div
-                class="inline-block p-12 rounded-3xl bg-gradient-to-br from-brand-accent/10 to-purple-500/10 border border-white/10"
+                class="inline-block p-6 sm:p-12 rounded-3xl bg-gradient-to-br from-brand-accent/10 to-purple-500/10 border border-white/10"
             >
                 <h2 class="text-3xl font-bold mb-4">Have a project in mind?</h2>
                 <p class="text-gray-400 mb-8 max-w-md mx-auto">
