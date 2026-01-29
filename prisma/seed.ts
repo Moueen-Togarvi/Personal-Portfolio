@@ -213,22 +213,67 @@ let doubled = $derived(count * 2);</code></pre>
     // Seed Projects
     const projects = [
         {
-            title: "Neon E-Commerce Platform",
-            description: "A futuristic shopping experience with real-time inventory management, 3D product previews using Three.js, and seamless Stripe integration for payments.",
-            tags: ["SvelteKit", "Three.js", "Stripe", "PostgreSQL"],
-            link: "#",
-            github: "#",
-            image: "https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&q=80&w=1600",
+            title: "AnimateStack",
+            description: "A high-fidelity developer platform for ready-to-use animated UI components, featuring 3D previews with Three.js and an AI-powered component generator.",
+            tags: ["SvelteKit", "Django", "Three.js", "Redis", "OpenAI"],
+            link: "https://github.com/Moueen-Togarvi/AnimateStack",
+            github: "https://github.com/Moueen-Togarvi/AnimateStack",
+            image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1600",
+            type: "Dev Platform"
+        },
+        {
+            title: "JARVIS AI Assistant",
+            description: "A Python-based virtual assistant that leverages voice commands and Gemini AI for intelligent task management, system control, and web interaction.",
+            tags: ["Python", "Gemini AI", "Speech Recognition", "Automation"],
+            link: "https://github.com/Moueen-Togarvi/A.I-Desktop-Assistant",
+            github: "https://github.com/Moueen-Togarvi/A.I-Desktop-Assistant",
+            image: "https://images.unsplash.com/photo-1589254065675-d0584d707d92?auto=format&fit=crop&q=80&w=1600",
+            type: "AI / Tool"
+        },
+        {
+            title: "Moon Realtime Chatapp",
+            description: "A high-performance realtime communication platform with instant messaging, presence tracking, and secure media sharing capabilities.",
+            tags: ["Django", "WebSockets", "Python", "PostgreSQL"],
+            link: "https://github.com/Moueen-Togarvi/Moon-realtime-chatapp",
+            github: "https://github.com/Moueen-Togarvi/Moon-realtime-chatapp",
+            image: "https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&q=80&w=1600",
             type: "Web App"
         },
         {
-            title: "AI Analytics Dashboard",
-            description: "Enterprise analytics platform visualizing large datasets with machine learning insights, real-time data processing, and interactive D3.js charts.",
-            tags: ["Django", "Python", "D3.js", "TensorFlow"],
-            link: "#",
-            github: "#",
-            image: "https://images.unsplash.com/photo-1551288049-bbbda536339a?auto=format&fit=crop&q=80&w=1600",
+            title: "Meme Generator Web App",
+            description: "A creative web application for generating and customizing viral memes with advanced image layering and typography controls.",
+            tags: ["Django", "Python", "JavaScript", "Image Processing"],
+            link: "https://github.com/Moueen-Togarvi/meme_Generator-Web-App",
+            github: "https://github.com/Moueen-Togarvi/meme_Generator-Web-App",
+            image: "https://images.unsplash.com/photo-1588615419957-bf66d53c6b49?auto=format&fit=crop&q=80&w=1600",
+            type: "Web App"
+        },
+        {
+            title: "Advance Inventory Management",
+            description: "Professional store management software designed for large-scale inventory tracking, sales analytics, and business automation.",
+            tags: ["Django", "Python", "PostgreSQL", "Analytics"],
+            link: "https://github.com/Moueen-Togarvi/Advance-Inventory-Store_Management",
+            github: "https://github.com/Moueen-Togarvi/Advance-Inventory-Store_Management",
+            image: "https://images.unsplash.com/photo-1586769852044-692d6e3703f0?auto=format&fit=crop&q=80&w=1600",
+            type: "Business Solution"
+        },
+        {
+            title: "Construction Management",
+            description: "A specialized ERP system for managing construction projects, tracking resources, and optimizing site workflows.",
+            tags: ["Python", "Django", "Project Management", "ERP"],
+            link: "https://github.com/Moueen-Togarvi/Construction-Management",
+            github: "https://github.com/Moueen-Togarvi/Construction-Management",
+            image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=1600",
             type: "Enterprise"
+        },
+        {
+            title: "Sajid Blog Site",
+            description: "A feature-rich personal blogging platform with multi-category support, advanced SEO optimization, and a custom content editor.",
+            tags: ["Django", "Python", "PostgreSQL", "SEO"],
+            link: "https://github.com/Moueen-Togarvi/Sajid_Blog_Site",
+            github: "https://github.com/Moueen-Togarvi/Sajid_Blog_Site",
+            image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80&w=1600",
+            type: "Web App"
         }
     ]
 
