@@ -23,8 +23,13 @@ export const load: PageServerLoad = async ({ params }) => {
         orderBy: { date: 'desc' }
     });
 
+    const readTime = post.content ? `${Math.ceil(post.content.split(/\s+/).length / 200)} min read` : '5 min read';
+
     return {
-        post,
+        post: {
+            ...post,
+            readTime
+        },
         nextPost
     };
 };

@@ -246,7 +246,8 @@
                     <img
                         src="/profile-bw.jpg"
                         alt={profile?.name || "Moueen Togarvi"}
-                        loading="lazy"
+                        loading="eager"
+                        fetchpriority="high"
                         class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700 grayscale"
                     />
                 </div>

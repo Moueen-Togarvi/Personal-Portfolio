@@ -1,14 +1,30 @@
 <script>
     import BentoGrid from "$lib/components/BentoGrid.svelte";
-    import Services from "$lib/components/Services.svelte";
-    // import Integrations from "$lib/components/Integrations.svelte";
-    import Projects from "$lib/components/Projects.svelte";
-    import BlogPreview from "$lib/components/BlogPreview.svelte";
-    import Testimonials from "$lib/components/Testimonials.svelte";
+
     import HeroApollo from "$lib/components/HeroApollo.svelte";
     import Separator from "$lib/components/Separator.svelte";
+    import { onMount } from "svelte";
 
     let { data } = $props();
+
+    // Lazy Load Components
+    let Services = $state(null);
+    let Projects = $state(null);
+    let BlogPreview = $state(null);
+    let Testimonials = $state(null);
+
+    onMount(async () => {
+        const modules = await Promise.all([
+            import("$lib/components/Services.svelte"),
+            import("$lib/components/Projects.svelte"),
+            import("$lib/components/BlogPreview.svelte"),
+            import("$lib/components/Testimonials.svelte"),
+        ]);
+        Services = modules[0].default;
+        Projects = modules[1].default;
+        BlogPreview = modules[2].default;
+        Testimonials = modules[3].default;
+    });
 </script>
 
 <svelte:head>
@@ -38,21 +54,33 @@
 
 <Separator margin="my-12 md:my-20" />
 
-<Services
-    services={data.services}
-    skills={data.skills}
-    servicePhrases={data.servicePhrases}
-/>
+{#if Services}
+    <Services
+        services={data.services}
+        skills={data.skills}
+        servicePhrases={data.servicePhrases}
+    />
+{:else}
+    <div class="h-96 flex items-center justify-center text-gray-800">
+        Loading Services...
+    </div>
+{/if}
 
 <Separator margin="my-12 md:my-20" />
 
 <!-- <Integrations /> -->
-<Projects projects={data.projects} />
+{#if Projects}
+    <Projects projects={data.projects} />
+{/if}
 
 <Separator margin="my-12 md:my-20" />
 
-<BlogPreview posts={data.blogPosts} />
+{#if BlogPreview}
+    <BlogPreview posts={data.blogPosts} />
+{/if}
 
 <Separator margin="my-12 md:my-20" />
 
-<Testimonials testimonials={data.testimonials} />
+{#if Testimonials}
+    <Testimonials testimonials={data.testimonials} />
+{/if}

@@ -13,6 +13,7 @@
     } from "lucide-svelte";
     import { onMount } from "svelte";
     import { fly, fade } from "svelte/transition";
+    import DOMPurify from "isomorphic-dompurify";
     import type { PageData } from "./$types";
 
     export let data: PageData;
@@ -101,7 +102,7 @@
                     <!-- Author -->
                     <div class="flex items-center gap-3">
                         <img
-                            src={post.authorImage}
+                            src={post.authorAvatar}
                             alt={post.authorName}
                             class="w-10 h-10 rounded-full border border-white/10"
                         />
@@ -177,7 +178,7 @@
                 prose-pre:bg-brand-charcoal prose-pre:border prose-pre:border-white/5 prose-pre:rounded-2xl sm:prose-pre:rounded-3xl prose-pre:p-6 sm:prose-pre:p-8
                 "
             >
-                {@html post.content}
+                {@html DOMPurify.sanitize(post.content)}
             </div>
 
             <!-- Footer Tags -->
