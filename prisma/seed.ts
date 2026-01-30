@@ -11,7 +11,7 @@ async function main() {
         authorRole: "Full Stack Engineer",
         experience: "2+ Years",
         email: "moueenuddintogarvi41@gmail.com",
-        resume: "images/porrrpf.pdf",
+        resume: "/images/portpf.pdf",
         github: "https://github.com/Moueen-Togarvi",
         linkedin: "https://linkedin.com/in/moueen-togarvi-1b717a37b",
         twitter: "https://x.com/Moueen_togarvi",

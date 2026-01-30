@@ -185,3 +185,21 @@ body {
 .animate-spin-slow {
   animation: spin 4s linear infinite;
 }
+/* --- Content Protection Layer --- */
+.protected-mode {
+    -webkit-user-select: none; /* Safari */
+    -moz-user-select: none; /* Firefox */
+    -ms-user-select: none; /* IE10+/Edge */
+    user-select: none; /* Standard */
+}
+
+/* Protect Media */
+img, video, canvas {
+    pointer-events: none; /* Disables right-click, dragging on images */
+    -webkit-user-drag: none; /* Safari specific */
+}
+
+/* Allow interaction on key elements */
+a img, button img {
+    pointer-events: none; /* Keep images non-interactive even in links/buttons to prevent drag */
+}

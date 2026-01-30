@@ -250,7 +250,7 @@
                     class="absolute inset-0 rounded-full bg-black/50 overflow-hidden"
                 >
                     <img
-                        src="/profile-bw.jpg"
+                        src="/profile-bw.png"
                         alt={profile?.name || "Moueen Togarvi"}
                         loading="eager"
                         fetchpriority="high"

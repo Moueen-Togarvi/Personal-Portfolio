@@ -34,7 +34,7 @@
     { title: "Blog", href: "/blog", icon: PenTool, keys: "b" },
     {
       title: "Resume",
-      href: "/resume.pdf",
+      href: profile?.resume || "/resume.pdf",
       icon: FileText,
       keys: "r",
       external: true,
