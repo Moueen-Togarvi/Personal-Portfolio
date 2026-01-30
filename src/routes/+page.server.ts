@@ -47,7 +47,6 @@ export const load: PageServerLoad = async () => {
                     createdAt: true,
                     authorName: true,
                     authorRole: true,
-                    authorAvatar: true,
                     date: true,
                     category: true,
                     tags: true
@@ -67,7 +66,6 @@ export const load: PageServerLoad = async () => {
                 select: {
                     name: true,
                     role: true,
-                    image: true,
                     text: true
                 }
             }),

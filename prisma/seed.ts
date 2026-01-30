@@ -174,8 +174,7 @@ let doubled = $derived(count * 2);</code></pre>
             category: "Development",
             tags: ["SvelteKit", "Performance", "Web-Standards"],
             authorName: "Moueen Togarvi",
-            authorRole: "Full Stack Engineer",
-            authorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Moueen"
+            authorRole: "Full Stack Engineer"
         },
         {
             title: "The Human Element in AI Design",
@@ -197,8 +196,7 @@ let doubled = $derived(count * 2);</code></pre>
             category: "AI & UI",
             tags: ["AI", "UX", "Product-Design"],
             authorName: "Moueen Togarvi",
-            authorRole: "Product Designer",
-            authorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Moueen"
+            authorRole: "Product Designer"
         }
     ]
 
@@ -294,7 +292,6 @@ let doubled = $derived(count * 2);</code></pre>
             name: "Sajid",
             role: "founder@ilmkiroshni",
             text: "Moueen ne hamari blog site boht zabardast banayi hai. Boht achi service!",
-            image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop",
             rating: 5,
             order: 1
         },
@@ -302,7 +299,6 @@ let doubled = $derived(count * 2);</code></pre>
             name: "Dawood",
             role: "Mart Owner",
             text: "Moueen developed a custom POS software for our mart using Python and Django. It handles our inventory and sales seamlessly.",
-            image: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=200&auto=format&fit=crop",
             rating: 4.5,
             order: 1
         },
@@ -310,7 +306,6 @@ let doubled = $derived(count * 2);</code></pre>
             name: "Elena Rodriguez",
             role: "Product Manager",
             text: "The attention to detail in the UI animations made our product feel incredibly premium. Highly recommended.",
-            image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=200&auto=format&fit=crop",
             rating: 4,
             order: 2
         }

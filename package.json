@@ -38,5 +38,8 @@
 		"svelte-motion": "^0.12.2",
 		"tailwind-merge": "^3.4.0",
 		"three": "^0.182.0"
+	},
+	"prisma": {
+		"seed": "tsx prisma/seed.ts"
 	}
 }

@@ -93,12 +93,6 @@
                                 "{t.text}"
                             </p>
                             <div class="flex items-center gap-3">
-                                <img
-                                    src={t.image}
-                                    alt={t.name}
-                                    class="w-8 h-8 rounded-full object-cover ring-1 ring-white/10"
-                                    loading="lazy"
-                                />
                                 <div>
                                     <h4 class="font-bold text-white text-xs">
                                         {t.name}
@@ -138,12 +132,6 @@
                                 "{t.text}"
                             </p>
                             <div class="flex items-center gap-3">
-                                <img
-                                    src={t.image}
-                                    alt={t.name}
-                                    class="w-8 h-8 rounded-full object-cover ring-1 ring-white/10"
-                                    loading="lazy"
-                                />
                                 <div>
                                     <h4 class="font-bold text-white text-xs">
                                         {t.name}
@@ -183,12 +171,6 @@
                                 "{t.text}"
                             </p>
                             <div class="flex items-center gap-3">
-                                <img
-                                    src={t.image}
-                                    alt={t.name}
-                                    class="w-8 h-8 rounded-full object-cover ring-1 ring-white/10"
-                                    loading="lazy"
-                                />
                                 <div>
                                     <h4 class="font-bold text-white text-xs">
                                         {t.name}

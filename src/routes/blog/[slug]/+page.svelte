@@ -101,11 +101,6 @@
                 >
                     <!-- Author -->
                     <div class="flex items-center gap-3">
-                        <img
-                            src={post.authorAvatar}
-                            alt={post.authorName}
-                            class="w-10 h-10 rounded-full border border-white/10"
-                        />
                         <div>
                             <p
                                 class="text-sm font-bold text-white leading-tight"
