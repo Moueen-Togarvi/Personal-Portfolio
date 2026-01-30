@@ -47,7 +47,16 @@
         class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-20"
     >
         {#each projects as project, i}
-            <div use:reveal={{ delay: i * 120 }}>
+            <div
+                use:reveal={{
+                    x: -100,
+                    rotateY: -20,
+                    blur: 10,
+                    delay: i * 150,
+                    duration: 1200,
+                    once: false,
+                }}
+            >
                 <ProjectCard
                     {...project}
                     demoUrl={project.link}

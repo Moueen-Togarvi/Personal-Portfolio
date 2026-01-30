@@ -219,6 +219,12 @@
 
             <!-- Avatar Circle -->
             <div
+                use:reveal={{
+                    scale: 0.8,
+                    blur: 10,
+                    rotateX: 10,
+                    duration: 1500,
+                }}
                 class="relative w-40 h-40 sm:w-48 sm:h-48 md:w-64 md:h-64 mb-10 rounded-full bg-gradient-to-b from-brand-charcoal to-brand-black p-1 shadow-2xl transition-all duration-700 group-hover:shadow-emerald-500/40 group z-10"
             >
                 <!-- Particles (Bottom) -->
@@ -261,6 +267,7 @@
 
         <!-- Tech Stack Row (Floating below avatar) -->
         <div
+            use:reveal={{ y: 20, blur: 5, delay: 500 }}
             class="mb-8 -mt-16 mt-1/3 relative z-20 w-full max-w-[90vw] sm:max-w-lg overflow-hidden mask-gradient"
         >
             <!-- Scrolling Wrapper -->
@@ -295,7 +302,10 @@
         </div>
 
         <!-- Main Typography -->
-        <div class="flex flex-col items-center gap-2 relative z-10">
+        <div
+            use:reveal={{ y: 30, blur: 10, delay: 800 }}
+            class="flex flex-col items-center gap-2 relative z-10"
+        >
             <h2
                 class="text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight flex flex-wrap justify-center items-center gap-2 md:gap-4"
             >
@@ -312,10 +322,7 @@
                 <span class="inline-block animate-wave text-3xl sm:text-4xl"
                     >👋</span
                 >
-                <span
-                    class="text-emerald-500/80 font-code text-xl sm:text-3xl tracking-tighter"
-                    >I develop</span
-                >
+                <span class="text-white">I develop</span>
             </h2>
 
             <div

@@ -121,9 +121,12 @@
     handParticles = generateHandParticles();
 
     /* Experience Count-up logic */
-    let displayExperience = $state(0);
+    let isExperienceRevealed = $state(false);
     const targetExperience = $derived(
-        parseInt(profile?.experience?.split(" ")[0] || "5"),
+        (profile?.experience || "5+").replace(/years|experience/gi, "").trim(),
+    );
+    const experienceValue = $derived(
+        isExperienceRevealed ? targetExperience : "0",
     );
 
     /* Real-time Clock Data */
@@ -193,16 +196,6 @@
         updateTime();
         const timeInterval = setInterval(updateTime, 1000);
 
-        // Experience Count-up (Reactive to target change)
-        displayExperience = 0; // Reset on change
-        const countInterval = setInterval(() => {
-            if (displayExperience < targetExperience) {
-                displayExperience++;
-            } else {
-                clearInterval(countInterval);
-            }
-        }, 100);
-
         // Consolidated Ticker (2s)
         const mainTicker = setInterval(() => {
             // Commit Feed
@@ -245,7 +238,6 @@
 
         return () => {
             clearInterval(timeInterval);
-            clearInterval(countInterval);
             clearInterval(roleInterval);
             clearInterval(mainTicker);
             clearInterval(statsInterval);
@@ -255,7 +247,10 @@
 
 <section class="py-24 px-4 max-w-7xl mx-auto" aria-label="Bento Grid">
     <!-- About Header & Pill (New) -->
-    <div class="flex flex-col items-start gap-4 mb-10 px-2 md:px-6" use:reveal>
+    <div
+        class="flex flex-col items-start gap-4 mb-10 px-2 md:px-6"
+        use:reveal={{ x: -100, blur: 10, duration: 1200 }}
+    >
         <!-- About Pill -->
         <div
             class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md"
@@ -294,7 +289,7 @@
         <!-- 1. Bio Card (Swiss Split Layout - Charcoal & White) -->
         <div
             bind:this={cards[0]}
-            use:reveal={{ delay: 0 }}
+            use:reveal={{ x: -50, rotateY: -10, blur: 5, delay: 0 }}
             class="group md:col-span-4 md:row-span-2 relative rounded-[32px] bg-brand-charcoal hover:bg-white/5 border border-white/5 flex flex-col md:flex-row overflow-hidden spotlight-card p-0 transition-colors duration-300"
         >
             <div class="spotlight-overlay"></div>
@@ -459,10 +454,7 @@
                             <!-- Right: Experience -->
                             <div class="text-right whitespace-nowrap">
                                 <div class="text-sm font-bold text-gray-400">
-                                    <Counter
-                                        value={skills[currentStackIndex]
-                                            ?.years || "Experience"}
-                                    />
+                                    <Counter value={experienceValue} />
                                 </div>
                             </div>
                         </div>
@@ -534,7 +526,13 @@
         <!-- 2. Experience (Massive, Transparent, Custom Height) -->
         <div
             bind:this={cards[1]}
-            use:reveal={{ delay: 100 }}
+            use:reveal={{
+                x: 50,
+                rotateY: 10,
+                blur: 5,
+                delay: 100,
+                onIntersect: () => (isExperienceRevealed = true),
+            }}
             onmouseenter={() => (experienceHovered = true)}
             onmouseleave={() => (experienceHovered = false)}
             role="region"
@@ -571,10 +569,13 @@
                     <h2
                         class="text-7xl sm:text-[150px] md:text-[180px] leading-[0.65] font-black text-white tracking-tighter relative z-10 flex items-start select-none"
                     >
-                        {displayExperience}<span
-                            class="text-white text-5xl sm:text-[80px] md:text-[100px] leading-none mt-2 sm:mt-4 ml-0"
-                            >+</span
-                        >
+                        <Counter value={experienceValue} />
+                        {#if !experienceValue.includes("+") && (profile?.experience || "").includes("+")}
+                            <span
+                                class="text-white text-5xl sm:text-[80px] md:text-[100px] gap-2 leading-none mt-2 sm:mt-4 ml-0"
+                                >+</span
+                            >
+                        {/if}
                     </h2>
 
                     <!-- Mobile Label (Below Number) -->
@@ -601,7 +602,7 @@
         <!-- 3. Live Activity & Stats Command (Merged) -->
         <div
             bind:this={cards[2]}
-            use:reveal={{ delay: 200 }}
+            use:reveal={{ y: 50, rotateX: 20, blur: 5, delay: 200 }}
             class="md:col-span-2 md:row-span-1 relative h-64 w-full bg-brand-charcoal rounded-3xl border border-white/10 p-0 flex flex-col overflow-hidden group spotlight-card"
         >
             <div class="spotlight-overlay"></div>
@@ -740,7 +741,7 @@
         <!-- 4. Open Source (GitHub Style Graph + Stats Sidebar) -->
         <a
             bind:this={cards[3]}
-            use:reveal={{ delay: 250 }}
+            use:reveal={{ x: -50, rotateZ: -5, blur: 5, delay: 250 }}
             href="https://github.com/Moueen-Togarvi"
             target="_blank"
             class="md:col-span-4 md:row-span-1 relative h-auto md:h-64 rounded-[32px] bg-brand-charcoal hover:bg-white/5 border border-white/5 p-6 flex flex-col md:flex-row justify-between overflow-hidden spotlight-card group cursor-pointer gap-6 transition-colors duration-300"

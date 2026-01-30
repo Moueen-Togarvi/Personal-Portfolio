@@ -21,6 +21,7 @@
   let { profile = null, specialties = [] } = $props();
 
   let isScrolled = $state(false);
+  let scrollProgress = $state(0);
   let showPalette = $state(false);
   let searchQuery = $state("");
   let showMobileMenu = $state(false);
@@ -87,6 +88,15 @@
     if (!ticking) {
       window.requestAnimationFrame(() => {
         isScrolled = window.scrollY > 50;
+
+        // Calculate scroll progress
+        const winScroll =
+          document.body.scrollTop || document.documentElement.scrollTop;
+        const height =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
+        scrollProgress = winScroll / height;
+
         ticking = false;
       });
       ticking = true;
@@ -123,6 +133,14 @@
 </script>
 
 <nav class="group z-50">
+  <!-- Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 w-full h-[3px] z-[100] pointer-events-none">
+    <div
+      class="h-full bg-gradient-to-r from-emerald-600 via-emerald-400 to-emerald-600 shadow-[0_0_10px_rgba(16,185,129,0.5)] transition-all duration-150 ease-out"
+      style="width: {scrollProgress * 100}%"
+    ></div>
+  </div>
+
   <!-- 1. Integrated Navigation Header (Identity + Pill + Utilities) -->
   <div
     class="fixed top-6 left-0 w-full px-4 md:px-10 flex items-center z-50 pointer-events-none h-12"
