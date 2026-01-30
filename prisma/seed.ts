@@ -11,7 +11,7 @@ async function main() {
         authorRole: "Full Stack Engineer",
         experience: "2+ Years",
         email: "moueenuddintogarvi41@gmail.com",
-        resume: "/resume.pdf",
+        resume: "images/porrrpf.pdf",
         github: "https://github.com/Moueen-Togarvi",
         linkedin: "https://linkedin.com/in/moueen-togarvi-1b717a37b",
         twitter: "https://x.com/Moueen_togarvi",
@@ -92,7 +92,7 @@ async function main() {
         { name: "Github", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", years: "2+ Years", category: "Tools", invertIcon: true, bg: "rgba(255, 255, 255, 0.05)", border: "rgba(255, 255, 255, 0.1)", text: "#FFF", order: 13 },
         { name: "HTML", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", years: "2+ Years", category: "Frontend", invertIcon: false, bg: "rgba(227, 79, 38, 0.1)", border: "rgba(227, 79, 38, 0.2)", text: "#E34F26", order: 14 },
         { name: "CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", years: "2+ Years", category: "Frontend", invertIcon: false, bg: "rgba(21, 114, 182, 0.1)", border: "rgba(21, 114, 182, 0.2)", text: "#1572B6", order: 15 },
-        { name: "Coffee", icon: "☕", years: "∞ Years", category: "Essential", invertIcon: false, bg: "rgba(111, 78, 55, 0.1)", border: "rgba(111, 78, 55, 0.2)", text: "#6F4E37", order: 16 }
+        { name: "Coffee", icon: "☕", years: "∞ Years", category: "Essential", invertIcon: false, bg: "rgba(111, 78, 55, 0.1)", border: "rgba(111, 78, 55, 0.2)", text: "#6F4E37", order: 16, animate: true, animateType: "bounce" }
     ]
 
     for (const s of skills) {
@@ -108,28 +108,28 @@ async function main() {
         {
             title: "Modern Web App",
             description: "Building high-performance, responsive web applications with SvelteKit and TypeScript, optimized for speed and SEO.",
-            image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800",
+            image: "images/modern.jpg",
             features: ["SEO Optimized", "Interactive UI", "Real-time updates"],
             order: 1
         },
         {
             title: "SaaS Application",
             description: "Scalable cloud-based software solutions with robust backend architectures and seamless user onboarding.",
-            image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800",
-            features: ["User Auth", "Subscription logic", "API first"],
+            image: "images/saas.png",
+            features: ["User Auth", "Subscription logic", "API integrate"],
             order: 2
         },
         {
             title: "Premium Portfolio",
             description: "Curated digital experiences for creatives and professionals, featuring high-fidelity animations and bespoke design.",
-            image: "https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&q=80&w=800",
+            image: "images/port.jpg",
             features: ["Motion Design", "Custom Layouts", "Brand-Centric"],
             order: 3
         },
         {
             title: "E-Commerce",
             description: "Modern online shopping experiences with secure payments, inventory tracking, and high-conversion checkouts.",
-            image: "https://images.unsplash.com/photo-1551288049-bbbda536339a?auto=format&fit=crop&q=80&w=800",
+            image: "images/ecom.png",
             features: ["Payment Integration", "Inventory System", "Fast Checkout"],
             order: 4
         }
@@ -291,28 +291,28 @@ let doubled = $derived(count * 2);</code></pre>
     // Seed Testimonials
     const testimonials = [
         {
-            name: "Sarah Jenkins",
-            role: "CTO @ TechFlow",
-            text: "Moueen transformed our legacy dashboard into a high-performance Svelte app. The speed improvement was incredible.",
+            name: "Sajid",
+            role: "founder@ilmkiroshni",
+            text: "Moueen ne hamari blog site boht zabardast banayi hai. Boht achi service!",
             image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop",
             rating: 5,
             order: 1
         },
         {
-            name: "David Chen",
-            role: "Founder @ StartupX",
-            text: "A true full-stack engineer who understands both design and database architecture. Delivered ahead of schedule.",
+            name: "Dawood",
+            role: "Mart Owner",
+            text: "Moueen developed a custom POS software for our mart using Python and Django. It handles our inventory and sales seamlessly.",
             image: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=200&auto=format&fit=crop",
-            rating: 5,
-            order: 2
+            rating: 4.5,
+            order: 1
         },
         {
             name: "Elena Rodriguez",
             role: "Product Manager",
             text: "The attention to detail in the UI animations made our product feel incredibly premium. Highly recommended.",
             image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=200&auto=format&fit=crop",
-            rating: 5,
-            order: 3
+            rating: 4,
+            order: 2
         }
     ]
 
