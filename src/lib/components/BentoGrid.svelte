@@ -455,6 +455,7 @@
                             <div class="text-right whitespace-nowrap">
                                 <div class="text-sm font-bold text-gray-400">
                                     <Counter value={experienceValue} />
+                                    <span class="align-bottom">Years</span>
                                 </div>
                             </div>
                         </div>

@@ -38,6 +38,7 @@
       icon: FileText,
       keys: "r",
       external: true,
+      download: "Moueen_Togarvi_Resume.pdf",
     },
     {
       title: "GitHub",
@@ -409,6 +410,7 @@
                 <a
                   href={option.href}
                   target={option.external ? "_blank" : "_self"}
+                  download={option.download}
                   onclick={() => (showPalette = false)}
                   class="group w-full flex items-center justify-between p-3 rounded-xl hover:bg-white/5 transition-all text-left"
                 >
