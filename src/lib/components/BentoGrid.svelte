@@ -896,7 +896,7 @@
                             d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
                         ></path></svg
                     >
-                    <span class="text-3xl font-bold text-white">42</span>
+                    <span class="text-3xl font-bold text-white">19</span>
                     <span
                         class="text-[10px] text-emerald-500 uppercase tracking-wider font-semibold"
                         >Repos</span
@@ -924,7 +924,7 @@
                             ></circle><path d="M6 21V9a9 9 0 0 0 9 9"
                             ></path></svg
                         >
-                        <span class="text-xl font-bold text-white">128</span>
+                        <span class="text-xl font-bold text-white">6</span>
                     </div>
                     <span
                         class="text-[10px] text-emerald-500 uppercase tracking-wider font-semibold"

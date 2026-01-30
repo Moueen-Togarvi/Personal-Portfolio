@@ -943,7 +943,7 @@
                             ></path></svg
                         >
                         <span class="text-2xl md:text-3xl font-bold text-white"
-                            >42</span
+                            >19</span
                         >
                         <span
                             class="text-[10px] text-emerald-500 uppercase tracking-wider font-semibold"
@@ -973,7 +973,7 @@
                             >
                             <span
                                 class="text-lg md:text-xl font-bold text-white"
-                                >128</span
+                                >6</span
                             >
                         </div>
                         <span
