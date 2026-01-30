@@ -702,10 +702,10 @@
                     <!-- Wrapper for Dot Positioning -->
                     <div class="relative flex items-center justify-center">
                         <h2
-                            class="text-7xl sm:text-[120px] md:text-[180px] leading-[0.65] font-black text-white tracking-tighter relative z-10 flex items-start select-none"
+                            class="text-6xl sm:text-[120px] md:text-[180px] leading-[0.65] font-black text-white tracking-tighter relative z-10 flex items-start select-none"
                         >
                             {displayExperience}<span
-                                class="text-white text-5xl sm:text-[80px] md:text-[100px] leading-none mt-2 sm:mt-4 ml-0"
+                                class="text-white text-4xl sm:text-[80px] md:text-[100px] leading-none mt-2 sm:mt-4 ml-0"
                                 >+</span
                             >
                         </h2>
@@ -714,7 +714,7 @@
 
                 <!-- Vertical Label (Right Side - Reading Up) -->
                 <div
-                    class="hidden sm:flex absolute right-6 md:right-15 top-25 -translate-y-1/2 rotate-180 text-right h-full items-center pointer-events-none"
+                    class="hidden md:flex absolute right-6 md:right-15 top-25 -translate-y-1/2 rotate-180 text-right h-full items-center pointer-events-none"
                     style="writing-mode: vertical-rl;"
                 >
                     <span
@@ -728,7 +728,7 @@
             <div
                 bind:this={cards[2]}
                 use:reveal={{ delay: 200 }}
-                class="md:col-span-2 md:row-span-1 relative min-h-64 w-full overflow-visible group"
+                class="md:col-span-2 md:row-span-1 relative min-h-[320px] md:min-h-64 w-full overflow-visible group my-16 md:my-0"
             >
                 <!-- Animated Floating Cards -->
                 <div
@@ -794,7 +794,7 @@
                 use:reveal={{ delay: 250 }}
                 href={profile?.github || "https://github.com/Moueen-Togarvi"}
                 target="_blank"
-                class="md:col-span-4 md:row-span-2 relative rounded-[32px] bg-brand-charcoal hover:bg-white/5 border border-white/5 p-6 md:p-8 flex flex-col md:flex-row justify-between overflow-hidden spotlight-card group cursor-pointer gap-6 transition-colors duration-300"
+                class="md:col-span-4 md:row-span-2 relative rounded-[32px] bg-brand-charcoal hover:bg-white/5 border border-white/5 p-4 md:p-8 flex flex-col md:flex-row justify-between overflow-hidden spotlight-card group cursor-pointer gap-4 md:gap-6 transition-colors duration-300"
             >
                 <div class="spotlight-overlay"></div>
 
@@ -923,10 +923,10 @@
 
                 <!-- Right Side: Stats Sidebar -->
                 <div
-                    class="w-full md:w-20 grid grid-cols-2 md:flex md:flex-col gap-4 shrink-0 h-auto md:h-full"
+                    class="w-full md:w-20 grid grid-cols-2 md:flex md:flex-col gap-2 md:gap-4 shrink-0 h-auto md:h-full"
                 >
                     <div
-                        class="bg-brand-charcoal border border-white/10 rounded-2xl p-4 md:p-2 flex flex-col items-center justify-center gap-2 group/stat1 hover:bg-white/5 transition-colors"
+                        class="bg-brand-charcoal border border-white/10 rounded-2xl p-2 flex flex-col items-center justify-center gap-2 group/stat1 hover:bg-white/5 transition-colors"
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -952,7 +952,7 @@
                     </div>
 
                     <div
-                        class="bg-brand-charcoal border border-white/10 rounded-2xl p-4 md:p-2 flex flex-col items-center justify-center gap-1 group/stat2 hover:bg-white/5 transition-colors"
+                        class="bg-brand-charcoal border border-white/10 rounded-2xl p-2 flex flex-col items-center justify-center gap-1 group/stat2 hover:bg-white/5 transition-colors"
                     >
                         <div class="flex items-center gap-2">
                             <svg

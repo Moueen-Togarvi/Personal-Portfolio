@@ -539,7 +539,7 @@
             onmouseleave={() => (experienceHovered = false)}
             role="region"
             aria-label="Experience Statistics"
-            class="md:col-span-2 md:row-span-2 relative p-0 flex items-center justify-center overflow-visible rounded-3xl bg-brand-charcoal border border-white/5 hover:border-emerald-500/50 hover:shadow-[0_0_30px_rgba(16,185,129,0.15)] transition-all duration-700 group"
+            class="md:col-span-2 md:row-span-2 relative py-8 md:p-0 flex items-center justify-center overflow-visible rounded-3xl bg-brand-charcoal border border-white/5 hover:border-emerald-500/50 hover:shadow-[0_0_30px_rgba(16,185,129,0.15)] transition-all duration-700 group"
         >
             <!-- Massive Number Container (Centered & Full Height) -->
             <div
@@ -567,21 +567,28 @@
                 </div>
 
                 <!-- Wrapper for Dot Positioning -->
-                <div class="relative flex items-center justify-center">
+                <div class="relative flex flex-col items-center justify-center">
                     <h2
-                        class="text-[100px] sm:text-[150px] md:text-[180px] leading-[0.65] font-black text-white tracking-tighter relative z-10 flex items-start select-none"
+                        class="text-7xl sm:text-[150px] md:text-[180px] leading-[0.65] font-black text-white tracking-tighter relative z-10 flex items-start select-none"
                     >
                         {displayExperience}<span
-                            class="text-white text-[60px] sm:text-[80px] md:text-[100px] leading-none mt-4 ml-0"
+                            class="text-white text-5xl sm:text-[80px] md:text-[100px] leading-none mt-2 sm:mt-4 ml-0"
                             >+</span
                         >
                     </h2>
+
+                    <!-- Mobile Label (Below Number) -->
+                    <span
+                        class="md:hidden text-[10px] font-black tracking-[0.2em] text-white uppercase opacity-80 mt-4"
+                    >
+                        Years Experience
+                    </span>
                 </div>
             </div>
 
-            <!-- Vertical Label (Right Side - Reading Up) -->
+            <!-- Vertical Label (Right Side - Reading Up) - Desktop Only -->
             <div
-                class="absolute right-15 top-25 -translate-y-1/2 rotate-180 text-right h-full flex items-center pointer-events-none"
+                class="hidden md:flex absolute right-12 top-1/2 -translate-y-1/2 rotate-180 text-right items-center pointer-events-none"
                 style="writing-mode: vertical-rl;"
             >
                 <span
@@ -736,7 +743,7 @@
             use:reveal={{ delay: 250 }}
             href="https://github.com/Moueen-Togarvi"
             target="_blank"
-            class="md:col-span-4 md:row-span-1 relative h-64 rounded-[32px] bg-brand-charcoal hover:bg-white/5 border border-white/5 p-6 flex flex-col md:flex-row justify-between overflow-hidden spotlight-card group cursor-pointer gap-6 transition-colors duration-300"
+            class="md:col-span-4 md:row-span-1 relative h-auto md:h-64 rounded-[32px] bg-brand-charcoal hover:bg-white/5 border border-white/5 p-6 flex flex-col md:flex-row justify-between overflow-hidden spotlight-card group cursor-pointer gap-6 transition-colors duration-300"
         >
             <div class="spotlight-overlay"></div>
 
@@ -764,10 +771,6 @@
                             class="text-xs text-emerald-500 font-medium tracking-wide"
                             >@Moueen-Togarvi</span
                         >
-                        <span class="text-[10px] text-gray-600">•</span>
-                        <span class="text-[10px] text-gray-500"
-                            >2,534 contributions</span
-                        >
                     </div>
                 </div>
 
@@ -783,7 +786,9 @@
                 </div>
 
                 <!-- The Graph -->
-                <div class="relative z-10 flex gap-1 items-start w-full h-full">
+                <div
+                    class="relative z-10 flex gap-1 items-start w-full h-full min-h-[100px]"
+                >
                     <!-- Day Labels (Aligned to Rows: Mon=Row 2, Wed=Row 4, Fri=Row 6) -->
                     <!-- Row Height: 10px + 3px gap = 13px pitch -->
                     <div class="flex flex-col gap-[3px] mt-[13px] mr-1">
@@ -869,10 +874,12 @@
             </div>
 
             <!-- Right Side: Stats Sidebar -->
-            <div class="w-20 flex flex-col gap-4 shrink-0 h-full">
+            <div
+                class="w-full md:w-20 flex flex-row md:flex-col gap-4 shrink-0 h-auto md:h-full"
+            >
                 <!-- 1. Total Repos (Equal Height) -->
                 <div
-                    class="flex-1 bg-brand-charcoal border border-white/10 rounded-2xl p-2 flex flex-col items-center justify-center gap-2 group/stat1 hover:bg-white/5 transition-colors"
+                    class="flex-1 bg-brand-charcoal border border-white/10 rounded-2xl p-2 flex flex-col items-center justify-center gap-2 group/stat1 hover:bg-white/5 transition-colors py-4 md:py-2"
                 >
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -896,7 +903,7 @@
 
                 <!-- 2. Merged Repos (Equal Height) -->
                 <div
-                    class="flex-1 bg-brand-charcoal border border-white/10 rounded-2xl p-2 flex flex-col items-center justify-center gap-1 group/stat2 hover:bg-white/5 transition-colors"
+                    class="flex-1 bg-brand-charcoal border border-white/10 rounded-2xl p-2 flex flex-col items-center justify-center gap-1 group/stat2 hover:bg-white/5 transition-colors py-4 md:py-2"
                 >
                     <div class="flex items-center gap-2">
                         <svg

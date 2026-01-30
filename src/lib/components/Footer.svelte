@@ -46,10 +46,12 @@
     <div class="relative max-w-7xl mx-auto px-6 z-10">
         <!-- Main Layout: Flex (Left vs Right) -->
         <div
-            class="flex flex-col md:flex-row justify-between items-start md:items-center gap-12 md:gap-4 mb-20"
+            class="flex flex-col md:flex-row justify-between items-center md:items-center gap-12 md:gap-4 mb-20"
         >
             <!-- LEFT SIDE: Brand & Made With -->
-            <div class="space-y-6">
+            <div
+                class="space-y-6 flex flex-col items-center md:items-start text-center md:text-left"
+            >
                 <!-- Brand -->
                 <div>
                     <h2
@@ -64,7 +66,7 @@
 
                 <!-- "Made With" (Animated, Colored Words + Icons) -->
                 <div
-                    class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-medium bg-white/5 border border-white/5 rounded-2xl sm:rounded-full px-5 py-2 sm:py-2 w-fit backdrop-blur-sm"
+                    class="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-3 text-xs sm:text-sm font-medium bg-white/5 border border-white/5 rounded-2xl sm:rounded-full px-5 py-2 sm:py-2 w-fit backdrop-blur-sm"
                 >
                     <span class="text-gray-500">Made with</span>
 
@@ -89,9 +91,9 @@
             </div>
 
             <!-- RIGHT SIDE: Contact & Socials -->
-            <div class="flex flex-col items-start md:items-end gap-6">
+            <div class="flex flex-col items-center md:items-end gap-6">
                 <!-- CTA Text -->
-                <div class="text-left md:text-right">
+                <div class="text-center md:text-right">
                     <h3 class="text-white font-bold text-lg">
                         Have a project in mind?
                     </h3>

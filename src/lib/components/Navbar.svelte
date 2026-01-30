@@ -2,7 +2,20 @@
   import { onMount } from "svelte";
   import { page } from "$app/stores";
   import { fade, fly } from "svelte/transition";
-  import { Github, Linkedin, Search, ArrowRight, Command } from "lucide-svelte";
+  import {
+    Github,
+    Linkedin,
+    Search,
+    ArrowRight,
+    Command,
+    Menu,
+    X,
+    Home,
+    User,
+    Briefcase,
+    PenTool,
+    FileText,
+  } from "lucide-svelte";
   import { uiState } from "$lib/state.svelte";
 
   let { profile = null, specialties = [] } = $props();
@@ -14,35 +27,35 @@
 
   // Search Options
   const navigationOptions = $derived([
-    { title: "Home", href: "/", icon: "🏠", keys: "h" },
-    { title: "About", href: "/about", icon: "👨‍💻", keys: "a" },
-    { title: "Work", href: "/work", icon: "💼", keys: "w" },
-    { title: "Blog", href: "/blog", icon: "✍️", keys: "b" },
+    { title: "Home", href: "/", icon: Home, keys: "h" },
+    { title: "About", href: "/about", icon: User, keys: "a" },
+    { title: "Work", href: "/work", icon: Briefcase, keys: "w" },
+    { title: "Blog", href: "/blog", icon: PenTool, keys: "b" },
     {
       title: "Resume",
       href: "/resume.pdf",
-      icon: "📄",
+      icon: FileText,
       keys: "r",
       external: true,
     },
     {
       title: "GitHub",
       href: profile?.github || "https://github.com",
-      icon: "🐙",
+      icon: Github,
       keys: "g",
       external: true,
     },
     {
       title: "LinkedIn",
       href: profile?.linkedin || "https://linkedin.com",
-      icon: "🔗",
+      icon: Linkedin,
       keys: "l",
       external: true,
     },
     {
       title: "X (Twitter)",
       href: profile?.twitter || "https://x.com",
-      icon: "𝕏",
+      icon: X,
       keys: "x",
       external: true,
     },
@@ -142,14 +155,18 @@
         class="backdrop-blur-xl bg-black/20 border border-white/10 rounded-full px-4 py-2 flex items-center justify-between shadow-2xl shadow-black/40 w-full max-w-xl h-11 transition-all"
         class:rounded-b-none={showMobileMenu}
       >
-        <!-- Left: Logo -->
-        <a
-          href="/"
-          class="text-lg font-bold tracking-tighter hover:text-brand-accent transition-colors shrink-0"
-        >
-          MT<span class="text-brand-accent">_</span>
-        </a>
+        <!-- Left Group: Logo -->
+        <div class="flex items-center gap-4">
+          <!-- Left: Logo -->
+          <a
+            href="/"
+            class="text-lg font-bold tracking-tighter hover:text-brand-accent transition-colors shrink-0"
+          >
+            MT<span class="text-brand-accent">_</span>
+          </a>
+        </div>
 
+        <!-- Center: Desktop Links -->
         <div
           class="hidden md:flex items-center gap-5 text-[11px] font-bold text-gray-400 uppercase tracking-[0.15em]"
         >
@@ -185,45 +202,22 @@
           >
         </div>
 
-        <!-- Mobile Trigger -->
-        <button
-          onclick={() => (showMobileMenu = !showMobileMenu)}
-          class="md:hidden flex items-center gap-2 px-2 h-8 rounded-full bg-white/5 border border-white/10 pointer-events-auto"
-        >
-          <span
-            class="text-[9px] font-black text-gray-400 uppercase tracking-widest"
-            >{showMobileMenu ? "CLOSE" : "MENU"}</span
-          >
-          <div class="flex flex-col gap-1 w-4 h-4 justify-center items-center">
-            <div
-              class="w-full h-[1.5px] bg-white transition-all duration-300 {showMobileMenu
-                ? 'translate-y-[2.5px] rotate-45'
-                : ''}"
-            ></div>
-            <div
-              class="w-full h-[1.5px] bg-white transition-all duration-300 {showMobileMenu
-                ? '-translate-y-[2.5px] -rotate-45'
-                : ''}"
-            ></div>
-          </div>
-        </button>
-
-        <!-- Right: Socials & Location -->
+        <!-- Right: Socials, Time & Mobile Menu -->
         <div class="flex items-center gap-2.5">
           <!-- Social Icons -->
           <div
-            class="hidden sm:flex items-center gap-2.5 pr-2.5 border-r border-white/10"
+            class="flex items-center gap-2.5 pr-2.5 border-r border-white/10"
           >
-            {#if profile?.github}
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-gray-400 hover:text-white transition-all"
-              >
-                <Github class="w-3.5 h-3.5" />
-              </a>
-            {/if}
+            <!-- Always show Github if available, or fallback -->
+            <a
+              href={profile?.github || "https://github.com"}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-gray-400 hover:text-white transition-all"
+            >
+              <Github class="w-3.5 h-3.5" />
+            </a>
+
             {#if profile?.linkedin}
               <a
                 href={profile.linkedin}
@@ -255,9 +249,9 @@
             {/if}
           </div>
 
-          <!-- Location & Time -->
+          <!-- Location & Time (Hidden on Mobile) -->
           <div
-            class="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/5 pointer-events-none whitespace-nowrap h-7"
+            class="hidden sm:flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/5 pointer-events-none whitespace-nowrap h-7"
           >
             <div class="relative">
               <span
@@ -269,7 +263,7 @@
             <span
               class="text-[8px] font-bold text-gray-400 tracking-wider font-mono uppercase"
             >
-              BWN, PK <span class="text-white/10 mx-0.5">|</span>
+              PK <span class="text-white/10 mx-0.5">|</span>
               {new Date().toLocaleTimeString("en-US", {
                 hour: "2-digit",
                 minute: "2-digit",
@@ -277,13 +271,30 @@
               })}
             </span>
           </div>
+
+          <!-- Mobile Trigger -->
+          <button
+            onclick={() => (showMobileMenu = !showMobileMenu)}
+            class="md:hidden flex items-center gap-2 px-2 h-8 rounded-full bg-white/5 border border-white/10 pointer-events-auto"
+          >
+            <span
+              class="text-[9px] font-black text-gray-400 uppercase tracking-widest"
+              >{showMobileMenu ? "CLOSE" : "MENU"}</span
+            >
+            <!-- Replaced low-level CSS with Lucide Icons -->
+            {#if showMobileMenu}
+              <X size={14} class="text-white" />
+            {:else}
+              <Menu size={14} class="text-white" />
+            {/if}
+          </button>
         </div>
 
         <!-- 1.1 Mobile Menu Overlay -->
         {#if showMobileMenu}
           <div
             transition:fly={{ y: -10, duration: 400 }}
-            class="absolute top-11 left-0 right-0 mx-auto max-w-xl bg-black/40 backdrop-blur-2xl border-x border-b border-white/10 rounded-b-[24px] overflow-hidden pointer-events-auto md:hidden"
+            class="absolute top-11 left-0 right-0 mx-auto max-w-xl bg-[#0a0a0a] border-x border-b border-white/10 rounded-b-[24px] overflow-hidden pointer-events-auto md:hidden shadow-2xl"
           >
             <div class="flex flex-col p-4 gap-1">
               {#each navigationOptions.slice(0, 4) as opt}
@@ -293,9 +304,10 @@
                   class="flex items-center gap-4 p-3 rounded-xl hover:bg-white/5 transition-colors group"
                 >
                   <span
-                    class="text-lg opacity-60 group-hover:opacity-100 transition-opacity"
-                    >{opt.icon}</span
+                    class="text-lg opacity-60 group-hover:opacity-100 group-hover:text-emerald-400 transition-all text-gray-400"
                   >
+                    <opt.icon size={20} />
+                  </span>
                   <span
                     class="text-xs font-bold text-gray-400 uppercase tracking-widest group-hover:text-white transition-colors"
                     >{opt.title}</span
@@ -384,9 +396,10 @@
                 >
                   <div class="flex items-center gap-3">
                     <span
-                      class="text-xl grayscale group-hover:grayscale-0 transition-all"
-                      >{option.icon}</span
+                      class="text-xl text-gray-500 group-hover:text-emerald-400 transition-all"
                     >
+                      <option.icon size={20} />
+                    </span>
                     <span
                       class="text-sm font-medium text-gray-300 group-hover:text-white"
                       >{option.title}</span
