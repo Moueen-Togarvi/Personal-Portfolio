@@ -144,59 +144,30 @@ async function main() {
     }
 
     // Seed Blog Posts
+    await prisma.blogPost.deleteMany()
     const blogPosts = [
         {
-            title: "Architecting the Future of SvelteKit",
-            slug: "sveltekit-future",
-            excerpt: "Exploring the next generation of web performance and developer experience with modern primitives like runes and advanced hydration strategies.",
+            title: "My Coding Journey 🚀",
+            slug: "my-coding-journey",
+            excerpt: "In 2019, when I was just 12 years old, I first heard about coding but had no idea how it actually worked. My cousin and mentor Farhan Ali Raza guided me to start with Python.",
             content: `
-          <p>The web is evolving at an unprecedented pace, and SvelteKit remains at the forefront of this transformation. As we look towards the future, the focus shifts from simple reactivity to holistic system architecture.</p>
-          
-          <h2>The Dawn of Runes</h2>
-          <p>Runes represent a fundamental shift in how we think about state in Svelte. By moving away from compiler-driven reactivity to explicit, fine-grained signals, we unlock new levels of performance and predictability.</p>
-          
-          <div class="code-block">
-              <pre><code>let count = $state(0);
-let doubled = $derived(count * 2);</code></pre>
-          </div>
-
-          <h2>Advanced Hydration Strategies</h2>
-          <p>Hydration has long been a bottleneck for heavy client-side applications. Modern SvelteKit strategies focus on resumability and partial hydration, ensuring that users can interact with the page as quickly as possible without waiting for the entire JavaScript bundle to execute.</p>
-          
-          <blockquote>
-              "Performance is not just about speed; it's about the perception of responsiveness and the reliability of the system under load."
-          </blockquote>
-
-          <h2>Holistic Architecture</h2>
-          <p>Building a successful application requires more than just a good framework. It requires a deep understanding of data flow, security, and scalability. In the coming years, we will see a tighter integration between edge computing and frontend frameworks, blurring the lines between client and server.</p>
+          <p>In 2019, when I was just 12 years old, I first heard about coding but had no idea how it actually worked. My cousin and mentor Farhan Ali Raza who was already working in programming, guided me to start with Python.</p>
+          <p>I took a few lessons from him, but honestly, I didn’t understand much at the time. I often felt confused and demotivated. I would start learning, stop after a while, then try again a month later and quit again. This cycle continued for some time(1.5years 🫢 ).</p>
+          <p>In 2021, during my intermediate studies, I decided to take coding seriously and restart my journey. I began learning from different resources such as Code with Mosh, CodeWithHarry, Traversy Media & w3schools.com. Gradually, my programming basics started becoming clearer.</p>
+          <p>At that time, I was only learning Python but not building anything real. I kept wondering how my mentor was building websites and applications, while I was only writing Python code. That curiosity pushed me to explore more.</p>
+          <p>While researching on the internet, I discovered Web Development and different technology stacks. Then I found the Sheryians Coding School YouTube channel, which truly changed my learning path. Through their content, I learned HTML and CSS much better and started building my own projects. This channel played a big role in helping me grow as a developer.</p>
+          <p>Once my frontend fundamentals became stronger, I again asked my mentor about backend development. At that time many developers were moving toward Node.js, but since my mentor Farhan Ali Raza was a Django developer, he recommended that I learn Django.</p>
+          <p>Big thanks to Farhan Ali Raza for guiding me, motivating me when I was stuck, and showing me the path of full-stack development.</p>
+          <p>I learned Django from different resources including CodingEntrepreneurs and Dennis Ivy, which are my favorite YouTube channels, and started building projects. Over time, I created several applications and continued improving my development skills. (Check my <a href="https://lnkd.in/dJGX3NZ5" target="_blank" rel="noopener noreferrer">GitHub profile</a> for projects!)</p>
+          <p>Later, I started working at Ace Studio on project-based work. After some time I wanted to work more closely with a team environment, so I moved forward and joined Coded Clouds.</p>
+          <p>Looking back, the biggest lesson is simple: <br/><strong>Consistency, patience, and building real projects can completely change your journey.</strong></p>
+          <p>#codingjourney #webdevelopment #django #fullstackdeveloper #programming #mentorship</p>
       `,
-            date: "Jan 15, 2026",
-            category: "Development",
-            tags: ["SvelteKit", "Performance", "Web-Standards"],
+            date: "Mar 19, 2026",
+            category: "Journey",
+            tags: ["codingjourney", "webdevelopment", "django", "fullstackdeveloper", "programming", "mentorship"],
             authorName: "Moueen Togarvi",
             authorRole: "Full Stack Engineer"
-        },
-        {
-            title: "The Human Element in AI Design",
-            slug: "ai-design-human",
-            excerpt: "How to build intelligent interfaces that feel personal, intuitive, and truly architected for people rather than just data points.",
-            content: `
-          <p>As Artificial Intelligence becomes ubiquitous, the challenge for engineers shifts from "can we build it?" to "how should it feel?". AI is no longer just a backend process; it's an active participant in the user experience.</p>
-
-          <h2>Empathy in Algorithms</h2>
-          <p>Designing for AI requires a new kind of empathy. We must understand not only what the user wants but also how they might perceive the AI's suggestions and actions. It's about building trust through transparency and consistency.</p>
-
-          <h2>Intelligent Interfaces</h2>
-          <p>Modern UI must be adaptive. An interface that learns from its user can provide a seamless, friction-free experience. However, this adaptivity must be balanced with user control to avoid "uncanny valley" interactions where the UI feels intrusive.</p>
-
-          <h2>Architecture for People</h2>
-          <p>At its core, all technology is built for people. AI is a tool to augment human capabilities, not replace them. By focusing on human-centric design, we can create AI systems that are not only powerful but also intuitive and delightful to use.</p>
-      `,
-            date: "Jan 10, 2026",
-            category: "AI & UI",
-            tags: ["AI", "UX", "Product-Design"],
-            authorName: "Moueen Togarvi",
-            authorRole: "Product Designer"
         }
     ]
 
