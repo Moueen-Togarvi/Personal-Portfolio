@@ -23,19 +23,19 @@ model Profile {
 }
 
 model Skill {
-  id         String   @id @default(cuid())
-  name       String
-  icon       String
-  years      String
-  category   String
-  invertIcon Boolean  @default(false)
-  bg         String?
-  border     String?
-  text       String?
-  order      Int      @default(0)
-  animate    Boolean  @default(false)
+  id          String   @id @default(cuid())
+  name        String
+  icon        String
+  years       String
+  category    String
+  invertIcon  Boolean  @default(false)
+  bg          String?
+  border      String?
+  text        String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  animate     Boolean  @default(false)
   animateType String?
-  createdAt  DateTime @default(now())
 }
 
 model Service {
@@ -78,18 +78,18 @@ model ServicePhrase {
 }
 
 model BlogPost {
-  id           String   @id @default(cuid())
-  title        String
-  slug         String   @unique
-  excerpt      String
-  content      String
-  date         String
-  category     String
-  tags         String[]
-  authorName   String
-  authorRole   String
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id         String   @id @default(cuid())
+  title      String
+  slug       String   @unique
+  excerpt    String
+  content    String
+  date       String
+  category   String
+  tags       String[]
+  authorName String
+  authorRole String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
 
 model Project {
