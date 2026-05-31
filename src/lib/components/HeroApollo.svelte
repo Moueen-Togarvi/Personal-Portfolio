@@ -145,6 +145,28 @@
         magneticY = 0;
     }
 
+    // Cursor reveal for the hero avatar only.
+    let avatarRevealX = $state(50);
+    let avatarRevealY = $state(50);
+    let avatarRevealActive = $state(false);
+
+    function handleAvatarPointerMove(e: PointerEvent) {
+        const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+        avatarRevealX = Math.min(
+            100,
+            Math.max(0, ((e.clientX - rect.left) / rect.width) * 100),
+        );
+        avatarRevealY = Math.min(
+            100,
+            Math.max(0, ((e.clientY - rect.top) / rect.height) * 100),
+        );
+        avatarRevealActive = true;
+    }
+
+    function handleAvatarPointerLeave() {
+        avatarRevealActive = false;
+    }
+
     // Floating Particles for Avatar Bottom
     let avatarParticles = $state<
         { x: number; y: number; r: number; opacity: number; delay: number }[]
@@ -225,7 +247,7 @@
                     rotateX: 10,
                     duration: 1500,
                 }}
-                class="relative w-40 h-40 sm:w-48 sm:h-48 md:w-64 md:h-64 mb-10 rounded-full bg-gradient-to-b from-brand-charcoal to-brand-black p-1 shadow-2xl transition-all duration-700 group-hover:shadow-emerald-500/40 group z-10"
+                class="relative w-56 h-56 sm:w-72 sm:h-72 md:w-96 md:h-96 mb-10 rounded-full bg-gradient-to-b from-brand-charcoal to-brand-black p-1 shadow-2xl transition-all duration-700 group-hover:shadow-emerald-500/40 group z-10"
             >
                 <!-- Particles (Bottom) -->
                 <div
@@ -247,7 +269,12 @@
                 </div>
 
                 <div
-                    class="absolute inset-0 rounded-full bg-black/50 overflow-hidden"
+                    class="avatar-reveal-frame absolute inset-0 rounded-full bg-black/50 overflow-hidden"
+                    onpointerenter={handleAvatarPointerMove}
+                    onpointermove={handleAvatarPointerMove}
+                    onpointerleave={handleAvatarPointerLeave}
+                    role="presentation"
+                    style={`--avatar-reveal-x: ${avatarRevealX}%; --avatar-reveal-y: ${avatarRevealY}%; --avatar-reveal-opacity: ${avatarRevealActive ? 1 : 0};`}
                 >
                     <img
                         src="/profile-bw.png"
@@ -256,11 +283,18 @@
                         fetchpriority="high"
                         class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700 grayscale"
                     />
+                    <img
+                        src="/mm.png"
+                        alt=""
+                        aria-hidden="true"
+                        loading="eager"
+                        class="avatar-reveal-image absolute inset-0 w-full h-full object-cover"
+                    />
                 </div>
 
                 <!-- Inner Shadow/Glow -->
                 <div
-                    class="absolute inset-0 rounded-full shadow-[inset_0_0_40px_rgba(0,0,0,0.8)]"
+                    class="absolute inset-0 rounded-full shadow-[inset_0_0_40px_rgba(0,0,0,0.8)] pointer-events-none"
                 ></div>
             </div>
         </div>
@@ -485,6 +519,38 @@
     .animate-spin-slow {
         animation: spin 20s linear infinite;
     }
+
+    .avatar-reveal-frame {
+        --avatar-reveal-x: 50%;
+        --avatar-reveal-y: 50%;
+        --avatar-reveal-opacity: 0;
+    }
+
+    .avatar-reveal-image {
+        opacity: var(--avatar-reveal-opacity);
+        pointer-events: none;
+        z-index: 1;
+        transition: opacity 180ms ease-out;
+        transform: translateY(-6%) scale(1.06);
+        transform-origin: center center;
+        object-position: center center;
+        filter: saturate(1.12) contrast(1.08);
+        mask-image: radial-gradient(
+            circle at var(--avatar-reveal-x) var(--avatar-reveal-y),
+            #000 0 18%,
+            rgba(0, 0, 0, 0.85) 25%,
+            rgba(0, 0, 0, 0.28) 33%,
+            transparent 42%
+        );
+        -webkit-mask-image: radial-gradient(
+            circle at var(--avatar-reveal-x) var(--avatar-reveal-y),
+            #000 0 18%,
+            rgba(0, 0, 0, 0.85) 25%,
+            rgba(0, 0, 0, 0.28) 33%,
+            transparent 42%
+        );
+    }
+
     @keyframes spin {
         from {
             transform: rotate(0deg);
