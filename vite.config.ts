@@ -5,6 +5,6 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
 	plugins: [sveltekit(), tailwindcss()],
 	optimizeDeps: {
-		include: ['lucide-svelte', 'three', 'svelte-motion', 'clsx', 'tailwind-merge']
+		include: ['lucide-svelte']
 	}
 });

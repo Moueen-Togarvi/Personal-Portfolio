@@ -1,35 +1,14 @@
-import { prisma } from '$lib/server/prisma';
 import { error } from '@sveltejs/kit';
+import { getPost } from '$lib/server/portfolio';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params }) => {
-    const post = await prisma.blogPost.findUnique({
-        where: { slug: params.slug }
-    });
+	const found = await getPost(params.slug);
+	if (!found) error(404, 'Post not found');
 
-    if (!post) {
-        throw error(404, 'Post not found');
-    }
-
-    // Fetch next post for the "Read Next" section
-    const nextPost = await prisma.blogPost.findFirst({
-        where: {
-            slug: { not: params.slug },
-            category: post.category
-        },
-        orderBy: { date: 'desc' }
-    }) || await prisma.blogPost.findFirst({
-        where: { slug: { not: params.slug } },
-        orderBy: { date: 'desc' }
-    });
-
-    const readTime = post.content ? `${Math.ceil(post.content.split(/\s+/).length / 200)} min read` : '5 min read';
-
-    return {
-        post: {
-            ...post,
-            readTime
-        },
-        nextPost
-    };
+	const words = found.post.content.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+	return {
+		post: { ...found.post, readTime: `${Math.max(1, Math.ceil(words / 200))} min read` },
+		next: found.next ? { title: found.next.title, slug: found.next.slug, excerpt: found.next.excerpt } : null
+	};
 };

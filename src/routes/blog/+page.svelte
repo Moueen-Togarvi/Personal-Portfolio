@@ -1,251 +1,199 @@
 <script lang="ts">
-    import { reveal } from "$lib/actions/reveal";
-    import Typewriter from "$lib/components/Typewriter.svelte";
-    import { ArrowRight, Calendar, Search, Tag, X } from "lucide-svelte";
-    import type { PageData } from "./$types";
+    import BlogShell from "$lib/themes/shared/BlogShell.svelte";
+    import { ArrowRight, Calendar, Search, X } from "lucide-svelte";
 
     let { data } = $props();
     const posts = $derived(data.posts);
 
-    const titles = [
-        "Insights & Thoughts",
-        "Technical Archive",
-        "Digital Architecture",
-    ];
+    let query = $state("");
+    let tag = $state("all");
 
-    let searchQuery = $state("");
-    let selectedTag = $state("all");
-
-    // Extract unique tags from all posts
-    const allTags = $derived([
-        "all",
-        ...new Set(posts.flatMap((p) => p.tags || [])),
-    ]);
-
-    const filteredPosts = $derived(
-        posts.filter((post) => {
-            const matchesSearch =
-                post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                post.category
-                    .toLowerCase()
-                    .includes(searchQuery.toLowerCase()) ||
-                post.tags.some((t) =>
-                    t.toLowerCase().includes(searchQuery.toLowerCase()),
-                );
-
-            const matchesTag =
-                selectedTag === "all" || post.tags.includes(selectedTag);
-
-            return matchesSearch && matchesTag;
+    const tags = $derived(["all", ...new Set(posts.flatMap((p) => p.tags ?? []))]);
+    const shown = $derived(
+        posts.filter((p) => {
+            const q = query.trim().toLowerCase();
+            const matchesQuery =
+                !q ||
+                p.title.toLowerCase().includes(q) ||
+                p.excerpt.toLowerCase().includes(q) ||
+                p.category.toLowerCase().includes(q);
+            return matchesQuery && (tag === "all" || p.tags?.includes(tag));
         }),
     );
 
-    // Mouse Spotlight Effect (re-integrating for consistency)
-    let cards: HTMLElement[] = [];
-    function handleMouseMove(e: MouseEvent) {
-        cards.forEach((card) => {
-            if (!card) return;
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty("--mouse-x", `${x}px`);
-            card.style.setProperty("--mouse-y", `${y}px`);
-        });
-    }
+    const longDate = (d: string) => {
+        const date = new Date(d);
+        return isNaN(date.getTime())
+            ? d
+            : date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    };
 </script>
 
 <svelte:head>
-    <title>Blog | Moueen Togarvi</title>
-    <meta
-        name="description"
-        content="Technical insights and reflections on web development, architecture, and design."
-    />
+    <title>Blog | {data.profile?.name}</title>
+    <meta name="description" content="Writing by {data.profile?.name} on building for the web." />
 </svelte:head>
 
-<div
-    class="min-h-screen pt-32 sm:pt-40 pb-24 px-4 bg-brand-black relative overflow-hidden"
-    onmousemove={handleMouseMove}
-    role="region"
-    aria-label="Blog Page"
->
-    <!-- Background Accents -->
-    <div
-        class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-brand-accent/5 blur-[120px] rounded-full -z-10 animate-pulse"
-    ></div>
-    <div
-        class="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-emerald-500/5 blur-[150px] rounded-full -z-10"
-    ></div>
+<BlogShell>
+    <h1>Blog</h1>
+    <p class="intro">Notes on building for the web, my journey, and the things I learn along the way.</p>
 
-    <div class="max-w-7xl mx-auto relative z-10">
-        <!-- Header -->
-        <div class="mb-20 text-center">
-            <div class="flex justify-center mb-6">
-                <span
-                    class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-500 font-bold tracking-widest uppercase flex items-center gap-2"
-                >
-                    <span class="relative flex h-2 w-2">
-                        <span
-                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
-                        ></span>
-                        <span
-                            class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"
-                        ></span>
-                    </span>
-                    Blog
-                </span>
-            </div>
-            <h1
-                class="text-4xl sm:text-5xl md:text-7xl font-black mb-6 tracking-tighter leading-[0.9] text-white"
-            >
-                <span
-                    class="font-serif italic font-light tracking-tight bg-gradient-to-r from-white via-gray-400 to-white bg-clip-text text-transparent pb-4 inline-block"
-                >
-                    <Typewriter words={titles} />
-                </span>
-            </h1>
-            <p
-                class="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed"
-            >
-                Exploring the intersection of robust backend engineering and
-                high-fidelity frontend aesthetics.
-            </p>
-        </div>
-
-        <!-- Search & Filter Bar -->
-        <div use:reveal class="mb-16 flex flex-col gap-6 max-w-xl mx-auto">
-            <div class="relative group/search">
-                <div
-                    class="absolute inset-y-0 left-6 flex items-center pointer-events-none transition-colors group-focus-within/search:text-emerald-500"
-                >
-                    <Search size={16} class="text-gray-500" />
-                </div>
-                <input
-                    type="text"
-                    bind:value={searchQuery}
-                    placeholder="Search articles..."
-                    class="w-full bg-brand-charcoal border border-white/10 rounded-full py-2.5 pl-12 pr-12 text-white text-xs placeholder:text-gray-600 focus:outline-none focus:border-brand-accent/40 transition-all shadow-2xl"
-                />
-                {#if searchQuery}
-                    <button
-                        onclick={() => (searchQuery = "")}
-                        class="absolute inset-y-0 right-6 flex items-center text-gray-500 hover:text-white transition-colors"
-                    >
-                        <X size={16} />
-                    </button>
-                {/if}
-            </div>
-
-            <!-- Tag Cloud -->
-            <div class="flex flex-wrap items-center justify-center gap-2">
-                {#each allTags as tag}
-                    <button
-                        onclick={() => (selectedTag = tag)}
-                        class="px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 border
-                            {selectedTag === tag
-                            ? 'bg-brand-accent/20 border-brand-accent/50 text-brand-accent shadow-[0_0_15px_rgba(16,185,129,0.2)]'
-                            : 'bg-white/[0.03] border-white/5 text-gray-500 hover:bg-white/[0.05] hover:border-white/10 hover:text-gray-300'}"
-                    >
-                        {tag}
-                    </button>
-                {/each}
-            </div>
-        </div>
-
-        <!-- Blog Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {#each filteredPosts as post, i}
-                <a
-                    href="/blog/{post.slug}"
-                    bind:this={cards[i]}
-                    use:reveal={{ delay: i * 100 }}
-                    class="group relative flex flex-col gap-6 p-8 rounded-[40px] bg-brand-charcoal border border-white/5 transition-all duration-500 hover:border-brand-accent/30 spotlight-card overflow-hidden h-full"
-                >
-                    <div class="spotlight-overlay"></div>
-
-                    <div class="relative z-10 flex flex-col h-full w-full">
-                        <!-- Top Meta -->
-                        <div class="flex items-center justify-between mb-6">
-                            <span
-                                class="px-3 py-1.5 rounded-full bg-brand-accent/15 backdrop-blur-xl border border-brand-accent/30 text-[10px] font-black text-brand-accent uppercase tracking-widest"
-                            >
-                                {post.category}
-                            </span>
-                            <div
-                                class="flex items-center gap-3 text-[10px] text-gray-500 font-bold uppercase tracking-wider"
-                            >
-                                <span class="flex items-center gap-1"
-                                    ><Calendar size={12} /> {post.date}</span
-                                >
-                            </div>
-                        </div>
-
-                        <h3
-                            class="text-2xl md:text-4xl font-black text-white mb-4 group-hover:text-brand-accent transition-colors leading-tight tracking-tight"
-                        >
-                            {post.title}
-                        </h3>
-
-                        <p
-                            class="text-gray-500 leading-relaxed mb-6 line-clamp-2 font-medium"
-                        >
-                            {post.excerpt}
-                        </p>
-
-                        <!-- Tags -->
-                        <div class="flex flex-wrap gap-2 mb-8 mt-auto">
-                            {#each post.tags as tag}
-                                <span
-                                    class="flex items-center gap-1 text-[9px] font-black text-brand-accent/60 uppercase tracking-widest bg-brand-accent/5 px-2 py-1 rounded-full border border-brand-accent/10 shadow-sm transition-colors group-hover:bg-brand-accent/10"
-                                >
-                                    <Tag
-                                        size={10}
-                                        class="text-brand-accent/40"
-                                    />
-                                    {tag}
-                                </span>
-                            {/each}
-                        </div>
-
-                        <div
-                            class="flex items-center gap-2 text-white font-bold text-sm group-hover:gap-3 transition-all pt-6 border-t border-white/5"
-                        >
-                            <span>Read Full Story</span>
-                            <ArrowRight size={16} class="text-brand-accent" />
-                        </div>
-                    </div>
-                </a>
+    <div class="tools">
+        <label class="search">
+            <Search size={15} />
+            <input bind:value={query} placeholder="Search posts" aria-label="Search posts" />
+            {#if query}<button onclick={() => (query = "")} aria-label="Clear search"><X size={14} /></button>{/if}
+        </label>
+        <div class="tags">
+            {#each tags as t}
+                <button class:on={tag === t} onclick={() => (tag = t)}>{t === "all" ? "All" : `#${t}`}</button>
             {/each}
-
-            {#if filteredPosts.length === 0}
-                <div class="col-span-full py-20 text-center" use:reveal>
-                    <p class="text-gray-500 text-lg">
-                        No articles found matching "{searchQuery}" or tag "{selectedTag}".
-                    </p>
-                </div>
-            {/if}
         </div>
     </div>
-</div>
+
+    <div class="list">
+        {#each shown as post (post.slug)}
+            <a class="post" href="/blog/{post.slug}">
+                <div class="meta">
+                    <span class="cat">{post.category}</span>
+                    <span><Calendar size={13} />{longDate(post.date)}</span>
+                    <span>{post.readTime}</span>
+                </div>
+                <h2>{post.title}</h2>
+                <p>{post.excerpt}</p>
+                <span class="more">Read more <ArrowRight size={14} /></span>
+            </a>
+        {:else}
+            <p class="empty">No posts match that search.</p>
+        {/each}
+    </div>
+</BlogShell>
 
 <style>
-    .spotlight-card {
-        --mouse-x: 0px;
-        --mouse-y: 0px;
+    h1 {
+        font-size: 44px;
+        line-height: 1.1;
+        margin: 0 0 10px;
     }
-    .spotlight-overlay {
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        background: radial-gradient(
-            600px circle at var(--mouse-x) var(--mouse-y),
-            rgba(16, 185, 129, 0.08),
-            transparent 40%
-        );
-        opacity: 0;
-        transition: opacity 0.5s;
-        z-index: 1;
+    .intro {
+        color: var(--muted);
+        margin: 0 0 32px;
+        max-width: 520px;
     }
-    .spotlight-card:hover .spotlight-overlay {
-        opacity: 1;
+    .tools {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 28px;
+    }
+    .search {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 14px;
+        border-radius: 12px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        color: var(--muted);
+    }
+    .search input {
+        flex: 1;
+        background: none;
+        border: 0;
+        outline: 0;
+        color: var(--fg);
+        font: inherit;
+        font-size: 14px;
+        padding: 0;
+    }
+    .search input:focus {
+        box-shadow: none;
+    }
+    .search button,
+    .tags button {
+        background: none;
+        border: 0;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+    }
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .tags button {
+        padding: 3px 11px;
+        border-radius: 999px;
+        background: var(--chip);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12.5px;
+    }
+    .tags button.on,
+    .tags button:hover {
+        color: var(--fg);
+        border-color: color-mix(in srgb, var(--fg) 30%, transparent);
+    }
+    .list {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--line);
+    }
+    .post {
+        display: block;
+        padding: 24px 0;
+        border-bottom: 1px solid var(--line);
+    }
+    .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        font-size: 12.5px;
+        color: var(--muted);
+    }
+    .meta span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .cat {
+        padding: 1px 9px;
+        border-radius: 6px;
+        background: rgba(59, 130, 246, 0.12);
+        border: 1px solid rgba(59, 130, 246, 0.35);
+        color: #93b4ff;
+    }
+    h2 {
+        font-size: 24px;
+        line-height: 1.25;
+        margin: 10px 0 6px;
+    }
+    .post:hover h2 {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 5px;
+    }
+    .post p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 14px;
+    }
+    .more {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: var(--muted);
+        transition: gap 0.2s, color 0.2s;
+    }
+    .post:hover .more {
+        gap: 10px;
+        color: var(--fg);
+    }
+    .empty {
+        color: var(--muted);
+        padding: 32px 0;
     }
 </style>

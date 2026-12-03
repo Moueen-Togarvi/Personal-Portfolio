@@ -1,15 +1,23 @@
 import { PrismaClient } from '@prisma/client'
 
+const withTimeouts = (raw: string | undefined) => {
+    if (!raw) return undefined;
+    try {
+        const url = new URL(raw);
+        // For Neon/Pooler, short timeouts fail fast so the page can show its fallback content
+        url.searchParams.set('connect_timeout', '10');
+        url.searchParams.set('pool_timeout', '10');
+        return url.toString();
+    } catch {
+        return raw;
+    }
+};
+
 const createPrismaClient = () => {
-    console.log('--- Initializing New Prisma Client with timeouts ---');
-    // For Neon/Pooler, we want short timeouts in dev to fail fast and show fallbacks
+    const url = withTimeouts(process.env.DATABASE_URL);
     return new PrismaClient({
         log: ['error', 'warn'],
-        datasources: {
-            db: {
-                url: process.env.DATABASE_URL + "&connect_timeout=10&pool_timeout=10"
-            }
-        }
+        ...(url ? { datasources: { db: { url } } } : {})
     });
 };
 
