@@ -1,11 +1,4 @@
 <script lang="ts">
-	import "@fontsource-variable/geist";
-	import "@fontsource-variable/inter";
-	import "@fontsource/poppins/300.css";
-	import "@fontsource/poppins/400.css";
-	import "@fontsource/poppins/500.css";
-	import "@fontsource/poppins/600.css";
-	import "@fontsource/caveat/400.css";
 	import { onMount } from "svelte";
 	import { slide } from "svelte/transition";
 	import {
@@ -127,7 +120,7 @@
 	<meta name="description" content="{profile.name}, {profile.authorRole} based in {profile.location}." />
 </svelte:head>
 
-<div class="ed" class:light id="top">
+<div class="ed palette" class:light id="top">
 	<button class="mode-btn" onclick={toggleMode} aria-label="Toggle light mode">
 		{#if light}<Moon size={16} />{:else}<Sun size={16} />{/if}
 	</button>
@@ -411,7 +404,6 @@
 
 	<SiteFooter
 		{profile}
-		{light}
 		links={[
 			{ label: "Home", href: "/" },
 			{ label: "Work", href: "#work" },
@@ -439,16 +431,6 @@
 
 <style>
 	.ed {
-		/* Warm near-black with off-white text */
-		--bg: #0d0d0c;
-		--fg: #f0efeb;
-		--muted: #8e8d89;
-		--faint: #5f5e5a;
-		--card: #161615;
-		--chip: #1b1b19;
-		--line: rgba(240, 239, 235, 0.08);
-		--dash: rgba(240, 239, 235, 0.14);
-		--foot: #121211;
 		position: relative;
 		overflow-x: clip;
 		min-height: 100vh;
@@ -459,17 +441,6 @@
 		line-height: 1.6;
 		transition: background 0.3s, color 0.3s;
 		-webkit-font-smoothing: antialiased;
-	}
-	.ed.light {
-		--bg: #f7f6f2;
-		--fg: #1b1b19;
-		--muted: #6b6a66;
-		--faint: #9b9a95;
-		--card: #ffffff;
-		--chip: #efeee9;
-		--line: rgba(0, 0, 0, 0.08);
-		--dash: rgba(0, 0, 0, 0.16);
-		--foot: #efeee9;
 	}
 	a {
 		color: inherit;

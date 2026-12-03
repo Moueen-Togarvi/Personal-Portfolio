@@ -1,5 +1,4 @@
 <script lang="ts">
-	import "@fontsource-variable/hanken-grotesk";
 	import BrandIcon from "./BrandIcon.svelte";
 
 	type Link = { label: string; href: string; external?: boolean };
@@ -7,11 +6,9 @@
 
 	let {
 		profile,
-		light = false,
 		links
 	}: {
 		profile: Profile;
-		light?: boolean;
 		/** Navigate links; defaults to the section ids used by the Editorial theme */
 		links?: Link[];
 	} = $props();
@@ -29,7 +26,7 @@
 	const year = new Date().getFullYear();
 </script>
 
-<div class="sf" class:light>
+<div class="sf">
 	<section class="cta-box">
 		<p>Interested in working together or have questions? Let’s jump on a quick call.</p>
 		<a class="book" href="mailto:{profile.email}?subject=Let's%20talk">
@@ -64,11 +61,6 @@
 
 <style>
 	.sf {
-		--fg: #f0efeb;
-		--bg: #0d0d0c;
-		--muted: #8e8d89;
-		--line: rgba(240, 239, 235, 0.1);
-		--chip: #1b1b19;
 		position: relative;
 		max-width: 768px;
 		margin: 72px auto 0;
@@ -77,13 +69,6 @@
 		font-family: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 		font-size: 16px;
 		line-height: 1.6;
-	}
-	.sf.light {
-		--fg: #1b1b19;
-		--bg: #f7f6f2;
-		--muted: #6b6a66;
-		--line: rgba(0, 0, 0, 0.1);
-		--chip: #efeee9;
 	}
 	a {
 		color: inherit;

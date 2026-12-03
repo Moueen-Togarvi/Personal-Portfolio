@@ -14,45 +14,6 @@ export const profile = {
 	"timezone": "Asia/Karachi"
 };
 
-export const heroPhrases: string[] = [
-	"Scalable Systems.",
-	"SaaS Web App.",
-	"Full Stack Web.",
-	"Business."
-];
-
-export const headlineWords: string[] = [
-	"Digital Worlds",
-	"Future Systems",
-	"Premium UX"
-];
-
-export const specialties = [
-	{
-		"title": "Full Stack Engineer",
-		"subtitle": "Building scalable systems"
-	},
-	{
-		"title": "Systems Architect",
-		"subtitle": "Designing digital ecosystems"
-	},
-	{
-		"title": "Backend Specialist",
-		"subtitle": "Optimizing for performance"
-	},
-	{
-		"title": "Scalable Apps Expert",
-		"subtitle": "Architecting high-performance apps"
-	}
-];
-
-export const servicePhrases: string[] = [
-	"Full Stack Dev",
-	"Scalable Systems",
-	"Premium Web Apps",
-	"Systems Architecture"
-];
-
 export const skills = [
 	{
 		"name": "PostgreSQL",

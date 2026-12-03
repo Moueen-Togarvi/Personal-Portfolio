@@ -2,10 +2,10 @@ import type { getPortfolio } from '$lib/server/portfolio';
 
 export type ThemeData = Awaited<ReturnType<typeof getPortfolio>>;
 
-export const handle = (url?: string | null) => url?.replace(/\/$/, '').split('/').pop() ?? '';
-
-export function shortDate(d: string | Date) {
-	const date = typeof d === 'string' ? new Date(d) : d;
-	if (isNaN(date.getTime())) return String(d);
-	return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+/** "March 19, 2026"; falls back to the raw text when it is not a date. */
+export function longDate(d: string | Date) {
+	const date = new Date(d);
+	return isNaN(date.getTime())
+		? String(d)
+		: date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 }

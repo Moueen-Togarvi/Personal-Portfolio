@@ -1,10 +1,6 @@
 import { PrismaClient } from '@prisma/client'
 import {
     profile,
-    heroPhrases,
-    headlineWords,
-    specialties,
-    servicePhrases,
     skills,
     services,
     blogPosts,
@@ -23,26 +19,6 @@ async function main() {
         update: profile,
         create: { id: 'singleton', ...profile }
     })
-
-    await prisma.herosection.deleteMany()
-    for (const [i, text] of heroPhrases.entries()) {
-        await prisma.herosection.create({ data: { text, order: i } })
-    }
-
-    await prisma.aboutpage.deleteMany()
-    for (const [i, text] of headlineWords.entries()) {
-        await prisma.aboutpage.create({ data: { text, order: i } })
-    }
-
-    await prisma.navbar.deleteMany()
-    for (const [i, s] of specialties.entries()) {
-        await prisma.navbar.create({ data: { ...s, order: i } })
-    }
-
-    await prisma.servicePhrase.deleteMany()
-    for (const [i, text] of servicePhrases.entries()) {
-        await prisma.servicePhrase.create({ data: { text, order: i } })
-    }
 
     for (const s of skills) {
         await prisma.skill.upsert({

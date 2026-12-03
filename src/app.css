@@ -1,6 +1,28 @@
 @import "tailwindcss";
 
-/* Base page colour behind every theme (shows on overscroll) */
+/* Site palette: warm near-black with off-white text; .light switches it */
+.palette {
+  --bg: #0d0d0c;
+  --fg: #f0efeb;
+  --muted: #8e8d89;
+  --faint: #5f5e5a;
+  --card: #161615;
+  --chip: #1b1b19;
+  --line: rgba(240, 239, 235, 0.08);
+  --dash: rgba(240, 239, 235, 0.14);
+}
+.palette.light {
+  --bg: #f7f6f2;
+  --fg: #1b1b19;
+  --muted: #6b6a66;
+  --faint: #9b9a95;
+  --card: #ffffff;
+  --chip: #efeee9;
+  --line: rgba(0, 0, 0, 0.08);
+  --dash: rgba(0, 0, 0, 0.16);
+}
+
+/* Base page colour behind every page (shows on overscroll) */
 html,
 body {
   background-color: #0d0d0c;

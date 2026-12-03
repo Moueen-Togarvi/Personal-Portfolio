@@ -1,7 +1,6 @@
 import { env } from '$env/dynamic/private';
 import { prisma } from '$lib/server/prisma';
 import * as content from '$lib/content/data';
-import { getContributions, githubUsername } from '$lib/server/github';
 
 function fallback() {
 	return {
@@ -11,31 +10,24 @@ function fallback() {
 		blogPosts: content.blogPosts.map(({ content: _c, ...p }) => ({ ...p, createdAt: new Date() })),
 		skills: content.skills,
 		// rating is a whole number of stars in the database too
-		testimonials: content.testimonials.map((t) => ({ ...t, rating: Math.round(t.rating) })),
-		heroPhrases: content.heroPhrases.map((text) => ({ text })),
-		specialties: content.specialties,
-		servicePhrases: content.servicePhrases.map((text) => ({ text }))
+		testimonials: content.testimonials.map((t) => ({ ...t, rating: Math.round(t.rating) }))
 	};
 }
 
 export type PortfolioData = ReturnType<typeof fallback>;
 
 async function fromDatabase(): Promise<PortfolioData> {
-	const [profile, services, projects, blogPosts, skills, testimonials, heroPhrases, specialties, servicePhrases] =
-		await Promise.all([
-			prisma.profile.findUnique({ where: { id: 'singleton' } }),
-			prisma.service.findMany({ orderBy: { order: 'asc' } }),
-			prisma.project.findMany({ orderBy: { createdAt: 'desc' } }),
-			prisma.blogPost.findMany({
-				orderBy: { createdAt: 'desc' },
-				omit: { content: true }
-			}),
-			prisma.skill.findMany({ orderBy: { order: 'asc' } }),
-			prisma.testimonial.findMany({ orderBy: { order: 'asc' } }),
-			prisma.herosection.findMany({ orderBy: { order: 'asc' } }),
-			prisma.navbar.findMany({ orderBy: { order: 'asc' } }),
-			prisma.servicePhrase.findMany({ orderBy: { order: 'asc' } })
-		]);
+	const [profile, services, projects, blogPosts, skills, testimonials] = await Promise.all([
+		prisma.profile.findUnique({ where: { id: 'singleton' } }),
+		prisma.service.findMany({ orderBy: { order: 'asc' } }),
+		prisma.project.findMany({ orderBy: { createdAt: 'desc' } }),
+		prisma.blogPost.findMany({
+			orderBy: { createdAt: 'desc' },
+			omit: { content: true }
+		}),
+		prisma.skill.findMany({ orderBy: { order: 'asc' } }),
+		prisma.testimonial.findMany({ orderBy: { order: 'asc' } })
+	]);
 
 	const fb = fallback();
 	return {
@@ -44,10 +36,7 @@ async function fromDatabase(): Promise<PortfolioData> {
 		projects: projects.length ? projects : fb.projects,
 		blogPosts: blogPosts.length ? blogPosts : fb.blogPosts,
 		skills: skills.length ? skills : fb.skills,
-		testimonials: testimonials.length ? testimonials : fb.testimonials,
-		heroPhrases: heroPhrases.length ? heroPhrases : fb.heroPhrases,
-		specialties: specialties.length ? specialties : fb.specialties,
-		servicePhrases: servicePhrases.length ? servicePhrases : fb.servicePhrases
+		testimonials: testimonials.length ? testimonials : fb.testimonials
 	} as PortfolioData;
 }
 
@@ -74,9 +63,7 @@ export async function getPortfolio() {
 		heroFixedRole: content.heroFixedRole,
 		extraSocials: content.extraSocials,
 		sponsorLinks: content.sponsorLinks,
-		heroRoles: content.heroRoles,
-		// Not awaited: GitHub can take several seconds, so the page streams it in after first paint
-		contributions: getContributions(githubUsername(data.profile.github))
+		heroRoles: content.heroRoles
 	};
 }
 

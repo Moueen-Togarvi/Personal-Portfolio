@@ -1,8 +1,4 @@
 <script lang="ts">
-	import "@fontsource-variable/geist";
-	import "@fontsource/poppins/400.css";
-	import "@fontsource/poppins/500.css";
-	import "@fontsource/poppins/600.css";
 	import type { Snippet } from "svelte";
 	import { page } from "$app/state";
 	import { ArrowLeft } from "lucide-svelte";
@@ -14,7 +10,7 @@
 	const year = new Date().getFullYear();
 </script>
 
-<div class="blog">
+<div class="blog palette">
 	<DitherField color={[42, 74, 190]} fade={[16, 22, 44]} opacity={0.85} density={0.32} height={420} />
 
 	<header class="bar">
@@ -38,12 +34,6 @@
 
 <style>
 	.blog {
-		--bg: #0d0d0c;
-		--fg: #f0efeb;
-		--muted: #8e8d89;
-		--card: #161615;
-		--chip: #1b1b19;
-		--line: rgba(240, 239, 235, 0.08);
 		position: relative;
 		overflow-x: clip;
 		min-height: 100vh;

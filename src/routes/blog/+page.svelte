@@ -1,5 +1,6 @@
 <script lang="ts">
     import BlogShell from "$lib/themes/shared/BlogShell.svelte";
+    import { longDate } from "$lib/themes/types";
     import { ArrowRight, Calendar, Search, X } from "lucide-svelte";
 
     let { data } = $props();
@@ -21,12 +22,6 @@
         }),
     );
 
-    const longDate = (d: string) => {
-        const date = new Date(d);
-        return isNaN(date.getTime())
-            ? d
-            : date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-    };
 </script>
 
 <svelte:head>

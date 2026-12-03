@@ -1,5 +1,6 @@
 <script lang="ts">
     import BlogShell from "$lib/themes/shared/BlogShell.svelte";
+    import { longDate } from "$lib/themes/types";
     import BrandIcon from "$lib/themes/shared/BrandIcon.svelte";
     import { page } from "$app/state";
     import { ArrowRight, Calendar, Clock, Link as LinkIcon, Check } from "lucide-svelte";
@@ -24,12 +25,6 @@
         setTimeout(() => (copied = false), 1600);
     }
 
-    const longDate = (d: string) => {
-        const date = new Date(d);
-        return isNaN(date.getTime())
-            ? d
-            : date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-    };
 </script>
 
 <svelte:window onscroll={onScroll} />
