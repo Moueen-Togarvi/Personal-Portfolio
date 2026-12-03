@@ -28,7 +28,8 @@
 		Plus,
 		Coffee,
 		MessageCircle,
-		ChevronDown
+		ChevronDown,
+		Flame
 	} from "lucide-svelte";
 	import BrandIcon from "../shared/BrandIcon.svelte";
 	import SiteFooter from "../shared/SiteFooter.svelte";
@@ -220,6 +221,8 @@
 									<span class="sk-pill" data-cat={s.category} aria-hidden={n >= row.length}>
 										{#if s.icon.startsWith("http")}
 											<img src={s.icon} alt="" class:inv={s.invertIcon && !light} />
+										{:else if s.icon === "flame"}
+											<Flame size={15} strokeWidth={1.75} />
 										{:else}
 											<Coffee size={15} strokeWidth={1.75} />
 										{/if}

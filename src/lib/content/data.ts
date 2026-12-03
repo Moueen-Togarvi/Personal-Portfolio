@@ -220,6 +220,72 @@ export const skills = [
 		"order": 16,
 		"animate": true,
 		"animateType": "bounce"
+	},
+	{
+		"name": "Unity",
+		"icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg",
+		"years": "1+ Years",
+		"category": "Game Dev",
+		"invertIcon": true,
+		"bg": "rgba(255, 255, 255, 0.05)",
+		"border": "rgba(255, 255, 255, 0.1)",
+		"text": "#FFF",
+		"order": 17
+	},
+	{
+		"name": "Unreal",
+		"icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unrealengine/unrealengine-original.svg",
+		"years": "1+ Years",
+		"category": "Game Dev",
+		"invertIcon": true,
+		"bg": "rgba(255, 255, 255, 0.05)",
+		"border": "rgba(255, 255, 255, 0.1)",
+		"text": "#FFF",
+		"order": 18
+	},
+	{
+		"name": "Godot",
+		"icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/godot/godot-original.svg",
+		"years": "1+ Years",
+		"category": "Game Dev",
+		"invertIcon": false,
+		"bg": "rgba(71, 140, 191, 0.1)",
+		"border": "rgba(71, 140, 191, 0.2)",
+		"text": "#478CBF",
+		"order": 19
+	},
+	{
+		"name": "Flame Engine",
+		"icon": "flame",
+		"years": "1+ Years",
+		"category": "Game Dev",
+		"invertIcon": false,
+		"bg": "rgba(255, 106, 0, 0.1)",
+		"border": "rgba(255, 106, 0, 0.2)",
+		"text": "#FF6A00",
+		"order": 20
+	},
+	{
+		"name": "Flutter",
+		"icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg",
+		"years": "1+ Years",
+		"category": "Mobile",
+		"invertIcon": false,
+		"bg": "rgba(2, 86, 155, 0.1)",
+		"border": "rgba(2, 86, 155, 0.2)",
+		"text": "#02569B",
+		"order": 21
+	},
+	{
+		"name": "React Native",
+		"icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+		"years": "1+ Years",
+		"category": "Mobile",
+		"invertIcon": false,
+		"bg": "rgba(97, 218, 251, 0.1)",
+		"border": "rgba(97, 218, 251, 0.2)",
+		"text": "#61DAFB",
+		"order": 22
 	}
 ];
 
@@ -423,10 +489,21 @@ export type Experience = {
 
 export const experience: Experience[] = [
 	{
+		company: "Tekron Solutions",
+		role: "Django Developer",
+		period: "May 2026 – Sep 2026",
+		location: "Pakistan",
+		description: "Built a SaaS application with Django.",
+		highlights: [
+			"Built a SaaS application in Django, from the data models to the features customers use.",
+			"Worked on the backend, APIs and database behind the product."
+		],
+		tech: ["Django", "Python", "PostgreSQL"]
+	},
+	{
 		company: "Coded Clouds",
 		role: "Full Stack Developer",
-		period: "Present",
-		current: true,
+		period: "Feb 2026 – May 2026",
 		location: "Pakistan",
 		description: "Building web applications as part of a product team.",
 		highlights: [
