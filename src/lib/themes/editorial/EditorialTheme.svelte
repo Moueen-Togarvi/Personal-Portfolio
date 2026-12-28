@@ -257,8 +257,8 @@
 							{@const st = svcStyle(s.title)}
 							<div class="svc-item">
 								<a class="svc-row" href="mailto:{profile.email}?subject={encodeURIComponent(s.title)}">
-									<span class="svc-name"><span class="tile"><st.icon size={13} strokeWidth={1.75} /></span>{s.title}</span>
-									<span class="svc-desc">{#if i === 0}<i class="live"></i>{/if}{s.description}</span>
+									<span class="svc-name"><span class="tile"><st.icon size={13} strokeWidth={1.75} /></span><span class="svc-title">{s.title}</span>{#if i === 0}<i class="live" aria-label="Featured service"></i>{/if}</span>
+									<span class="svc-desc">{s.description}</span>
 								</a>
 								{#if svcView === "all"}
 									<div class="chips svc-feats">{#each s.features as f}<span class="chip">{f}</span>{/each}</div>
@@ -835,11 +835,16 @@
 	}
 
 	/* services */
+	#services {
+		width: min(930px, calc(100vw - 32px));
+		margin-left: 50%;
+		transform: translateX(-50%);
+	}
 	.svc-head {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		margin-bottom: 10px;
+		margin-bottom: 20px;
 	}
 	.svc-label {
 		color: var(--muted);
@@ -880,28 +885,34 @@
 		border-radius: 9px;
 	}
 	.svc-row {
-		display: flex;
-		justify-content: space-between;
+		display: grid;
+		grid-template-columns: minmax(270px, 29%) minmax(0, 1fr);
 		align-items: center;
-		gap: 24px;
-		padding: 8px 0;
-		font-size: 15px;
+		gap: 22px;
+		min-height: 72px;
+		padding: 9px 0;
+		font-size: 17px;
 		transition: opacity 0.2s;
 	}
 	.svc-rows:has(.svc-row:hover) .svc-row:not(:hover) {
 		opacity: 0.45;
 	}
 	.svc-name {
-		display: inline-flex;
+		display: grid;
+		grid-template-columns: 24px max-content 8px;
 		align-items: center;
-		gap: 12px;
+		gap: 10px;
 		color: var(--fg);
 	}
+	.svc-title {
+		line-height: 1.55;
+		white-space: nowrap;
+	}
 	.svc-desc {
-		display: inline-flex;
-		align-items: center;
+		display: block;
 		color: var(--muted);
-		text-align: right;
+		text-align: center;
+		line-height: 1.6;
 	}
 	.live {
 		width: 7px;
@@ -909,7 +920,6 @@
 		border-radius: 50%;
 		background: #22c55e;
 		box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
-		margin-right: 9px;
 		flex: none;
 	}
 	.svc-feats {
@@ -1512,12 +1522,19 @@
 			font-size: 30px;
 		}
 		.svc-row {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 2px;
+			grid-template-columns: 1fr;
+			gap: 4px;
+			font-size: 15px;
+			min-height: 0;
+			padding: 12px 0;
+		}
+		.svc-name {
+			grid-template-columns: 24px max-content 8px;
+			justify-content: start;
+			width: fit-content;
 		}
 		.svc-desc {
-			padding-left: 32px;
+			padding-left: 38px;
 			text-align: left;
 			font-size: 13.5px;
 		}

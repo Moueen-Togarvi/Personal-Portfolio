@@ -253,35 +253,35 @@ export const skills = [
 export const services = [
 	{
 		"title": "Web Development",
-		"description": "Fast, SEO-friendly websites and web apps",
+		"description": "Building high-performance, responsive web applications with SvelteKit and TypeScript, optimized for speed and SEO.",
 		"image": "",
 		"features": ["SvelteKit & Django", "SEO optimized", "Responsive"],
 		"order": 1
 	},
 	{
 		"title": "App Development",
-		"description": "Mobile apps for iOS and Android",
+		"description": "Building mobile apps for iOS and Android with intuitive interfaces, API integrations, and push notifications.",
 		"image": "",
 		"features": ["iOS & Android", "API integration", "Push notifications"],
 		"order": 2
 	},
 	{
 		"title": "Game Development",
-		"description": "Browser and mobile games, from idea to launch",
+		"description": "Creating engaging 2D games for web and mobile, from early prototypes to polished releases with leaderboards.",
 		"image": "",
 		"features": ["2D games", "Web & mobile", "Leaderboards"],
 		"order": 3
 	},
 	{
 		"title": "SaaS App",
-		"description": "Subscription software with auth, billing and dashboards",
+		"description": "Scalable cloud-based software solutions with robust backend architectures and seamless user onboarding.",
 		"image": "",
 		"features": ["User auth", "Subscriptions", "Admin dashboard"],
 		"order": 4
 	},
 	{
 		"title": "CRM",
-		"description": "Custom CRM to manage leads, customers and sales",
+		"description": "Custom CRM applications for tracking leads, managing customer relationships, monitoring sales pipelines, and reporting.",
 		"image": "",
 		"features": ["Lead tracking", "Sales pipeline", "Reports"],
 		"order": 5
